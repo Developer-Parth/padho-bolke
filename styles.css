@@ -518,6 +518,7 @@ body{font-size:var(--t-s);line-height:1.5}
 }
 @media print{
   @page{size:A4;margin:12mm}
+  #view-class,#view-class *{animation:none!important}
   html,body{background:#fff;color:#000}
   body{font-size:10.5pt}
   .topbar,.site-foot,.class-actions,.toast,.skip,.view:not(#view-class){display:none!important}

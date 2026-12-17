@@ -3,6 +3,8 @@
 
   var STORE_KEY = "padho-bolke-class-v3";
   var PASSAGE_KEY = "padho-bolke-passage-v2";
+  var SEED_VERSION_KEY = "padho-bolke-seed-version";
+  var SEED_VERSION = 3;
 
   var state = {
     view: "class",
@@ -1040,16 +1042,36 @@
     { name: "सोहन", wpm: 51, acc: 0.85, level: "story", group: 3, stuck: [], coverage: 1, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 93600000, seeded: true }
   ];
 
-  function seedClassIfEmpty() {
-    var raw = null;
-    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
-    if (raw) return;
-    state.classRows = SEED_STUDENTS.map(function (r) {
+  function copySeed() {
+    return SEED_STUDENTS.map(function (r) {
       var copy = {};
       Object.keys(r).forEach(function (k) { copy[k] = r[k]; });
       return copy;
     });
+  }
+
+  function isSeedRow(r) {
+    return !!(r && (r.seeded === true || r.mode === "seed" || r.demo === true));
+  }
+
+  function seedClassIfEmpty() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
+    if (!raw) {
+      state.classRows = copySeed();
+      saveClass();
+    }
+    migrateSeed();
+  }
+
+  function migrateSeed() {
+    var stored = null;
+    try { stored = localStorage.getItem(SEED_VERSION_KEY); } catch (e) {}
+    if (stored === String(SEED_VERSION)) return;
+    var real = state.classRows.filter(function (r) { return !isSeedRow(r); });
+    state.classRows = real.length ? real : copySeed();
     saveClass();
+    try { localStorage.setItem(SEED_VERSION_KEY, String(SEED_VERSION)); } catch (e) {}
   }
 
   function fillDemoClass() {
