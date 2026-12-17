@@ -29,3 +29,5 @@ Judges ask for this by name, so read it before the demo.
 
 ## How the level is decided
 - Words per minute and accuracy set the level, and the level is capped by how much of the passage the child actually read: under a quarter cannot be above letter level, under half cannot be above word level, and story level needs 85% of the passage read. The cap exists so a child who reads four words perfectly is never called a fluent reader, and a child who skips a sentence is never called fluent.
+
+- **Accuracy is of the words the child attempted**, not of the whole passage: a word never read is not counted as an error. How much of the passage that was is reported separately as coverage, and the coverage caps above stop a short read from reaching a fluent level.

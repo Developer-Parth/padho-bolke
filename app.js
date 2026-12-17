@@ -5,7 +5,7 @@
   var PASSAGE_KEY = "padho-bolke-passage-v2";
 
   var state = {
-    view: "home",
+    view: "class",
     passage: null,
     setupTab: "paste",
     pickedSample: null,
@@ -77,6 +77,7 @@
   }
 
   function renderHomeBoard() {
+    if (!$("#home-groups")) return;
     var rows = state.classRows.filter(function (r) { return !r.hidden; });
     var counts = { 1: 0, 2: 0, 3: 0 };
     rows.forEach(function (r) { counts[groupOfLevel(r.level).name === PB_GROUPS[1].name ? 1 : groupOfLevel(r.level).name === PB_GROUPS[2].name ? 2 : 3]++; });
@@ -202,6 +203,8 @@
     }
     savePassage();
     go("read");
+    $("#student-name").value = "";
+    $("#typed-input").value = "";
   }
 
   /* ---------- scoring engine ---------- */
@@ -343,7 +346,7 @@
     });
     var lastMatched = -1;
     res.status.forEach(function (st, idx) { if (st === "match") lastMatched = idx; });
-    var attempted = lastMatched + 1;
+    var attempted = matched + sub;
     var mins = Math.max(seconds, 5) / 60;
     var wpm = Math.min(WPM_CEILING, Math.round(matched / mins));
     var acc = attempted ? matched / attempted : 0;
@@ -431,16 +434,18 @@
     ["voice", "tap", "type"].forEach(function (m) {
       $("#block-" + (m === "voice" ? "voice" : m)).classList.toggle("is-hidden", m !== state.mode);
     });
-    $("#block-transcript").classList.toggle("is-hidden", state.mode === "tap");
+    $("#block-transcript").classList.toggle("is-hidden", state.mode !== "voice");
+    document.body.setAttribute("data-mode", state.mode);
     $("#clock").textContent = "1:00";
     $("#live-stat").textContent = "0 शब्द/मिनट";
+    $("#live-stat").classList.add("is-hidden");
     $("#mic-state").textContent = "बंद";
     $("#mic-state").classList.remove("is-live");
     $("#transcript").textContent = "—";
     $("#btn-start").disabled = false;
     $("#btn-stop").disabled = true;
     $("#btn-start").textContent = "पढ़ना शुरू करें";
-    $("#student-name").value = "";
+    updateTypedCount();
     state.session = null;
   }
 
@@ -451,6 +456,7 @@
   }
 
   function startSession() {
+    if (!state.passage || !state.passage.text) { toast("पहले पाठ चुनिए"); return; }
     var tokens = tokenize(state.passage.text);
     state.session = {
       tokens: tokens,
@@ -466,6 +472,7 @@
     };
     $("#btn-start").disabled = true;
     $("#btn-stop").disabled = false;
+    $("#live-stat").classList.remove("is-hidden");
     $$(".mode").forEach(function (m) { m.disabled = true; });
     clearHighlight();
     if (state.mode === "voice") startVoice();
@@ -668,7 +675,7 @@
 
   function renderResult() {
     var r = state.result;
-    if (!r) { go("home"); return; }
+    if (!r) { go("class"); return; }
     $("#result-name").textContent = r.name + (r.demo ? " (डेमो)" : "");
     $("#result-line").textContent = "एक मिनट का पाठ · " + r.passage + " · " +
       (r.mode === "voice" ? "आवाज़" : r.mode === "tap" ? "शब्द दबाएँ" : "टाइप") +
@@ -742,6 +749,112 @@
 
   /* ---------- class ---------- */
 
+  var LEVEL_ORDER = ["beginner", "letter", "word", "para", "story"];
+  var LEVEL_TINT = {
+    beginner: "var(--chart-1)",
+    letter: "var(--chart-2)",
+    word: "var(--chart-3)",
+    para: "var(--chart-4)",
+    story: "var(--chart-5)"
+  };
+
+  function renderDistribution(students) {
+    var host = $("#dist-bar");
+    if (!host) return;
+    var counts = {};
+    LEVEL_ORDER.forEach(function (k) { counts[k] = 0; });
+    students.forEach(function (s) { counts[s.latest.level]++; });
+    var total = students.length || 1;
+    host.innerHTML = "";
+    var bar = el("div", "dist-track");
+    LEVEL_ORDER.forEach(function (k) {
+      if (!counts[k]) return;
+      var seg = el("div", "dist-seg");
+      seg.style.flexGrow = String(counts[k]);
+      seg.style.background = LEVEL_TINT[k];
+      seg.setAttribute("title", PB_LEVELS[k].title + ": " + counts[k]);
+      if (counts[k] >= 3) seg.appendChild(el("span", "dist-n", String(counts[k])));
+      bar.appendChild(seg);
+    });
+    if (!students.length) bar.appendChild(el("div", "dist-empty", "अभी कोई बच्चा जाँचा नहीं गया"));
+    host.appendChild(bar);
+    var key = el("div", "dist-key");
+    LEVEL_ORDER.forEach(function (k) {
+      var item = el("div", "dist-key-item");
+      var dot = el("span", "dist-dot");
+      dot.style.background = LEVEL_TINT[k];
+      item.appendChild(dot);
+      item.appendChild(el("span", "dist-label", PB_LEVELS[k].short));
+      item.appendChild(el("span", "dist-count", String(counts[k]) + (counts[k] ? " · " + Math.round(counts[k] / total * 100) + "%" : "")));
+      key.appendChild(item);
+    });
+    host.appendChild(key);
+  }
+
+  function renderPrintTable(students) {
+    var host = $("#view-class");
+    if (!host) return;
+    var wrap = $("#print-split");
+    if (!wrap) {
+      wrap = el("div", "print-split");
+      wrap.id = "print-split";
+      host.appendChild(wrap);
+    }
+    wrap.innerHTML = "";
+    var sorted = students.slice().sort(function (a, b) { return a.latest.wpm - b.latest.wpm; });
+    var half = Math.ceil(sorted.length / 2);
+    function table(rows) {
+      var t = el("table", "print-table");
+      var head = el("tr");
+      ["छात्र", "शब्द/मिनट", "शुद्धता", "स्तर"].forEach(function (h) { head.appendChild(el("th", null, h)); });
+      t.appendChild(head);
+      rows.forEach(function (s) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, s.name));
+        tr.appendChild(el("td", null, String(s.latest.wpm)));
+        tr.appendChild(el("td", null, Math.round(s.latest.acc * 100) + "%"));
+        tr.appendChild(el("td", null, PB_LEVELS[s.latest.level].short));
+        t.appendChild(tr);
+      });
+      return t;
+    }
+    if (!sorted.length) return;
+    wrap.appendChild(table(sorted.slice(0, half)));
+    wrap.appendChild(table(sorted.slice(half)));
+  }
+
+  function sparkline(history) {
+    var vals = history.map(function (h) { return h.wpm; });
+    if (vals.length < 2) return null;
+    var w = 84, h = 22, max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+    var span = Math.max(1, max - min);
+    var pts = vals.map(function (v, i) {
+      var x = (i / (vals.length - 1)) * w;
+      var y = h - ((v - min) / span) * (h - 4) - 2;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("class", "spark");
+    svg.setAttribute("aria-label", "गति का रुझान: " + vals.join(" से ") + " शब्द प्रति मिनट");
+    var line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    line.setAttribute("points", pts);
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "currentColor");
+    line.setAttribute("stroke-width", "2");
+    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(line);
+    var last = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    var lastPt = pts.split(" ").pop().split(",");
+    last.setAttribute("cx", lastPt[0]);
+    last.setAttribute("cy", lastPt[1]);
+    last.setAttribute("r", "2.6");
+    last.setAttribute("fill", "currentColor");
+    svg.appendChild(last);
+    return svg;
+  }
+
   function studentsFromRows(rows) {
     var byName = {};
     rows.forEach(function (r) {
@@ -774,6 +887,36 @@
     $("#st-avg").textContent = students.length ? Math.round(students.reduce(function (a, s) { return a + s.latest.wpm; }, 0) / students.length) : "—";
     $("#st-acc").textContent = students.length ? Math.round(students.reduce(function (a, s) { return a + s.latest.acc; }, 0) / students.length * 100) + "%" : "—";
     $("#st-story").textContent = counts[3] || 0;
+    var emptyBox = $("#class-empty");
+    if (!students.length) {
+      if (!emptyBox) {
+        emptyBox = el("div", "class-empty");
+        emptyBox.id = "class-empty";
+        var mark = el("div", "class-empty-mark");
+        mark.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 3.5v11M12 14.5l3.2-3.2M12 14.5 8.8 11.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 17.5c2.2 1.6 4.9 2.4 7.5 2.4s5.3-.8 7.5-2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+        emptyBox.appendChild(mark);
+        emptyBox.appendChild(el("h3", null, "पहला बच्चा जाँचें"));
+        emptyBox.appendChild(el("p", null, "एक बच्चा, एक पाठ, एक मिनट। जाँच के बाद कक्षा अपने आप तीन समूहों में बँट जाती है।"));
+        var goBtn = el("button", "btn btn-primary", "जाँच शुरू करें");
+        goBtn.setAttribute("data-go", "setup");
+        goBtn.type = "button";
+        emptyBox.appendChild(goBtn);
+        var host = $("#view-class .inst") || $("#view-class .class-stats") || $("#dist-bar");
+        if (host && host.parentNode) host.parentNode.insertBefore(emptyBox, host);
+        else $("#view-class").appendChild(emptyBox);
+      }
+      emptyBox.style.display = "";
+    } else if (emptyBox) {
+      emptyBox.style.display = "none";
+    }
+    renderDistribution(students);
+    renderPrintTable(students);
+    var meta = $("#print-meta");
+    if (meta) {
+      var d = new Date();
+      meta.textContent = students.length + " बच्चे · " + totalChecks + " जाँच · " +
+        d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
+    }
     $("#class-sub").textContent = students.length
       ? students.length + " बच्चे · " + totalChecks + " जाँच · बुनियादी " + counts[1] + " · विकासशील " + counts[2] + " · धाराप्रवाह " + counts[3]
       : "अभी कोई बच्चा जाँचा नहीं गया।";
@@ -795,7 +938,11 @@
         left.appendChild(el("div", "student-meta", PB_LEVELS[r.level].short + " · " + Math.round(r.acc * 100) + "% शुद्ध" + (r.demo ? " · डेमो" : "")));
         if (s.history.length > 1) {
           var delta = r.wpm - s.first.wpm;
-          left.appendChild(el("div", "student-trend", s.history.length + " जाँच · पहले " + s.first.wpm + " → अब " + r.wpm + " श/मि" + (delta > 0 ? " ↑" : delta < 0 ? " ↓" : " →")));
+          var row = el("div", "student-trend");
+          var sp = sparkline(s.history);
+          if (sp) row.appendChild(sp);
+          row.appendChild(el("span", "trend-text", s.history.length + " जाँच · " + s.first.wpm + " → " + r.wpm + (delta > 0 ? " ↑" : delta < 0 ? " ↓" : " →")));
+          left.appendChild(row);
         }
         card.appendChild(left);
         var right = el("div", "student-wpm");
@@ -863,36 +1010,35 @@
     return "कालीन कार्य: " + top + " पर आधारित दो सवाल पूछिए — अर्थ और कारण। ये बच्चे बाकी समूह को पढ़ा सकते हैं।";
   }
 
-  var SEED_STUDENTS = (function () {
-    var words = ["नदी", "पानी", "ठंडा", "साफ़", "कपड़े", "किनारे", "सूरज", "डूबता", "गाँव", "बहती"];
-    var plan = [
-      { level: "beginner", n: 4, wpm: [6, 9], acc: [16, 24] },
-      { level: "letter", n: 4, wpm: [12, 18], acc: [30, 42] },
-      { level: "word", n: 7, wpm: [22, 32], acc: [50, 66] },
-      { level: "para", n: 7, wpm: [38, 48], acc: [72, 82] },
-      { level: "story", n: 5, wpm: [52, 75], acc: [86, 95] }
-    ];
-    var out = [], num = 4, k = 0;
-    plan.forEach(function (band) {
-      for (var i = 0; i < band.n; i++) {
-        var pick = function (range) { return range[0] + ((k * 7 + i * 3) % Math.max(1, range[1] - range[0] + 1)); };
-        var wpm = pick(band.wpm);
-        var acc = pick(band.acc) / 100;
-        var stuck = [];
-        var howMany = band.level === "story" ? 0 : band.level === "para" ? 1 : band.level === "word" ? 2 : 3;
-        for (var s = 0; s < howMany; s++) stuck.push(words[(k + s * 3) % words.length]);
-        out.push({
-          name: "छात्र " + (num < 10 ? "0" + num : String(num)),
-          wpm: wpm, acc: acc, level: band.level, group: PB_LEVELS[band.level].group,
-          stuck: stuck,
-          coverage: band.level === "story" ? 1 : band.level === "para" ? 0.9 : band.level === "word" ? 0.65 : band.level === "letter" ? 0.4 : 0.18,
-          mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - (31 - num) * 86400000, seeded: true
-        });
-        num++; k++;
-      }
-    });
-    return out;
-  })();
+  var SEED_STUDENTS = [
+    { name: "आरव", wpm: 7, acc: 0.19, level: "beginner", group: 1, stuck: ["क", "ख", "ग"], coverage: 0.16, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 2332800000, seeded: true },
+    { name: "मीरा", wpm: 13, acc: 0.38, level: "letter", group: 1, stuck: ["घर", "पानी", "स्कूल"], coverage: 0.42, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 2253600000, seeded: true },
+    { name: "रोहित", wpm: 11, acc: 0.29, level: "letter", group: 1, stuck: ["ब", "म", "स"], coverage: 0.31, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 2174400000, seeded: true },
+    { name: "सना", wpm: 6, acc: 0.22, level: "beginner", group: 1, stuck: ["ख", "च", "ज"], coverage: 0.14, mode: "seed", passage: PB_PASSAGES[3].label, seconds: 60, ts: Date.now() - 2077200000, seeded: true },
+    { name: "कबीर", wpm: 16, acc: 0.44, level: "letter", group: 1, stuck: ["पानी", "घर", "बच्चे"], coverage: 0.46, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 1998000000, seeded: true },
+    { name: "ज़ोया", wpm: 9, acc: 0.21, level: "beginner", group: 1, stuck: ["क", "ट", "न"], coverage: 0.2, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 1900800000, seeded: true },
+    { name: "इशान", wpm: 18, acc: 0.41, level: "letter", group: 1, stuck: ["किताब", "स्कूल", "घर"], coverage: 0.49, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 1821600000, seeded: true },
+    { name: "नैना", wpm: 5, acc: 0.24, level: "beginner", group: 1, stuck: ["ग", "द", "ब"], coverage: 0.12, mode: "seed", passage: PB_PASSAGES[3].label, seconds: 60, ts: Date.now() - 1742400000, seeded: true },
+    { name: "वेद", wpm: 23, acc: 0.52, level: "word", group: 2, stuck: ["मदद", "क्यों"], coverage: 0.62, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 1645200000, seeded: true },
+    { name: "तारा", wpm: 27, acc: 0.47, level: "word", group: 2, stuck: ["पर", "फिर"], coverage: 0.68, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 1566000000, seeded: true },
+    { name: "अयान", wpm: 21, acc: 0.61, level: "word", group: 2, stuck: ["मुश्किल"], coverage: 0.58, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 1468800000, seeded: true },
+    { name: "रिया", wpm: 31, acc: 0.58, level: "word", group: 2, stuck: ["जल्दी"], coverage: 0.72, mode: "seed", passage: PB_PASSAGES[3].label, seconds: 60, ts: Date.now() - 1389600000, seeded: true },
+    { name: "देव", wpm: 24, acc: 0.49, level: "word", group: 2, stuck: ["क्यों", "मदद"], coverage: 0.64, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 1310400000, seeded: true },
+    { name: "सिया", wpm: 19, acc: 0.55, level: "word", group: 2, stuck: ["फिर"], coverage: 0.57, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 1213200000, seeded: true },
+    { name: "अमन", wpm: 33, acc: 0.63, level: "word", group: 2, stuck: ["तुरंत"], coverage: 0.75, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 1134000000, seeded: true },
+    { name: "काव्या", wpm: 39, acc: 0.68, level: "para", group: 2, stuck: ["पहुँच"], coverage: 0.83, mode: "seed", passage: PB_PASSAGES[3].label, seconds: 60, ts: Date.now() - 1036800000, seeded: true },
+    { name: "नील", wpm: 36, acc: 0.74, level: "para", group: 2, stuck: [], coverage: 0.8, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 957600000, seeded: true },
+    { name: "जान्हवी", wpm: 44, acc: 0.71, level: "para", group: 2, stuck: ["चिड़िया"], coverage: 0.9, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 878400000, seeded: true },
+    { name: "ओम", wpm: 29, acc: 0.76, level: "para", group: 2, stuck: [], coverage: 0.78, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 781200000, seeded: true },
+    { name: "मानव", wpm: 41, acc: 0.66, level: "para", group: 2, stuck: ["पत्थर"], coverage: 0.86, mode: "seed", passage: PB_PASSAGES[3].label, seconds: 60, ts: Date.now() - 702000000, seeded: true },
+    { name: "दीया", wpm: 37, acc: 0.79, level: "para", group: 2, stuck: [], coverage: 0.84, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 604800000, seeded: true },
+    { name: "रुद्र", wpm: 47, acc: 0.72, level: "para", group: 2, stuck: ["घड़ा"], coverage: 0.92, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 525600000, seeded: true },
+    { name: "अनया", wpm: 54, acc: 0.88, level: "story", group: 3, stuck: [], coverage: 1, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 446400000, seeded: true },
+    { name: "वीर", wpm: 61, acc: 0.91, level: "story", group: 3, stuck: [], coverage: 1, mode: "seed", passage: PB_PASSAGES[3].label, seconds: 60, ts: Date.now() - 349200000, seeded: true },
+    { name: "मायरा", wpm: 58, acc: 0.86, level: "story", group: 3, stuck: [], coverage: 1, mode: "seed", passage: PB_PASSAGES[0].label, seconds: 60, ts: Date.now() - 270000000, seeded: true },
+    { name: "जय", wpm: 72, acc: 0.93, level: "story", group: 3, stuck: [], coverage: 1, mode: "seed", passage: PB_PASSAGES[1].label, seconds: 60, ts: Date.now() - 172800000, seeded: true },
+    { name: "सोहन", wpm: 51, acc: 0.85, level: "story", group: 3, stuck: [], coverage: 1, mode: "seed", passage: PB_PASSAGES[2].label, seconds: 60, ts: Date.now() - 93600000, seeded: true }
+  ];
 
   function seedClassIfEmpty() {
     var raw = null;
@@ -1061,6 +1207,17 @@
     go("result");
   }
 
+  window.addEventListener("storage", function (e) {
+    if (e.key !== STORE_KEY) return;
+    var rows = [];
+    try { rows = e.newValue ? JSON.parse(e.newValue) : []; } catch (err) { rows = []; }
+    if (!Array.isArray(rows)) return;
+    state.classRows = rows;
+    if (state.view === "class") renderClass();
+    if (state.view === "home") renderHomeBoard();
+    toast("दूसरी विंडो से कक्षा अपडेट हुई");
+  });
+
   /* ---------- bindings ---------- */
 
   $$(".tab").forEach(function (t) {
@@ -1110,6 +1267,15 @@
     renderRead();
     go("read");
   });
+  function updateTypedCount() {
+    var box = $("#typed-input");
+    var lab = $("#typed-count");
+    if (!box || !lab) return;
+    var typed = tokenize(box.value || "").length;
+    var total = state.passage ? tokenize(state.passage.text).length : 0;
+    lab.textContent = total ? typed + " शब्द लिखे · पाठ में " + total : typed + " शब्द लिखे";
+  }
+  $("#typed-input").addEventListener("input", updateTypedCount);
   $("#btn-demo").addEventListener("click", startDemo);
   $("#btn-csv").addEventListener("click", exportCsv);
   $("#btn-print").addEventListener("click", function () { window.print(); });
@@ -1140,7 +1306,7 @@
     }
     go(hash);
   } else {
-    go("home");
+    go("class");
   }
   if (autoRun) startDemo();
   renderHomeBoard();
