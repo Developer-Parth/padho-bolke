@@ -25,15 +25,19 @@ const TYPES = {
   ".woff2": "font/woff2"
 };
 
-function loadEnv() {
-  const file = path.join(ROOT, ".env");
+function readEnvFile(file) {
   if (!existsSync(file)) return;
   for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
     const hit = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
     if (!hit || !hit[2]) continue;
     const value = /^(".*"|'.*')$/.test(hit[2]) ? hit[2].slice(1, -1) : hit[2];
-    if (!process.env[hit[1]]) process.env[hit[1]] = value;
+    process.env[hit[1]] = value;
   }
+}
+
+function loadEnv() {
+  readEnvFile(path.join(ROOT, ".env"));
+  readEnvFile(path.join(ROOT, ".env.local"));
 }
 
 function shim(res) {
@@ -84,6 +88,6 @@ server.listen(PORT, HOST, () => {
   console.log("Padho Bolke dev server");
   console.log("  landing:    http://" + HOST + ":" + PORT + "/");
   console.log("  app:        http://" + HOST + ":" + PORT + "/app/");
-  console.log("  transcribe: " + (process.env.KALPNA_API_KEY ? "KALPNA_API_KEY loaded from .env" : "KALPNA_API_KEY missing in .env"));
+  console.log("  transcribe: " + (process.env.KALPNA_API_KEY ? "KALPNA_API_KEY loaded from .env.local or .env" : "KALPNA_API_KEY missing in .env.local and .env"));
   console.log("");
 });
