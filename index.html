@@ -31,7 +31,7 @@
   <div class="topbar-in">
     <button class="brand" id="brand" type="button"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="15" width="3" height="7" rx="1.5" fill="#1C5341"/><rect x="8" y="10" width="3" height="12" rx="1.5" fill="#1C5341"/><rect x="14" y="4" width="3" height="18" rx="1.5" fill="#1C5341"/><rect x="20" y="12" width="3" height="10" rx="1.5" fill="#3F7F64"/></svg><span>Padho Bolke</span></button>
     <span class="topbar-sep" aria-hidden="true"></span>
-    <span class="class-chip" id="class-chip">Class 5A · Hindi</span>
+    <span class="class-chip" id="class-chip">Class 5A · English</span>
     <span class="demo-badge" id="demo-badge" hidden><span class="demo-dot" aria-hidden="true"></span>Demo: synthetic audio</span>
 
     <nav class="topnav" aria-label="Main">
@@ -81,7 +81,7 @@
         <h2 class="card-title" data-i18n="setup.card1">1. Paste or pick a reading passage</h2>
         <p class="card-sub" data-i18n="setup.card1sub">The passage the student reads aloud, or a ready chapter.</p>
       </div>
-      <textarea id="passage-text" class="passage-input" rows="4" lang="hi" aria-label="Passage to read aloud" placeholder="Paste or type a passage…"></textarea>
+      <textarea id="passage-text" class="passage-input" rows="4" lang="en" aria-label="Passage to read aloud" placeholder="Paste or type a passage…"></textarea>
       <div class="passage-meta">
         <span class="count-chip" id="passage-count">0 words</span>
         <span class="count-chip" id="passage-time">Reading time ~0:00</span>
@@ -170,14 +170,14 @@
         <span class="label" id="passage-title" data-i18n="read.passage">Passage</span>
         <span class="passage-hint" id="mode-hint" data-i18n="hint.voice">Have the student read aloud for up to one minute.</span>
       </div>
-      <div class="passage" id="passage" lang="hi"></div>
+      <div class="passage" id="passage" lang="en"></div>
 
       <div class="mode-block" id="block-voice" role="tabpanel" aria-labelledby="tab-voice">
         <div class="mic-row"><span class="mic-dot" id="mic-state" data-i18n="read.micOff">Mic off</span><span class="muted" id="mic-note"></span></div>
         <p class="notice" id="mic-error" role="alert" hidden><strong data-i18n="mic.errorTitle">Live Mic couldn’t pick up a reading. No score was saved.</strong> <span data-i18n="mic.errorBody">Check microphone permission first, then your internet connection, then whether your microphone is connected and selected. To continue offline, choose Type heard or Tap words above.</span></p>
       </div>
       <div class="mode-block" id="block-typed" role="tabpanel" aria-labelledby="tab-typed" hidden>
-        <textarea id="typed-input" class="passage-input" rows="3" lang="hi" aria-label="Words the child read" placeholder="Type the words you heard…" data-i18n-placeholder="read.typedPlaceholder"></textarea>
+        <textarea id="typed-input" class="passage-input" rows="3" lang="en" aria-label="Words the child read" placeholder="Type the words you heard…" data-i18n-placeholder="read.typedPlaceholder"></textarea>
         <p class="count-chip" id="typed-count" data-i18n="count.zeroTyped">0 words typed</p>
       </div>
       <div class="mode-block" id="block-tap" role="tabpanel" aria-labelledby="tab-tap" hidden>
@@ -205,7 +205,7 @@
             <h2 class="card-title" id="result-title" data-i18n="read.passage">Passage</h2>
             <span class="meta-chip" id="result-meta"></span>
           </div>
-          <div class="passage passage-read" id="result-passage-body" lang="hi"></div>
+          <div class="passage passage-read" id="result-passage-body" lang="en"></div>
           <div id="audio-host"></div>
         </section>
 
@@ -248,7 +248,7 @@
     <div class="roster-head">
       <div>
         <h1 class="page-title" data-i18n="roster.title">Class Groups &amp; Anonymized Roster</h1>
-        <p class="page-sub" id="roster-sub">Class 5A · Hindi</p>
+        <p class="page-sub" id="roster-sub">Class 5A</p>
         <p class="print-meta" id="print-date"></p>
       </div>
       <div class="stack stack-wide" id="roster-stack"></div>
@@ -296,7 +296,7 @@
   </section>
 
   <section class="view" id="view-remediation">
-    <div class="crumbs"><span data-i18n="rem.crumb">Remediation &amp; Action Plan</span><span class="crumb-sep">·</span><span class="crumb-now" id="rem-class">Class 5A · Hindi</span></div>
+    <div class="crumbs"><span data-i18n="rem.crumb">Remediation &amp; Action Plan</span><span class="crumb-sep">·</span><span class="crumb-now" id="rem-class">Class 5A · English</span></div>
     <h1 class="page-title" data-i18n="rem.title">Tomorrow's 15-minute remediation plan</h1>
     <p class="page-sub" id="rem-sub" data-i18n="rem.sub">Targeted classroom interventions from the latest assessment.</p>
 

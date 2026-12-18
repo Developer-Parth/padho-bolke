@@ -8,9 +8,10 @@
   var META_KEY = "padho-bolke-class-meta";
   var ROSTER_KEY = "padho-bolke-roster-v1";
   var LANG_KEY = "padho-bolke-lang";
+  var DEFAULT_LANG = "en";
   /* ---------- interface language ---------- */
-  // One key per visible string. Hindi is the default; the passages, the ASER
-  // level names, the student names and the stumble words never translate.
+  // English is the first-open default. A saved choice wins; the original text
+  // of recorded passages, student names and stumble words is never translated.
   var STRINGS = {
     "clip.nameReviewTitle": { hi: "मिलते-जुलते नामों की जाँच करें", en: "Review matching student names" },
     "clip.nameReviewHint": { hi: "एक नाम तभी रखें जब रिकॉर्डिंग उसी बच्चे की हों। अलग बच्चे हों तो सूची में उनके नाम बदलें।", en: "Keep a shared name only if the recordings are for the same student. If they are different students, edit their names in the list." },
@@ -401,7 +402,7 @@
     anonymized: true,
     sort: "wpm-desc",
     search: "",
-    lang: "hi",
+    lang: loadLang(),
     className: "Class 5A",
     language: "Hindi",
     demo: false,
@@ -566,7 +567,7 @@
       var stored = localStorage.getItem(LANG_KEY);
       if (stored === "hi" || stored === "en") return stored;
     } catch (e) {}
-    return "hi";
+    return DEFAULT_LANG;
   }
   function saveLang() {
     try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
@@ -575,7 +576,7 @@
   // order: "over {seconds} seconds" cannot be built by gluing strings together.
   function t(key, vars) {
     var entry = STRINGS[key];
-    var text = entry ? (entry[state.lang] || entry.hi || entry.en || key) : key;
+    var text = entry ? (entry[state.lang] || entry[DEFAULT_LANG] || key) : key;
     if (!vars) return text;
     return String(text).replace(/\{(\w+)\}/g, function (whole, name) {
       return vars[name] == null ? whole : String(vars[name]);
@@ -1069,15 +1070,7 @@
     if (!message) { node.hidden = true; node.textContent = ""; return; }
     node.textContent = message;
     node.hidden = false;
-    if (tone === "info") {
-      node.style.background = "#EFF6FF";
-      node.style.borderColor = "#DBEAFE";
-      node.style.color = "#1D4ED8";
-    } else {
-      node.style.background = "";
-      node.style.borderColor = "";
-      node.style.color = "";
-    }
+    node.classList.toggle("is-info", tone === "info");
   }
 
   function describeDropTargets() {
@@ -1844,7 +1837,7 @@
   // Month names come from the browser's own locale data, so a third language
   // later needs no month table of its own.
   function localeTag() {
-    return state.lang === "en" ? "en-IN" : "hi-IN";
+    return state.lang === "hi" ? "hi-IN" : "en-IN";
   }
   function formatRunDate(ts) {
     var d = new Date(ts == null ? Date.now() : ts);
@@ -2631,7 +2624,7 @@
     var w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
     if (!peaks || !peaks.length) {
-      ctx.strokeStyle = "#E5E7EB";
+      ctx.strokeStyle = "#3d6b53";
       ctx.beginPath();
       ctx.moveTo(0, h / 2);
       ctx.lineTo(w, h / 2);
@@ -2642,7 +2635,7 @@
     for (var i = 0; i < n; i++) {
       var bh = Math.max(2, peaks[i] * (h - 4));
       var x = i * bw;
-      ctx.fillStyle = (progress != null && i / n <= progress) ? "#1F2937" : "#CBD5E1";
+      ctx.fillStyle = (progress != null && i / n <= progress) ? "#0c2018" : "#3d6b53";
       ctx.fillRect(x, (h - bh) / 2, Math.max(1, bw - 1.2), bh);
     }
   }
@@ -3419,7 +3412,6 @@
     try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
   }
   injectStyle();
-  state.lang = loadLang();
   buildLangPicker();
   applyStatic();
   loadDocumentModule();

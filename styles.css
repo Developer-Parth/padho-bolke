@@ -516,3 +516,107 @@ button,.btn,.mode-tab,select{white-space:nowrap}
 /* A long recording filename must not push the review actions off-screen. */
 #batch-name-review-list{overflow-wrap:anywhere}
 #batch-name-review .actions-right{flex-wrap:wrap}
+
+/* Landing palette for screen only. The A4 sheet still uses the original print rules. */
+@media screen {
+  :root{
+    --page:#ddf7e8;--wash:#c3efd8;--edge:#a6e3c7;--card:#f6fdf9;--tint:var(--wash);
+    --ink:#0c2018;--ink-2:#123b28;--ink-3:#2c5340;--ink-4:#3d6b53;
+    --line:var(--ink);--line-2:var(--wash);--blue:#4da2ff;--ember:#fb4903;--ember-down:#e04200;--sun:#ffd731;
+    --green:var(--ink-2);--green-hi:var(--ink);--green-2:var(--ink-3);--green-soft:var(--wash);
+    --gold:var(--ink);--gold-soft:var(--sun);--red:#75300e;--red-soft:#ffdfcd;
+    --radius:22px;--radius-sm:12px;--ring:none;
+    --display:"Figtree","Noto Sans Devanagari",system-ui,sans-serif;
+    --outline-inset:inset 0 0 0 1px var(--ink);
+    --card-shadow:inset 0 0 0 1px var(--ink), 0 3px 0 var(--edge);
+  }
+  body{background:var(--page)}
+  :is(.page-title,.section-title,.card-title,.mini-title,.sheet-title,.col-title,.plan-title,.word-big){
+    font-family:var(--display);color:var(--ink);font-weight:850;line-height:1.12;letter-spacing:-.025em;
+  }
+  html[lang="hi"] :is(.page-title,.section-title,.card-title,.mini-title,.sheet-title,.col-title,.plan-title,.word-big){
+    font-weight:850;line-height:1.24;letter-spacing:normal;
+  }
+  .topbar{background:var(--page)}
+  .topbar-sep{background:transparent}
+  .brand{background:var(--card);border-radius:999px;padding:4px 9px;box-shadow:inset 0 0 0 2px var(--ink)}
+  .brand svg{color:var(--ink-2)}
+  .class-chip,.teacher-chip{background:var(--card);border-color:var(--ink)}
+  .avatar{background:var(--edge);color:var(--ink)}
+  .topnav{background:var(--wash);border-color:var(--ink);box-shadow:var(--outline-inset)}
+  .navlink:hover,.icon-btn:hover,.teacher-chip:hover,.menu-item:hover{background:var(--edge);color:var(--ink)}
+  .navlink.is-on,.lang-picker select,.lang-picker select:hover{
+    background:var(--blue);color:var(--ink);border-color:var(--ink);box-shadow:var(--outline-inset);font-weight:750;
+  }
+  .demo-badge{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+  .sample-note,.notice{background:var(--card);color:var(--ink);border-color:var(--ink)}
+  :is(#batch-name-review-title,.sample-note-x){background:var(--sun);color:var(--ink);border-radius:999px}
+  #batch-name-review-title{display:inline-block;padding:2px 8px}
+  .demo-dot{background:var(--ink)}
+  .sample-note-text,.sample-note-x{color:var(--ink)}
+  .sample-note{border-left-width:1px}
+  #passage-file-note.is-info{background:var(--wash);color:var(--ink-2);border-color:var(--ink)}
+  .notice,.sample-note{border-radius:16px;box-shadow:var(--outline-inset)}
+  .sample-note{box-shadow:var(--outline-inset),inset 5px 0 0 var(--sun)}
+  :is(.card,.figures,.column,.menu,.roster-recovery,.empty-card,.group-card,.word-card,.plan-card,.sheet,.player,.hist-trend){
+    background:var(--card);border:1px solid var(--ink);border-radius:var(--radius);box-shadow:var(--card-shadow);
+  }
+  :is(.group-card,.player,.hist-trend){border-radius:16px}
+  .column{background:var(--wash)}
+  .plan-card:nth-child(1),.plan-card:nth-child(3){background:var(--card);border-color:var(--ink)}
+  .word-card{border-radius:20px}
+  .sheet{border-radius:26px;box-shadow:var(--outline-inset),0 6px 0 var(--edge)}
+  .sheet::backdrop{background:rgba(12,32,24,.56)}
+  .sheet-head,.sheet-foot,.hist-row,.figure,.figure:last-child{border-color:transparent}
+  .sheet-foot{background:var(--card)}
+  .hist-bar{background:var(--wash)}
+  .hist-g1{background:var(--ember)} .hist-g2{background:var(--blue)} .hist-g3{background:var(--ink-2)}
+  .btn,.chip,.pending-chip,.imp-name,.col-more{
+    background:var(--card);color:var(--ink);border-color:var(--ink);border-radius:999px;
+  }
+  .btn:hover,.chip:hover,.group-card:hover,.col-more:hover,.pending-name:hover{background:var(--wash);color:var(--ink);border-color:var(--ink)}
+  .btn-primary,.btn-primary:hover{background:var(--ember);color:var(--ink);border-color:var(--ink);font-weight:750;box-shadow:var(--outline-inset)}
+  .btn-primary:active{background:var(--ember-down);color:#000}
+  .btn[disabled],.play-btn[disabled]{opacity:1;color:var(--ink-3);background:var(--wash);border-color:var(--ink-3);box-shadow:none}
+  .chip.is-on,.mode-tab.is-on{background:var(--blue);color:var(--ink);border-color:var(--ink);box-shadow:var(--outline-inset)}
+  .mode-tabs{background:var(--wash);box-shadow:var(--outline-inset)}
+  .mode-tab:hover{background:var(--edge);color:var(--ink)}
+  .mode-tab.is-on:hover{background:var(--blue)}
+  .linkish{color:var(--ink-2);border:0;text-decoration:underline;text-underline-offset:3px}
+  .drop,.col-empty{background:var(--wash);border:2px solid var(--ink);border-radius:20px;color:var(--ink)}
+  .drop:hover,.drop.is-over{background:var(--edge);border-color:var(--ink)}
+  .drop svg{color:var(--ink-2)}
+  .text-input,.passage-input,.search,.select select{
+    border-color:var(--ink);background:var(--card);color:var(--ink);border-radius:12px;box-shadow:var(--outline-inset);
+  }
+  .search input{background:transparent}
+  :is(input,textarea)::placeholder{color:var(--ink-3);opacity:1}
+  .clip-input[aria-invalid="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+  :is(.clip-row,.student-card,.word-chip){background:var(--card);border-color:var(--ink);border-radius:16px;box-shadow:var(--outline-inset)}
+  .word-chip{border-radius:12px}
+  .status-red,.status-amber,.status-green,.status-grey,.wpm-red,.wpm-amber,.wpm-green,.stumble-chip,.stumble-none,.figure-flag{
+    color:var(--ink);border-radius:999px;
+  }
+  .flag{font-size:11px;font-weight:750;border-radius:999px;padding:2px 6px;white-space:nowrap}
+  .flag-2{color:var(--ink-2);background:var(--sun)}
+  .flag-3{color:var(--ink-2);background:var(--wash)}
+  .status-red,.wpm-red,.stumble-chip,.flag-1,.figure-flag.flag-1{background:var(--red-soft);color:var(--red)}
+  .status-amber,.wpm-amber,.figure-flag.flag-2{background:var(--sun);color:var(--ink)}
+  .status-green,.wpm-green,.stumble-none,.figure-flag.flag-3{background:var(--wash);color:var(--ink-2)}
+  .status-grey,.count-chip,.meta-chip,.word-count,.tag-chip,.student-level{background:var(--wash);color:var(--ink-2)}
+  .figure strong{font-weight:850;line-height:1.04}
+  .stack{background:var(--card);border-color:var(--ink);box-shadow:var(--outline-inset)}
+  .stack span,.stack .stack-empty{color:var(--ink)}
+  .stack-g1{background:var(--sun)} .stack-g2{background:var(--blue)} .stack-g3{background:var(--edge)}
+  .play-btn{background:var(--blue);color:var(--ink);box-shadow:var(--outline-inset)}
+  .passage-read .w.miss{border-bottom-color:var(--ember-down);color:var(--red)}
+  .toast{background:var(--ink);color:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--edge)}
+  .skip:focus{background:var(--card);color:var(--ink);border-color:var(--ink)}
+  /* Dark 3px ring against light mint, blue, yellow and ember; keep the visible gap. */
+  :where(button,a,select,input,textarea,[tabindex]):focus-visible,
+  :is(.btn,.chip,.navlink,.icon-btn,.teacher-chip,.mode-tab,.student-history,.student-delete,.pending-name,.pending-x,.sample-note-x,.sheet-x,.clip-x,.group-card,.brand,.play-btn,.text-input,.passage-input,.drop,.lang-picker select):focus-visible{
+    outline:3px solid var(--ink);outline-offset:2px;
+  }
+  .search:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+  .search input:focus-visible{outline:none} /* the whole search control is outlined above */
+}
