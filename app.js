@@ -331,10 +331,15 @@
       top.appendChild(c.durationNode);
       var statuses = {
         queued: ["Queued", "grey"], transcribing: ["Transcribing", "amber"],
-        done: ["Done", "green"], failed: ["Failed", "red"]
+        retrying: ["Retrying", "amber"], done: ["Done", "green"], failed: ["Failed", "red"]
       };
-      var status = statuses[c.status];
-      top.appendChild(el("span", "status status-" + status[1], status[0]));
+      var status = statuses[c.status] || statuses.queued;
+      var chip = el("span", "status status-" + status[1], status[0]);
+      chip.title = status[0];
+      top.appendChild(chip);
+      var elapsed = el("span", "clip-elapsed", clipElapsedText(c));
+      c.elapsedNode = elapsed;
+      top.appendChild(elapsed);
       li.appendChild(top);
 
       var controls = el("div", "clip-controls");
@@ -387,6 +392,12 @@
       host.appendChild(li);
     });
     updateBatchButton();
+  }
+
+  function clipElapsedText(clip) {
+    if (!clip || !clip.startedAt) return "";
+    var secs = Math.max(0, Math.round((Date.now() - clip.startedAt) / 1000));
+    return secs + "s";
   }
 
   function updateBatchButton() {
@@ -475,6 +486,34 @@
     return bytes;
   }
 
+  // A gateway error is the platform or the provider outliving the request, not
+  // a bad clip. It is the one failure worth repeating once; everything else
+  // would fail again and its message is the useful part.
+  var GATEWAY_STATUS = [502, 503, 504];
+  var RETRY_PAUSE_MS = 1500;
+
+  function isGatewayError(err) {
+    return !!err && GATEWAY_STATUS.indexOf(err.status) >= 0;
+  }
+
+  function pause(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  async function transcribeWithRetry(audio, onRetry, onAttempt) {
+    try {
+      return await transcribeClip(audio);
+    } catch (e) {
+      if (!isGatewayError(e)) throw e;
+      if (onRetry) onRetry(e);
+      await pause(RETRY_PAUSE_MS);
+      // The second attempt is a normal attempt: the row goes back to
+      // Transcribing so a slow retry never looks stuck on Retrying.
+      if (onAttempt) onAttempt();
+      return await transcribeClip(audio);
+    }
+  }
+
   async function transcribeClip(audio) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, 65000);
@@ -488,9 +527,11 @@
       var data = await response.json().catch(function () { return null; });
       if (!response.ok) {
         var reason = data && typeof data.error === "string" && data.error;
-        throw new Error(reason || (response.status === 404 || response.status === 405 || response.status === 501
+        var failure = new Error(reason || (response.status === 404 || response.status === 405 || response.status === 501
           ? "Clip scoring needs the online Padho Bolke server. Use the online app or try Type heard or Tap words."
           : "Transcription failed (HTTP " + response.status + ")."));
+        failure.status = response.status;
+        throw failure;
       }
       if (!data || typeof data.text !== "string" || !data.text.trim()) throw new Error("The speech service returned no transcript.");
       return data.text;
@@ -527,11 +568,25 @@
       for (var i = 0; i < clips.length; i++) {
         var clip = clips[i];
         clip.status = "transcribing";
+        clip.startedAt = Date.now();
+        clip.error = "";
         $("#batch-progress").textContent = "Scoring clip " + (i + 1) + " of " + clips.length + "…";
         renderClipList();
+        var ticker = setInterval(function () {
+          if (clip.elapsedNode) clip.elapsedNode.textContent = clipElapsedText(clip);
+          if (state.batchRunning) {
+            $("#batch-progress").textContent = "Scoring clip " + (i + 1) + " of " + clips.length + " · " + clipElapsedText(clip);
+          }
+        }, 1000);
         try {
           var audio = await prepareClip(clip.file);
-          var transcript = await transcribeClip(audio);
+          var transcript = await transcribeWithRetry(audio, function () {
+            clip.status = "retrying";
+            renderClipList();
+          }, function () {
+            clip.status = "transcribing";
+            renderClipList();
+          });
           clip.result = assessmentResult(clip.student.trim(), "batch", passage, transcript, audio.seconds);
           clip.result.trimmed = audio.trimmed;
           saveAssessment(clip.result);
@@ -540,6 +595,9 @@
         } catch (e) {
           clip.status = "failed";
           clip.error = e && e.message ? e.message : "This clip could not be scored.";
+        } finally {
+          clearInterval(ticker);
+          clip.startedAt = 0;
         }
         renderClipList();
         if (clip.status === "done") {

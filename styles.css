@@ -123,6 +123,7 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
 .batch-actions .btn{margin-left:auto;white-space:nowrap}
 .clip-name{font-size:12.5px;color:var(--ink-2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .clip-dur{font-size:11.5px;color:var(--ink-4)}
+.clip-elapsed{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .clip-x{background:none;border:0;color:var(--ink-4);cursor:pointer;font-size:15px;line-height:1;padding:2px 4px}
 .clip-x:hover{color:var(--red)}
 .clip-x:disabled{opacity:.4;cursor:not-allowed}
