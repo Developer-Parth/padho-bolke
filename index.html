@@ -116,6 +116,15 @@
       <p class="card-sub clip-privacy" id="clip-privacy" data-i18n="setup.clipPrivacy">Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.</p>
       <p class="card-sub" id="batch-note" data-i18n="setup.batchNote">Scoring a clip can take up to about a minute. Clips are scored one at a time.</p>
       <ul class="clip-list" id="clip-list"></ul>
+      <section class="notice" id="batch-name-review" aria-labelledby="batch-name-review-title" hidden>
+        <strong id="batch-name-review-title" data-i18n="clip.nameReviewTitle">Review matching student names</strong>
+        <p data-i18n="clip.nameReviewHint">Keep a shared name only if the recordings are for the same student. If they are different students, edit their names in the list.</p>
+        <ul id="batch-name-review-list" aria-live="polite"></ul>
+        <div class="actions-right">
+          <button class="btn" id="batch-name-edit" type="button" data-i18n="clip.nameReviewEdit">Edit names</button>
+          <button class="btn btn-primary" id="batch-name-confirm" type="button" data-i18n="clip.nameReviewConfirm">Confirm names and score</button>
+        </div>
+      </section>
       <div class="batch-actions" id="batch-actions" hidden>
         <span class="muted" id="batch-progress" aria-live="polite"></span>
         <button class="btn btn-primary" id="btn-score-clips" type="button" data-i18n="setup.scoreClips">Score clips</button>

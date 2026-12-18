@@ -12,6 +12,14 @@
   // One key per visible string. Hindi is the default; the passages, the ASER
   // level names, the student names and the stumble words never translate.
   var STRINGS = {
+    "clip.nameReviewTitle": { hi: "मिलते-जुलते नामों की जाँच करें", en: "Review matching student names" },
+    "clip.nameReviewHint": { hi: "एक नाम तभी रखें जब रिकॉर्डिंग उसी बच्चे की हों। अलग बच्चे हों तो सूची में उनके नाम बदलें।", en: "Keep a shared name only if the recordings are for the same student. If they are different students, edit their names in the list." },
+    "clip.nameReviewFile": { hi: "क्लिप {number}: {file}", en: "Clip {number}: {file}" },
+    "clip.nameReviewRepeated": { hi: "{name} के नाम पर एक से ज़्यादा क्लिप हैं: {files}।", en: "More than one clip is named {name}: {files}." },
+    "clip.nameReviewExisting": { hi: "{name} पहले से कक्षा सूची में है या उसकी जाँच सहेजी गई है: {files}।", en: "{name} is already on the class list or has saved checks: {files}." },
+    "clip.nameReviewAmbiguous": { hi: "कक्षा में ये अलग नाम हैं: {existing}। इन क्लिप ({files}) के नाम ठीक वैसे ही लिखें जैसे उन्हें सहेजना है। पुराने रिकॉर्ड नहीं मिलाए जाएँगे।", en: "There are separate class records or entries for {existing}. For these clips ({files}), enter the exact names to save. Existing records will not be merged." },
+    "clip.nameReviewEdit": { hi: "नाम बदलें", en: "Edit names" },
+    "clip.nameReviewConfirm": { hi: "नामों की पुष्टि कर स्कोर करें", en: "Confirm names and score" },
     "capture.start": { hi: "रिकॉर्ड करें", en: "Record audio" },
     "capture.stop": { hi: "रिकॉर्डिंग रोकें", en: "Stop recording" },
     "capture.opening": { hi: "माइक खुल रहा है…", en: "Opening microphone…" },
@@ -386,6 +394,7 @@
     batchRunning: false,
     batchCapture: null,
     zipLoading: false,
+    nameReviewSignature: "",
     batchInputMessage: null,
     clearUndo: null,
     studentName: "",
@@ -595,6 +604,7 @@
       node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
     });
     renderBatchCapture();
+    renderBatchNameReview(pendingClips());
     var picker = document.getElementById("lang-select");
     if (picker) picker.value = state.lang;
     var dropSub = document.querySelector("#drop .drop-sub");
@@ -866,6 +876,7 @@
         input.addEventListener("input", function () {
           c.student = input.value;
           input.removeAttribute("aria-invalid");
+          updateBatchButton();
         });
         c.studentInput = input;
         controls.appendChild(input);
@@ -902,12 +913,81 @@
     return secs + "s";
   }
 
+  function pendingClips() {
+    return state.clips.filter(function (c) { return c.status === "queued" || c.status === "failed"; });
+  }
+
+  function checkNameKey(name) {
+    return normalizeNameKey(cleanText(name, 80).normalize("NFC"));
+  }
+
+  function batchNameGroups(clips) {
+    var groups = new Map();
+    var known = new Map();
+    state.roster.concat(state.classRows.map(function (row) { return row.name; })).forEach(function (name) {
+      var label = cleanText(name, 80), key = checkNameKey(label);
+      if (!key) return;
+      if (!known.has(key)) known.set(key, new Set());
+      known.get(key).add(label);
+    });
+    clips.forEach(function (clip) {
+      var label = cleanText(clip.student, 80), key = checkNameKey(label);
+      if (!key) return;
+      if (!groups.has(key)) groups.set(key, { label: label, clips: [], existing: Array.from(known.get(key) || []).sort() });
+      groups.get(key).clips.push(clip);
+    });
+    return Array.from(groups.values()).filter(function (group) {
+      return group.clips.length > 1 || (group.existing.length > 0 && group.clips.some(function (clip) {
+        return clip.suggestedName && checkNameKey(clip.student) === checkNameKey(clip.suggestedName);
+      }));
+    }).map(function (group) {
+      // Keep exact roster spellings whenever there is one unambiguous record
+      // to match. Never merge two pre-existing spellings into one student.
+      group.target = group.existing.length === 1 ? group.existing[0] : group.existing.length === 0 ? group.label : "";
+      return group;
+    });
+  }
+
+  function nameReviewSignature(groups) {
+    return JSON.stringify(groups.map(function (g) {
+      return [g.target, g.existing, g.clips.map(function (c) { return [c.url, c.student]; })];
+    }));
+  }
+
+  function renderBatchNameReview(clips, groups) {
+    var review = $("#batch-name-review");
+    if (!review) return;
+    groups = groups || batchNameGroups(clips);
+    state.nameReviewSignature = nameReviewSignature(groups);
+    review.hidden = !groups.length || state.batchRunning;
+    $("#btn-score-clips").hidden = !review.hidden;
+    if (review.hidden) return;
+    var list = $("#batch-name-review-list");
+    list.replaceChildren();
+    groups.forEach(function (g) {
+      var files = g.clips.map(function (c) {
+        // If two ZIP subfolders hold the same basename, include the queue row
+        // number so a teacher can still tell which name fields to inspect.
+        return t("clip.nameReviewFile", { number: state.clips.indexOf(c) + 1, file: c.name });
+      }).join(", ");
+      var key = g.existing.length > 1 ? "clip.nameReviewAmbiguous" : g.existing.length ? "clip.nameReviewExisting" : "clip.nameReviewRepeated";
+      list.appendChild(el("li", null, t(key, { name: g.target || g.label, files: files, existing: g.existing.join(", ") })));
+    });
+    $("#batch-name-confirm").disabled = !!(state.batchCapture || state.zipLoading || !countWords($("#passage-text").value) || clips.some(function (clip) { return !checkNameKey(clip.student); }));
+  }
+
+  function reviewBatchNames() {
+    var groups = batchNameGroups(pendingClips());
+    if (groups.length && groups[0].clips[0].studentInput) groups[0].clips[0].studentInput.focus();
+  }
+
   function updateBatchButton() {
-    var pending = state.clips.filter(function (c) { return c.status === "queued" || c.status === "failed"; });
+    var pending = pendingClips();
     var button = $("#btn-score-clips");
     $("#batch-actions").hidden = !state.clips.length;
     button.disabled = state.batchRunning || !!state.batchCapture || !!state.zipLoading || !pending.length || !countWords($("#passage-text").value);
     renderBatchCapture();
+    renderBatchNameReview(pending);
     button.textContent = state.batchRunning ? t("clip.scoring") : pending.length ? t(pending.length === 1 ? "clip.scoreOne" : "clip.scoreMany", { n: pending.length }) : t("setup.scoreClips");
   }
 
@@ -1061,8 +1141,9 @@
 
   function enqueueClip(file, student, duration) {
     if (state.clips.length >= MAX_CLIPS || !file.size || file.size > MAX_CLIP_BYTES) return false;
-    var clip = { name: file.name, url: URL.createObjectURL(file), dur: duration || 0, file: file, student: student || "", status: "queued" };
+    var clip = { name: file.name, url: URL.createObjectURL(file), dur: duration || 0, file: file, student: student || "", suggestedName: student || "", status: "queued" };
     state.clips.push(clip);
+    if (!state.batchRunning) $("#batch-progress").textContent = "";
     var probe = new Audio(clip.url);
     probe.preload = "metadata";
     probe.addEventListener("loadedmetadata", function () {
@@ -1330,13 +1411,13 @@
     }
   }
 
-  async function scoreBatch() {
+  async function scoreBatch(confirmSignature) {
     if (state.batchRunning || state.batchCapture || state.zipLoading) return;
-    var clips = state.clips.filter(function (c) { return c.status === "queued" || c.status === "failed"; });
+    var clips = pendingClips();
     if (!clips.length) return;
     var passage = state.passage;
     if (!passage || !countWords(passage.text)) { toast(t("toast.passageFirstDot")); return; }
-    var unnamed = clips.find(function (c) { return !c.student.trim(); });
+    var unnamed = clips.find(function (c) { return !checkNameKey(c.student); });
     if (unnamed) {
       toast(t("toast.addNamePerClip"));
       unnamed.studentInput.setAttribute("aria-invalid", "true");
@@ -1347,7 +1428,17 @@
       toast(t("toast.offlineBatch"));
       return;
     }
+    var groups = batchNameGroups(clips);
+    if (groups.length && confirmSignature !== nameReviewSignature(groups)) {
+      renderBatchNameReview(clips, groups);
+      $("#batch-name-confirm").focus();
+      return;
+    }
+    groups.forEach(function (g) {
+      if (g.target) g.clips.forEach(function (clip) { clip.student = g.target; });
+    });
     state.batchRunning = true;
+    renderBatchNameReview(clips, groups);
     clips.forEach(function (c) { c.status = "queued"; c.error = ""; });
     var succeeded = 0;
     try {
@@ -1374,7 +1465,7 @@
             clip.status = "transcribing";
             renderClipList();
           });
-          clip.result = assessmentResult(clip.student.trim(), "batch", passage, transcript, audio.seconds);
+          clip.result = assessmentResult(cleanText(clip.student, 80), "batch", passage, transcript, audio.seconds);
           clip.result.trimmed = audio.trimmed;
           saveAssessment(clip.result);
           clip.status = "done";
@@ -3153,7 +3244,9 @@
   /* ---------- wiring ---------- */
   function wire() {
     $("#clip-privacy").textContent = t("setup.clipPrivacy");
-    $("#btn-score-clips").addEventListener("click", scoreBatch);
+    $("#btn-score-clips").addEventListener("click", function () { scoreBatch(); });
+    $("#batch-name-edit").addEventListener("click", reviewBatchNames);
+    $("#batch-name-confirm").addEventListener("click", function () { scoreBatch(state.nameReviewSignature); });
     var batchRecord = $("#btn-record-clip");
     if (batchRecord) batchRecord.addEventListener("click", toggleBatchCapture);
     document.addEventListener("visibilitychange", function () { if (document.hidden) stopBatchCapture(); });

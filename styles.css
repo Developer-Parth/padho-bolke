@@ -512,3 +512,7 @@ button,.btn,.mode-tab,select{white-space:nowrap}
 .batch-record-time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #batch-record-limit{margin-top:8px}
 @media(max-width:420px){.batch-inputs{gap:8px}.batch-recorder .btn{font-size:12px;padding-inline:8px}}
+
+/* A long recording filename must not push the review actions off-screen. */
+#batch-name-review-list{overflow-wrap:anywhere}
+#batch-name-review .actions-right{flex-wrap:wrap}
