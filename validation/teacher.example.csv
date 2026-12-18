@@ -1,0 +1,12 @@
+# Hand-scored rows for the eight sample recordings.
+# Copy this file to validation/teacher.csv to see the full agreement report.
+# id, words correct per minute, words attempted, ASER level (beginner|letter|word|para|story)
+id,wcpm,attempted,level
+r01,38,28,para
+r02,31,34,para
+r03,22,18,word
+r04,46,41,para
+r05,28,35,word
+r06,26,30,word
+r07,45,37,para
+r08,0,0,beginner
