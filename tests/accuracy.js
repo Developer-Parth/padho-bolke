@@ -27,9 +27,9 @@ const pieces = [
   src.match(/var NUKTA_MAP = \{[^}]*\};/)[0],
   src.match(/var PHON_FOLD = \{[\s\S]*?\};/)[0],
   "var PUNCT = /[\u0964\u0965,;:!?\"'\u2019\u201c\u201d()\\[\\]{}<>…—–\\-\\.\\/\\\\|*_~`^%$#@+=]/g;",
-  "var MATCH_THRESHOLD = 0.78, STUMBLE_MIN = 0.45, STRONG_THRESHOLD = 0.9, WPM_CEILING = 180;"
+  "var MATCH_THRESHOLD = 0.78, STUMBLE_MIN = 0.45, STRONG_THRESHOLD = 0.82, WPM_CEILING = 180;"
 ];
-["normalizeToken", "levenshtein", "phoneticKey", "similarity", "align", "tokenize", "displayTokens", "inferLevel", "stuckFromStatus", "scoreRun"].forEach(function (n) { pieces.push(grab(n)); });
+["normalizeToken", "levenshtein", "phoneticKey", "similarity", "align", "tokenize", "displayTokens", "inferLevel", "fluencyGuard", "stuckFromStatus", "scoreRun"].forEach(function (n) { pieces.push(grab(n)); });
 eval(pieces.join("\n"));
 
 const PASSAGE = "हमारे गाँव के पास एक नदी बहती है। नदी का पानी ठंडा और साफ़ है। सुबह लोग नदी पर कपड़े धोने आते हैं। बच्चे किनारे पर खेलते हैं। शाम को सूरज नदी में डूबता दिखता है।";

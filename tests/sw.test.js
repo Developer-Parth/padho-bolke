@@ -103,8 +103,8 @@ async function ok(name, fn) {
     let done;
     fire(s, 'install', { waitUntil: (p) => { done = p; } });
     await done;
-    assert.equal(s.PB_BUILD, '2026-12-18.1');
-    assert.deepEqual(Object.keys(s.__opened), ['padho-bolke-2026-12-18.1']);
+    assert.equal(s.PB_BUILD, '2026-12-18.2');
+    assert.deepEqual(Object.keys(s.__opened), ['padho-bolke-2026-12-18.2']);
   });
 
   await ok('install caches the shell and takes over at once', async () => {
@@ -112,7 +112,7 @@ async function ok(name, fn) {
     let done;
     fire(s, 'install', { waitUntil: (p) => { done = p; } });
     await done;
-    const added = Array.from(s.__opened['padho-bolke-2026-12-18.1'].added, (u) => u.replace(ORIGIN + '/', ''));
+    const added = Array.from(s.__opened['padho-bolke-2026-12-18.2'].added, (u) => u.replace(ORIGIN + '/', ''));
     assert.deepEqual(added.sort(), ['', 'app.js', 'build.js', 'content.js', 'fonts-a.css', 'index.html', 'motion.js', 'styles.css'].sort());
     assert.equal(s.__skipped, true);
   });
@@ -172,13 +172,13 @@ async function ok(name, fn) {
 
   await ok('activate deletes old caches and keeps only this build', async () => {
     const s = makeSandbox({});
-    await s.caches.open('padho-bolke-2026-12-17.4');
     await s.caches.open('padho-bolke-2026-12-18.1');
+    await s.caches.open('padho-bolke-2026-12-18.2');
     await s.caches.open('some-other-app');
     let done;
     fire(s, 'activate', { waitUntil: (p) => { done = p; } });
     await done;
-    assert.deepEqual(Array.from(s.__deleted), ['padho-bolke-2026-12-17.4']);
+    assert.deepEqual(Array.from(s.__deleted), ['padho-bolke-2026-12-18.1']);
     assert.equal(s.__claimed, true);
     assert.ok(Object.keys(s.__opened).includes('some-other-app'), 'another app\'s cache must be left alone');
   });

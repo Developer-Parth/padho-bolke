@@ -25,9 +25,9 @@ const pieces = [
   src.match(/var NUKTA_MAP = \{[^}]*\};/)[0],
   src.match(/var PHON_FOLD = \{[\s\S]*?\};/)[0],
   "var PUNCT = /[\u0964\u0965,;:!?\"'\u2019\u201c\u201d()\\[\\]{}<>…—–\\-\\.\\/\\\\|*_~`^%$#@+=]/g;",
-  "var MATCH_THRESHOLD = 0.78, STUMBLE_MIN = 0.45, STRONG_THRESHOLD = 0.9, WPM_CEILING = 180;"
+  "var MATCH_THRESHOLD = 0.78, STUMBLE_MIN = 0.45, STRONG_THRESHOLD = 0.82, WPM_CEILING = 180;"
 ];
-["normalizeToken", "levenshtein", "phoneticKey", "similarity", "align", "tokenize", "displayTokens", "inferLevel", "stuckFromStatus", "scoreRun"].forEach(function (n) { pieces.push(grab(n)); });
+["normalizeToken", "levenshtein", "phoneticKey", "similarity", "align", "tokenize", "displayTokens", "inferLevel", "fluencyGuard", "stuckFromStatus", "scoreRun"].forEach(function (n) { pieces.push(grab(n)); });
 eval(pieces.join("\n"));
 
 let pass = 0, fail = 0;
@@ -73,6 +73,14 @@ check("a long passage read partly cannot be a fluent level", partial.level === "
 
 const full = scoreRun(longPassage, longPassage, 60);
 check("reading the whole long passage is story level", full.level === "story", "level " + full.level);
+
+// The rate guard: accuracy alone must not make a slow reading fluent.
+const slowPassage = "मेरा घर बहुत बड़ा है";
+const slowHeard = "मेरा घर बहुत बड़ा है जल कम";
+const slow = scoreRun(slowPassage, slowHeard, 60);
+check("a 5 wpm run at full accuracy is not labelled para",
+  slow.level !== "para", "level " + slow.level + " at " + slow.wpm + " wpm, acc " + Math.round(slow.acc * 100) + "%");
+check("the rate guard steps it down to letter", slow.level, "letter");
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

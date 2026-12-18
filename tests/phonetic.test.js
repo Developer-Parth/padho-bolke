@@ -29,9 +29,9 @@ const pieces = [
   src.match(/var NUKTA_MAP = \{[^}]*\};/)[0],
   src.match(/var PHON_FOLD = \{[\s\S]*?\};/)[0],
   "var PUNCT = /[\u0964\u0965,;:!?\"'\u2019\u201c\u201d()\\[\\]{}<>…—–\\-\\.\\/\\\\|*_~`^%$#@+=]/g;",
-  "var MATCH_THRESHOLD = 0.78, STUMBLE_MIN = 0.45, STRONG_THRESHOLD = 0.9, WPM_CEILING = 180;"
+  "var MATCH_THRESHOLD = 0.78, STUMBLE_MIN = 0.45, STRONG_THRESHOLD = 0.82, WPM_CEILING = 180;"
 ];
-["normalizeToken", "levenshtein", "phoneticKey", "similarity", "align", "tokenize", "displayTokens", "inferLevel", "stuckFromStatus", "scoreRun"].forEach(function (n) {
+["normalizeToken", "levenshtein", "phoneticKey", "similarity", "align", "tokenize", "displayTokens", "inferLevel", "fluencyGuard", "stuckFromStatus", "scoreRun"].forEach(function (n) {
   pieces.push(grab(n));
 });
 eval(pieces.join("\n"));
@@ -54,7 +54,7 @@ const same = [
   ["ज़रूर", "जरूर", "nukta written as the base letter"],
   ["पानी", "पानि", "long and short i"],
   ["स्कूल", "सकूल", "halant dropped"],
-  ["शाम", "साम", "sh and s"],
+  ["कसम", "कशम", "s and sh inside a word"],
   ["बच्चे", "वच्चे", "b and v"]
 ];
 
@@ -63,7 +63,11 @@ const different = [
   ["सूरज", "स्कूल", "sun and school"],
   ["पानी", "पत्थर", "water and stone"],
   ["बहुत", "भाई", "very and brother"],
-  ["खेलते", "कपड़े", "play and clothes"]
+  ["खेलते", "कपड़े", "play and clothes"],
+  ["शाम", "साम", "sh and s at the start of a word"],
+  ["साल", "शाल", "year and shawl"],
+  ["मान", "मन", "respect and mind"],
+  ["काम", "कम", "work and less"]
 ];
 
 for (const [a, b, why] of same) {

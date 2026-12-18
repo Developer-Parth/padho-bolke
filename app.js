@@ -1038,7 +1038,7 @@
   var NUKTA_MAP = { "\u0958": "क", "\u0959": "ख", "\u095A": "ग", "\u095B": "ज", "\u095C": "ड", "\u095D": "ढ", "\u095E": "फ", "\u095F": "य" };
   var PHON_FOLD = {
     "ज़": "ज", "ड़": "ड", "ढ़": "ढ", "फ़": "फ", "क़": "क", "ख़": "ख", "ग़": "ग", "य़": "य",
-    "ष": "श", "स": "श", "व": "ब", "ण": "न",
+    "ष": "श", "व": "ब", "ण": "न",
     "ि": "ी", "ु": "ू", "ॆ": "े", "ॊ": "ो",
     "ँ": "ं", "ॅ": "", "ॉ": "ो", "ऱ": "र", "ऩ": "न", "ऴ": "ळ"
   };
@@ -1046,9 +1046,14 @@
   function phoneticKey(word) {
     var s = word.normalize("NFC");
     s = Array.from(s).map(function (c) { return NUKTA_MAP[c] || c; }).join("");
-    s = Array.from(s).map(function (c) { return PHON_FOLD[c] !== undefined ? PHON_FOLD[c] : c; }).join("");
+    // स and श blur together inside a word but not at its start: साल and शाल are
+    // different words, and a child reading one for the other has misread it.
+    s = Array.from(s).map(function (c, i) {
+      if (c === "स" && i > 0) return "श";
+      return PHON_FOLD[c] !== undefined ? PHON_FOLD[c] : c;
+    }).join("");
     s = s.replace(/्/g, "").replace(/़/g, "");
-    s = s.replace(/ा/g, "");
+    // Long ā is not deleted: मान and मन, काम and कम are different words.
     s = s.replace(/ी+/g, "ी").replace(/ू+/g, "ू");
     return s;
   }
@@ -1063,7 +1068,10 @@
 
   var MATCH_THRESHOLD = 0.78;
   var STUMBLE_MIN = 0.45;
-  var STRONG_THRESHOLD = 0.9;
+  // A substitution at or above this is close enough not to be worth listing as
+  // a stumble. It was hard-coded as 0.82 in stuckFromStatus; this is the one
+  // place it lives now, at the value the accuracy set was calibrated against.
+  var STRONG_THRESHOLD = 0.82;
 
   function align(expected, heard) {
     var n = expected.length, m = heard.length;
@@ -1141,6 +1149,9 @@
     if (readShare < 0.25 && level !== "beginner") level = "letter";
     if (readShare < 0.5 && (level === "para" || level === "story")) level = "word";
     if (readShare < 0.85 && level === "story") level = "para";
+    // Accuracy alone cannot make a slow reading fluent: a level may not exceed
+    // what the rate supports.
+    level = fluencyGuard(level, wpm);
     return {
       tokens: tokens,
       status: res.status,
@@ -1170,7 +1181,7 @@
       run = [];
     }
     for (var i = 0; i < lastMatched; i++) {
-      var bad = status[i] === "skip" || (status[i] === "sub" && sims[i] < 0.82);
+      var bad = status[i] === "skip" || (status[i] === "sub" && sims[i] < STRONG_THRESHOLD);
       if (bad) run.push(tokens[i]);
       else flush();
     }
