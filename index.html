@@ -159,9 +159,53 @@ html[lang=en] .band h2{font-family:Figtree,var(--body);letter-spacing:-.04em}
  .foot{grid-template-columns:1fr}
 }
 .band h2+p{margin-top:14px}
-</style></head><body><main>
+/* chrome: sticky bar + real footer */
+.top{position:sticky;top:0;z-index:60;margin:0 0 8px;padding:0;background:#f6fdf9}
+.bar{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,2vw,26px);height:56px;border-bottom:2px solid var(--ink)}
+.bar .brand{background:transparent;border:0;padding:0;gap:8px;font-size:15px;text-decoration:none;color:var(--ink);box-shadow:none}
+.links{display:flex;justify-content:center;gap:clamp(12px,2.2vw,30px)}
+.links a{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.links a:hover{color:#0b6b45}
+.right{display:flex;align-items:center;gap:10px;justify-self:end}
+.open.sm{padding:8px 15px;font-size:13.5px;gap:9px;box-shadow:3px 3px 0 #0c20181f}
+section[id]{scroll-margin-top:74px}
+.stage{min-height:calc(100svh - 80px)}
+.foot{max-width:1180px;margin:0 auto;padding:clamp(38px,6vh,70px) 24px clamp(18px,3vh,28px);display:grid;grid-template-columns:1fr;gap:clamp(26px,4vh,46px);justify-items:stretch}
+.foot .close{display:grid;grid-template-columns:1.35fr auto;align-items:end;gap:clamp(16px,3vw,44px);justify-items:start}
+.cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(20px,3vw,48px);border-top:2px solid var(--ink);padding-top:clamp(18px,2.6vh,30px)}
+.col h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0b6b45;margin:0 0 12px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.col a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.col a:hover{text-decoration:underline}
+.brandcol p{margin:12px 0 0;font-size:14px;color:#2c5340;max-width:34ch}
+.brand.plain{background:transparent;border:0;padding:0;box-shadow:none;font-size:16px;display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.base{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,26px);justify-content:space-between;border-top:2px solid var(--ink);padding-top:14px;color:#2c5340}
+.base small{font-size:12.5px;font-weight:600}
+@media(max-width:900px){
+ .links{display:none}
+ .bar{height:52px;gap:8px}
+ .bar .brand span{font-size:13px}
+ .language select{font-size:12px;padding:6px 8px}
+ .open.sm{font-size:12px;padding:7px 11px;gap:7px}
+ .stage{min-height:max(700px,calc(100svh - 80px))}
+ .foot .close{grid-template-columns:1fr}
+ .cols{grid-template-columns:1fr;gap:22px}
+ .base{flex-direction:column;align-items:flex-start;gap:6px}
+}
+/* full-bleed bar */
+body{padding:0}
+.stage{margin:8px 8px 8px}
+.top{padding:0 16px;border-bottom:2px solid var(--ink);margin:0}
+.bar{border-bottom:0;height:54px}
+@media(max-width:900px){.top{padding:0 12px}.bar{height:52px}.stage{margin:8px}}
+</style></head><body><header class="top"><div class="bar">
+<a class="brand" href="#top"><svg viewBox="0 0 26 26" fill="#123b28" aria-hidden="true"><rect x="2" y="15" width="3.4" height="7" rx="1.7"/><rect x="8" y="10" width="3.4" height="12" rx="1.7"/><rect x="14" y="4" width="3.4" height="18" rx="1.7"/><rect x="20" y="12" width="3.4" height="10" rx="1.7"/></svg><span>Padho Bolke</span></a>
+<nav class="links" aria-label="Sections"><a href="#problem"><span lang="en">The problem</span><span lang="hi">समस्या</span></a><a href="#how"><span lang="en">How it works</span><span lang="hi">ऐसे चलता है</span></a><a href="#measures"><span lang="en">What it measures</span><span lang="hi">क्या मापता है</span></a><a href="#class"><span lang="en">For a class</span><span lang="hi">पूरी कक्षा</span></a></nav>
+<div class="right"><label class="language"><select id="lang" aria-label="भाषा / Language"><option value="en" selected>English</option><option value="hi">हिंदी</option></select></label><a class="open sm" href="./app/"><span lang="en">Open app</span><span lang="hi">ऐप खोलें</span></a></div>
+</div></header>
+<main id="top">
 <section class="stage">
-<header class="nav"><span class="brand"><svg viewBox="0 0 26 26" fill="#123b28" aria-hidden="true"><rect x="2" y="15" width="3.4" height="7" rx="1.7"/><rect x="8" y="10" width="3.4" height="12" rx="1.7"/><rect x="14" y="4" width="3.4" height="18" rx="1.7"/><rect x="20" y="12" width="3.4" height="10" rx="1.7"/></svg>Padho Bolke</span><label class="language"><select id="lang" aria-label="भाषा / Language"><option value="en" selected>English</option><option value="hi">हिंदी</option></select></label></header>
+
 <dl class="data" aria-label="Sample result"><div><dd>26</dd><dt><span lang="hi">शब्द प्रति मिनट</span><span lang="en">Words per minute</span></dt><small><span lang="hi">नमूना नतीजा</span><span lang="en">Sample result</span></small></div><div><dd>0</dd><dt><span lang="hi">अटके शब्द</span><span lang="en">Stumbled</span></dt><small><span lang="hi">नमूना नतीजा</span><span lang="en">Sample result</span></small></div></dl>
 <dl class="aser" aria-label="ASER 2024 national figure"><dd>44.8%</dd><dt><a href="https://asercentre.org/aser-2024/">ASER 2024</a></dt><small><span lang="hi">ग्रामीण सरकारी स्कूल</span><span lang="en">Rural govt schools</span></small></dl>
 <svg class="trace" hidden viewBox="0 0 1420 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62H300q30 0 44 -9q12 -8 22 1t26 8h120M512 62h96q30 0 46 -12q14 -10 24 1t30 11h712"/></svg>
@@ -247,9 +291,38 @@ html[lang=en] .band h2{font-family:Figtree,var(--body);letter-spacing:-.04em}
 </div>
 </section>
 <footer class="foot">
+<div class="close">
 <h2 style="font-size:clamp(34px,4.4vw,74px);line-height:1;letter-spacing:-.04em;max-width:22ch"><span lang="en">One minute of reading tells you what to practice next.</span><span lang="hi">एक मिनट का पठन बताता है कि आगे क्या अभ्यास करना है।</span></h2>
 <a href="./app/" class="open"><span lang="en">Open app</span><span lang="hi">ऐप खोलें</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-<p class="marker">Padho Bolke · build 2026.12.18</p>
+</div>
+<div class="cols">
+<div class="col brandcol">
+<span class="brand plain"><svg viewBox="0 0 26 26" fill="#123b28" aria-hidden="true"><rect x="2" y="15" width="3.4" height="7" rx="1.7"/><rect x="8" y="10" width="3.4" height="12" rx="1.7"/><rect x="14" y="4" width="3.4" height="18" rx="1.7"/><rect x="20" y="12" width="3.4" height="10" rx="1.7"/></svg><span>Padho Bolke</span></span>
+<p><span lang="en">A reading check for one child or a whole class, in Hindi and English.</span><span lang="hi">एक बच्चे या पूरी कक्षा के लिए पठन जाँच, हिंदी और अंग्रेज़ी में।</span></p>
+</div>
+<div class="col">
+<h4><span lang="en">Product</span><span lang="hi">उत्पाद</span></h4>
+<ul>
+<li><a href="./app/"><span lang="en">Open app</span><span lang="hi">ऐप खोलें</span></a></li>
+<li><a href="#problem"><span lang="en">The problem</span><span lang="hi">समस्या</span></a></li>
+<li><a href="#how"><span lang="en">How it works</span><span lang="hi">ऐसे चलता है</span></a></li>
+<li><a href="#measures"><span lang="en">What it measures</span><span lang="hi">क्या मापता है</span></a></li>
+<li><a href="#class"><span lang="en">For a class</span><span lang="hi">पूरी कक्षा</span></a></li>
+</ul>
+</div>
+<div class="col">
+<h4><span lang="en">About</span><span lang="hi">परिचय</span></h4>
+<ul>
+<li><a href="https://asercentre.org/aser-2024/" rel="noopener"><span lang="en">ASER 2024 source</span><span lang="hi">ASER 2024 स्रोत</span></a></li>
+<li><a href="#straight"><span lang="en">What is real and what is not</span><span lang="hi">क्या सच है, क्या नहीं</span></a></li>
+</ul>
+</div>
+</div>
+<div class="base">
+<small>© 2026 Padho Bolke</small>
+<small>build 2026-12-18</small>
+<small><span lang="en">Type heard and Tap words run offline after the first load.</span><span lang="hi">पहली बार लोड होने के बाद लिखकर और शब्द दबाकर जाँच बिना इंटरनेट चलती है।</span></small>
+</div>
 </footer>
 
 <!--SECTIONS--></main><script>const canvas=document.querySelector('#cloud'),field=document.querySelector('.field'),core=document.querySelector('.core'),lang=document.querySelector('#lang');
