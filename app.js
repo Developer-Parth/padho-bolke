@@ -12,6 +12,30 @@
   // One key per visible string. Hindi is the default; the passages, the ASER
   // level names, the student names and the stumble words never translate.
   var STRINGS = {
+    "clip.unsupported_language": { hi: "स्पीच सेवा ने यह पठन भाषा स्वीकार नहीं की। सुना हुआ लिखें या शब्द दबाएँ।", en: "The speech service did not accept this reading language. Use Type heard or Tap words." },
+    "clip.quota_exceeded": { hi: "स्पीच सेवा की ऑडियो सीमा पूरी हो गई है। अभी सुना हुआ लिखें या शब्द दबाएँ।", en: "The speech service has reached its audio quota. For now, use Type heard or Tap words." },
+    "clip.rate_limited": { hi: "अभी बहुत सारी क्लिप भेजी गई हैं। थोड़ी देर बाद फिर कोशिश करें।", en: "Too many clips were submitted. Try again later." },
+    "clip.language_mismatch": { hi: "स्कोर नहीं बना: स्पीच सेवा ने सही पठन भाषा की पुष्टि नहीं की। सुना हुआ लिखें या शब्द दबाएँ।", en: "No score saved: the speech service did not confirm the correct reading language. Use Type heard or Tap words." },
+    "level.beginner": { hi: "शुरुआती", en: "Beginner" },
+    "level.letter": { hi: "अक्षर", en: "Letter" },
+    "level.word": { hi: "शब्द", en: "Word" },
+    "level.para": { hi: "अनुच्छेद", en: "Paragraph" },
+    "level.story": { hi: "कहानी", en: "Story" },
+    "assessment.hi": { hi: "हिंदी", en: "Hindi" },
+    "assessment.en": { hi: "अंग्रेज़ी", en: "English" },
+    "assessment.unknown": { hi: "भाषा दर्ज नहीं", en: "Language not recorded" },
+    "assessment.custom": { hi: "अपना पाठ", en: "Custom passage" },
+    "assessment.passageLabel": { hi: "ज़ोर से पढ़ने का पाठ", en: "Passage to read aloud" },
+    "assessment.passageInput": { hi: "पाठ चिपकाएँ या लिखें…", en: "Paste or type a passage…" },
+    "assessment.typedLabel": { hi: "बच्चे ने जो शब्द पढ़े", en: "Words the child read" },
+    "assessment.focus": { hi: "{language} का अभ्यास", en: "{language} practice" },
+    "assessment.plan1": { hi: "अक्षर और ध्वनि का अभ्यास", en: "Letter and sound practice" },
+    "assessment.planWord": { hi: "{word} की ध्वनियाँ पहचानें", en: "Sound out {word}" },
+    "assessment.planSummary": { hi: "शब्द की ध्वनियाँ अलग-अलग बोलें। फिर उन्हें जोड़कर पूरा शब्द पढ़ें।", en: "Say the sounds in the word separately. Then blend the sounds and read the whole word." },
+    "assessment.planBullet": { hi: "{word} के अक्षर दिखाएँ और उनकी ध्वनियाँ बोलें।", en: "Point to the letters in {word} and say their sounds." },
+    "assessment.letters": { hi: "अक्षर पहचानें, फिर ध्वनियाँ जोड़ें।", en: "Name the letters, then blend the sounds." },
+    "assessment.sampleNote": { hi: "ये उदाहरण पढ़ो बोलके के लिए लिखे गए हैं। ये ASER के आधिकारिक पाठ नहीं हैं।", en: "These original practice passages are not official ASER materials." },
+    "assessment.hindiSamples": { hi: "नमूना रिकॉर्ड हिंदी पठन के हैं।", en: "The sample records are Hindi reading checks." },
     "demo.badge": { hi: "डेमो: नमूना ऑडियो", en: "Demo: synthetic audio" },
     "footer.build": { hi: "बिल्ड {version}", en: "Build {version}" },
     "footer.offline": { hi: "लिखकर और शब्द दबाकर जाँच बिना इंटरनेट के भी चलती है", en: "Type heard and Tap words work offline" },
@@ -247,7 +271,7 @@
     "read.tabTyped": { hi: "सुना हुआ लिखें", en: "Type heard" },
     "read.tabVoice": { hi: "लाइव माइक", en: "Live Mic" },
     "read.tapHint": { hi: "हर वह शब्द दबाएँ जो बच्चे ने सही पढ़ा। दोबारा दबाने पर हट जाएगा।", en: "Tap each word the child read correctly. Tap again to undo." },
-    "read.typedPlaceholder": { hi: "जो हिंदी शब्द सुनाई दिए वे लिखें…", en: "Type the Hindi words you heard…" },
+    "read.typedPlaceholder": { hi: "जो शब्द सुनाई दिए वे लिखें…", en: "Type the words you heard…" },
     "rem.ai": { hi: "ज़िम्मेदार AI और गोपनीयता", en: "Responsible AI & privacy disclosure" },
     "rem.crumb": { hi: "सुधार और कार्य योजना", en: "Remediation & Action Plan" },
     "rem.local": { hi: "स्थानीय · कोई खाता नहीं", en: "Local-first · no accounts" },
@@ -281,7 +305,7 @@
     "roster.undoClear": { hi: "साफ़ करना वापस लें", en: "Undo clear" },
     "roster.undoImport": { hi: "आयात वापस लें", en: "Undo import" },
     "setup.batchNote": { hi: "एक क्लिप को स्कोर होने में लगभग एक मिनट तक लग सकता है। क्लिप एक के बाद एक स्कोर होती हैं।", en: "Scoring a clip can take up to about a minute. Clips are scored one at a time." },
-    "setup.card1": { hi: "1. हिंदी पाठ चिपकाएँ या चुनें", en: "1. Paste or pick a Hindi textbook passage" },
+    "setup.card1": { hi: "1. पढ़ने का पाठ चिपकाएँ या चुनें", en: "1. Paste or pick a reading passage" },
     "setup.card1sub": { hi: "जो पाठ बच्चा ज़ोर से पढ़ेगा, या तैयार अध्याय।", en: "The passage the student reads aloud, or a ready chapter." },
     "setup.card2": { hi: "2. बच्चों की ऑडियो क्लिप जोड़ें", en: "2. Add student audio clips" },
     "setup.card2sub": { hi: "हर जाँच के लिए एक क्लिप। बैच की सभी क्लिप में वही पाठ रहेगा।", en: "Add one clip per check. Use the same passage for every clip in the batch." },
@@ -402,6 +426,8 @@
       coverage: clampNumber(row.coverage, 0, 1, 0),
       mode: hasOwn(KNOWN_MODES, row.mode) ? row.mode : "",
       passage: cleanText(row.passage, 120),
+      passageText: typeof row.passageText === "string" ? row.passageText : "",
+      language: recordLanguage(row),
       seconds: clampNumber(row.seconds, 0, 600, 60),
       ts: clampNumber(row.ts, 1, 4102444800000, Date.now()),
       seeded: row.seeded === true,
@@ -424,16 +450,54 @@
       if (state.passage) localStorage.setItem(PASSAGE_KEY, JSON.stringify(state.passage));
     } catch (e) {}
   }
+  function passageSet(lang) {
+    return lang === "en" && typeof PB_PASSAGES_EN !== "undefined" ? PB_PASSAGES_EN : PB_PASSAGES;
+  }
+  function samplePosition(passage) {
+    if (!passage) return -1;
+    // Both ID and text must match: changed text is the teacher's own work.
+    var isMatch = function (p) { return p.id === passage.id && p.text === passage.text; };
+    return Math.max(passageSet("hi").findIndex(isMatch), passageSet("en").findIndex(isMatch));
+  }
+  function switchSamplePassage() {
+    var position = samplePosition(state.passage);
+    if (state.passage && position < 0) return;
+    var sample = passageSet(state.lang)[Math.max(0, position)];
+    if (!sample) return;
+    state.passage = Object.assign({}, sample, { language: state.lang });
+    savePassage();
+  }
+  function passageLanguage(passage) {
+    if (passage && (passage.language === "hi" || passage.language === "en")) return passage.language;
+    return identifyPassageLanguage(passage && passage.text, state.lang);
+  }
+  function identifyPassageLanguage(text, fallback) {
+    var value = String(text || "");
+    var hindi = (value.match(/[\u0904-\u0939]/g) || []).length;
+    var english = (value.match(/[a-z]/gi) || []).length;
+    return hindi === english ? fallback : hindi > english ? "hi" : "en";
+  }
+  function recordLanguage(row) {
+    if (row.language === "en" || row.language === "hi") return row.language;
+    if (row.seeded || row.demo || row.mode === "seed" || row.mode === "demo") return "hi";
+    if (row.passageText) return identifyPassageLanguage(row.passageText, "unknown");
+    if (PB_PASSAGES.some(function (p) { return p.label === row.passage; })) return "hi";
+    return "unknown";
+  }
+  function levelName(level) { return t("level." + level); }
+  function assessmentLanguageLabel(lang) { return t("assessment." + lang); }
   function restorePassage() {
     try {
       var raw = localStorage.getItem(PASSAGE_KEY);
-      if (raw) state.passage = JSON.parse(raw);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && typeof saved.text === "string") state.passage = saved;
+      }
     } catch (e) {}
-    if (!state.passage && PB_PASSAGES && PB_PASSAGES.length) {
-      var p = PB_PASSAGES[0];
-      state.passage = { id: p.id, label: p.label, tag: p.tag, text: p.text };
+    if (state.passage && samplePosition(state.passage) < 0) {
+      state.passage.language = passageLanguage(state.passage);
       savePassage();
-    }
+    } else switchSamplePassage();
   }
   function saveMeta() {
     try {
@@ -506,6 +570,7 @@
   function setLang(lang) {
     if (lang !== "hi" && lang !== "en") return;
     state.lang = lang;
+    if (state.view !== "read" && !state.batchRunning) switchSamplePassage();
     saveLang();
     applyStatic();
     if (state.batchRunning) { renderChrome(); return; }
@@ -607,7 +672,7 @@
   }
 
   /* ---------- navigation ---------- */
-  function go(view) {
+  function go(view, insightLanguage) {
     if (state.view === "read" && view !== "read" && state.session && state.session.running) {
       var run = state.session;
       run.running = false;
@@ -617,6 +682,8 @@
       stopRecording();
     }
     state.view = view;
+    if (view === "remediation") state.insightLanguage = insightLanguage || null;
+    if (view === "setup" && !state.batchRunning) switchSamplePassage();
     $$(".view").forEach(function (v) { v.classList.toggle("is-on", v.id === "view-" + view); });
     var navFor = { setup: "nav-assessments", read: "nav-assessments", result: "nav-assessments", roster: "nav-roster", remediation: "nav-insights" };
     $$(".navlink").forEach(function (b) { b.classList.toggle("is-on", b.id === navFor[view]); });
@@ -645,11 +712,12 @@
   }
 
   function renderChrome() {
-    $("#class-chip").textContent = displayClassName() + " · " + displayLanguage();
-    $("#rem-class").textContent = displayClassName() + " · " + displayLanguage();
-    $("#roster-sub").textContent = displayClassName() + " · " + displayLanguage() + (state.passage ? " · " + state.passage.label : "");
+    $("#class-chip").textContent = displayClassName() + " · " + assessmentLanguageLabel(passageLanguage(state.passage));
+    $("#rem-class").textContent = displayClassName() + " · " + assessmentLanguageLabel(state.insightLanguage || passageLanguage(state.passage));
+    $("#roster-sub").textContent = displayClassName();
     var demo = state.classRows.some(function (r) { return r && r.demo; });
-    $("#demo-badge").hidden = !demo;
+    $("#demo-badge").hidden = !demo || state.lang === "en";
+    $("#menu-demo").hidden = state.lang === "en";
     var checked = studentsFromRows(state.classRows).length;
     $("#foot-meta").textContent = t("foot.meta", { n: checked });
   }
@@ -658,6 +726,9 @@
   function renderSetup() {
     renderChrome();
     var ta = $("#passage-text");
+    ta.lang = passageLanguage(state.passage);
+    ta.placeholder = t("assessment.passageInput");
+    ta.setAttribute("aria-label", t("assessment.passageLabel"));
     if (state.passage && ta.value !== state.passage.text) ta.value = state.passage.text;
     updatePassageMeta();
     renderChapterChips();
@@ -689,18 +760,16 @@
   function renderChapterChips() {
     var host = $("#chapter-chips");
     host.innerHTML = "";
-    (PB_PASSAGES || []).forEach(function (p) {
+    passageSet(state.lang).forEach(function (p) {
       var b = el("button", "chip", p.label);
       b.type = "button";
-      b.lang = "hi";
-      b.title = ({ "p-nadi": "Class 2 · Paragraph", "p-mela": "Class 2 · Paragraph",
-        "p-bag": "Class 1 · Easy", "p-story": "Class 2 · Story",
-        "p-billi": "Class 1 · Easy", "p-barsaat": "Class 2 · Paragraph",
-        "p-lakad": "Class 2 · Story" })[p.id] || "Sample passage";
+      b.lang = state.lang;
+      b.title = p.tag;
       if (state.passage && state.passage.text === p.text) b.classList.add("is-on");
       b.addEventListener("click", function () {
         $("#passage-text").value = p.text;
-        state.passage = { id: p.id, label: p.label, tag: p.tag, text: p.text };
+        state.passage = Object.assign({}, p, { language: state.lang });
+        $("#passage-text").lang = state.lang;
         savePassage();
         updatePassageMeta();
         renderChapterChips();
@@ -906,7 +975,8 @@
     var text = result.text;
     var label = (file.name || "Imported passage").replace(/\.[a-z0-9]+$/i, "");
     $("#passage-text").value = text;
-    state.passage = { id: "imported", label: label, tag: result.kind === "pdf" ? "PDF import" : "text import", text: text };
+    state.passage = { id: "imported", label: label, tag: result.kind === "pdf" ? "PDF import" : "text import", text: text, language: identifyPassageLanguage(text, state.lang) };
+    $("#passage-text").lang = state.passage.language;
     savePassage();
     updatePassageMeta();
     renderChapterChips();
@@ -1063,12 +1133,14 @@
       var response = await fetch("/api/transcribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ audioBase64: audio.audioBase64, mimeType: "audio/wav", filename: "clip.wav", seconds: audio.seconds }),
+        body: JSON.stringify({ audioBase64: audio.audioBase64, mimeType: "audio/wav", filename: "clip.wav", seconds: audio.seconds, language: audio.language === "en" ? "en" : "hi" }),
         signal: controller.signal
       });
       var data = await response.json().catch(function () { return null; });
       if (!response.ok) {
         var reason = data && typeof data.error === "string" && data.error;
+        var errorKey = "clip." + (data && data.code);
+        if (hasOwn(STRINGS, errorKey)) reason = t(errorKey);
         var failure = new Error(reason || (response.status === 404 || response.status === 405 || response.status === 501
           ? "Clip scoring needs the online Padho Bolke server. Use the online app or try Type heard or Tap words."
           : t("clip.httpFail", { code: response.status })));
@@ -1076,6 +1148,10 @@
         throw failure;
       }
       if (!data || typeof data.text !== "string" || !data.text.trim()) throw new Error("The speech service returned no transcript.");
+      // A new English client talking to the old, Hindi-only route must fail
+      // closed rather than score its Devanagari transcript against English.
+      if (audio.language === "en" && (data.language !== "en" || !/[A-Za-z]/.test(data.text)
+        || identifyPassageLanguage(data.text, "unknown") !== "en")) throw new Error(t("clip.language_mismatch"));
       return data.text;
     } catch (e) {
       if (controller.signal.aborted) throw new Error("The transcription request timed out. Try again.");
@@ -1122,6 +1198,7 @@
         }, 1000);
         try {
           var audio = await prepareClip(clip.file);
+          audio.language = passageLanguage(passage);
           var transcript = await transcribeWithRetry(audio, function () {
             clip.status = "retrying";
             renderClipList();
@@ -1152,7 +1229,8 @@
     } finally {
       state.batchRunning = false;
       $("#batch-progress").textContent = t("clip.summary", { ok: succeeded, bad: clips.length - succeeded });
-      renderClipList();
+      if (state.view === "setup") { switchSamplePassage(); renderSetup(); }
+      else renderClipList();
     }
   }
 
@@ -1353,14 +1431,14 @@
   function exportCsv() {
     var rows = state.classRows;
     if (!rows.length) { toast(t("toast.classEmpty")); return; }
-    var head = ["name", "wpm", "accuracy", "aser_level", "group", "stumbled_words", "mode", "passage", "seconds", "checked_on"];
-    if (state.lang === "hi") head = ["नाम", "wpm", "शुद्धता", "aser_स्तर", "समूह", "अटके_शब्द", "तरीका", "पाठ", "सेकंड", "जाँच_तिथि"];
+    var head = ["name", "wpm", "accuracy", "aser_level", "group", "stumbled_words", "mode", "passage", "seconds", "checked_on", "assessment_language", "passage_text"];
+    if (state.lang === "hi") head = ["नाम", "wpm", "शुद्धता", "aser_स्तर", "समूह", "अटके_शब्द", "तरीका", "पाठ", "सेकंड", "जाँच_तिथि", "पठन_भाषा", "पूरा_पाठ"];
     var lines = [head.join(",")];
     rows.forEach(function (r) {
       lines.push([
-        q(r.name), r.wpm, Math.round(r.acc * 100), PB_LEVELS[r.level].title,
-        PB_GROUPS[r.group].name, q(validStumbles(r.stuck).join(" ")), q(r.mode), q(r.passage), r.seconds,
-        isoDate(r.ts)
+        q(r.name), r.wpm, Math.round(r.acc * 100), q(levelName(r.level)),
+        q(groupName(r.group)), q(validStumbles(r.stuck).join(" ")), q(r.mode), q(r.passage), r.seconds,
+        isoDate(r.ts), q(assessmentLanguageLabel(recordLanguage(r))), q(r.passageText)
       ].join(","));
     });
     var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
@@ -1615,6 +1693,9 @@
 
   function similarity(a, b) {
     if (!a || !b) return 0;
+    // English speech transcripts use inconsistent capitalization. Match Latin
+    // words case-insensitively and do not apply Hindi spelling folds to them.
+    if (/^[A-Za-z]+$/.test(a) && /^[A-Za-z]+$/.test(b)) return a.toLowerCase() === b.toLowerCase() ? 1 : 0;
     var direct = 1 - levenshtein(a, b) / Math.max(a.length, b.length);
     var ka = phoneticKey(a), kb = phoneticKey(b);
     var folded = ka && kb ? 1 - levenshtein(ka, kb) / Math.max(ka.length, kb.length) : 0;
@@ -1653,7 +1734,8 @@
       var step = back[i][j] || "skip";
       if (step === "diag") {
         var sc = similarity(expected[i - 1], heard[j - 1]);
-        status[i - 1] = sc >= MATCH_THRESHOLD ? "match" : (sc >= STUMBLE_MIN ? "sub" : "skip");
+        var latinSub = /^[A-Za-z]+$/.test(expected[i - 1]) && /^[A-Za-z]+$/.test(heard[j - 1]);
+        status[i - 1] = sc >= MATCH_THRESHOLD ? "match" : (sc >= STUMBLE_MIN || latinSub ? "sub" : "skip");
         sims[i - 1] = sc;
         i--; j--;
       } else if (step === "skip") {
@@ -1780,10 +1862,14 @@
     $("#read-name").textContent = state.passage ? state.passage.label : t("roster.readingPassage");
     $("#read-sub").textContent = t("read.sub", { mode: modeLabel, name: name });
     $("#read-crumb").textContent = t("read.crumbNow");
-    $("#passage-title").textContent = displayClassName() + " · " + displayLanguage();
+    var lang = passageLanguage(state.passage);
+    $("#passage-title").textContent = displayClassName() + " · " + assessmentLanguageLabel(lang);
+    $("#typed-input").lang = lang;
+    $("#typed-input").setAttribute("aria-label", t("assessment.typedLabel"));
     $("#mode-hint").textContent = hintForMode(state.mode);
 
     var host = $("#passage");
+    host.lang = lang;
     host.innerHTML = "";
     var tokens = displayPassageTokens(text);
     tokens.forEach(function (t, i) {
@@ -1829,6 +1915,8 @@
     var modeName = state.mode === "voice" ? t("read.tabVoice") : state.mode === "typed" ? t("read.tabTyped") : t("read.tabTap");
     $("#read-sub").textContent = t("read.sub", { mode: modeName, name: state.studentName || t("read.student") });
     $("#mode-hint").textContent = hintForMode(state.mode);
+    $("#passage-title").textContent = displayClassName() + " · " + assessmentLanguageLabel(passageLanguage(state.passage));
+    $("#typed-input").setAttribute("aria-label", t("assessment.typedLabel"));
     $("#btn-stop").textContent = state.mode === "voice" ? t("read.stop") : t("read.score");
     $("#btn-run").textContent = t("read.start");
   }
@@ -1976,7 +2064,7 @@
     try {
       var rec = new Recognition();
       run.recognition = rec;
-      rec.lang = "hi-IN";
+      rec.lang = passageLanguage(state.passage) === "en" ? "en-IN" : "hi-IN";
       rec.continuous = true;
       rec.interimResults = true;
       rec.onstart = function () {
@@ -2153,7 +2241,7 @@
 
   function assessmentResult(name, mode, passage, heard, seconds) {
     return {
-      name: name, mode: mode, passage: passage, seconds: seconds,
+      name: name, mode: mode, passage: passage, seconds: seconds, language: passageLanguage(passage),
       score: scoreRun(passage ? passage.text : "", heard, seconds), hasAudio: false, ts: Date.now()
     };
   }
@@ -2164,6 +2252,8 @@
       name: result.name, wpm: res.wpm, acc: res.acc, level: res.level, group: res.group,
       stuck: res.stuck, coverage: res.coverage, mode: result.mode,
       passage: result.passage ? result.passage.label : "",
+      passageText: result.passage ? result.passage.text : "",
+      language: result.language,
       seconds: Math.round(result.seconds * 100) / 100, ts: result.ts
     });
     saveClass();
@@ -2180,12 +2270,13 @@
     $("#result-crumb").textContent = t("roster.resultCrumb", { name: r.name });
     $("#result-passage").textContent = r.passage ? r.passage.label : "Passage";
     $("#result-title").textContent = r.passage ? r.passage.label : "Passage";
-    $("#result-meta").textContent = t("result.meta", { name: displayClassName(), seconds: Math.round(r.seconds) });
+    $("#result-meta").textContent = t("result.meta", { name: displayClassName() + " · " + assessmentLanguageLabel(r.language), seconds: Math.round(r.seconds) });
 
     var tokens = displayPassageTokens(r.passage ? r.passage.text : "");
     var lastMatch = -1;
     r.score.status.forEach(function (st, i) { if (st === "match") lastMatch = i; });
     var host = $("#result-passage-body");
+    host.lang = r.language;
     host.innerHTML = "";
     tokens.forEach(function (t, i) {
       var st = r.score.status[t.index];
@@ -2207,7 +2298,7 @@
       flag.className = "figure-flag flag-" + r.score.group;
       flag.hidden = false;
     }
-    $("#fig-level").textContent = PB_LEVELS[r.score.level].title.split(" (")[0];
+    $("#fig-level").textContent = levelName(r.score.level);
     $("#fig-level-sub").textContent = "ASER · " + groupName(r.score.group);
     var stumbles = 0;
     r.score.status.forEach(function (st, i) {
@@ -2318,7 +2409,11 @@
       groups.appendChild(card);
     });
 
-    var words = topStumbleWords(students.map(function (s) { return s.latest; }), 5);
+    var lang = state.result ? state.result.language : passageLanguage(state.passage);
+    var assessed = studentsFromRows(state.classRows.filter(function (r) { return recordLanguage(r) === lang; })).map(function (s) { return s.latest; });
+    var words = topStumbleWords(assessed, 5);
+    var localCounts = { 1: 0, 2: 0, 3: 0 };
+    assessed.forEach(function (r) { localCounts[PB_LEVELS[r.level].group]++; });
     var chips = $("#rail-words");
     chips.innerHTML = "";
     if (!words.length) chips.appendChild(el("span", "muted", t("empty.noStumbles")));
@@ -2329,8 +2424,8 @@
       chips.appendChild(chip);
     });
 
-    var biggest = counts[3] >= counts[2] && counts[3] >= counts[1] ? 3 : (counts[2] >= counts[1] ? 2 : 1);
-    var advice = planForGroup(biggest, words);
+    var biggest = !assessed.length ? (state.result ? state.result.score.group : 1) : (localCounts[3] >= localCounts[2] && localCounts[3] >= localCounts[1] ? 3 : (localCounts[2] >= localCounts[1] ? 2 : 1));
+    var advice = planForGroup(biggest, words, lang);
     $("#rail-tag").textContent = t("roster.railTag");
     $("#rail-advice-title").textContent = advice.title;
     $("#rail-advice-body").textContent = advice.duration + " · " + advice.summary;
@@ -2348,8 +2443,9 @@
     return t("groupBlurb." + g);
   }
 
+  function groupLevelNames(g) { return PB_GROUPS[g].levels.map(levelName).join("–"); }
   function groupTitle(g) {
-    return t("group." + g);
+    return groupName(g) + " · " + groupLevelNames(g);
   }
 
   function validStumbles(words) {
@@ -2377,8 +2473,12 @@
       .slice(0, limit);
   }
 
-  function planForGroup(g, words) {
+  function planForGroup(g, words, lang) {
     var top = words.length ? words[0].word : "";
+    if (g === 1 && lang === "en") return {
+      title: top ? t("assessment.planWord", { word: top }) : t("assessment.plan1"),
+      duration: t("plan.duration"), summary: t("assessment.planSummary")
+    };
     if (g === 1) {
       return {
         title: top ? t("plan.g1title", { word: top }) : t("plan.g1titlePlain"),
@@ -2458,7 +2558,7 @@
     var showNote = allSample && !state.roster.length && !sampleNoteDismissed();
     $("#sample-note").hidden = !showNote;
     if (showNote) {
-      $("#sample-note-text").textContent = t("roster.sampleNote", { n: students.length });
+      $("#sample-note-text").textContent = t("roster.sampleNote", { n: students.length }) + " " + t("assessment.hindiSamples");
     }
 
     $("#kanban").hidden = students.length === 0 && pending.length > 0;
@@ -2472,11 +2572,12 @@
       var col = el("div", "column");
       var head = el("div", "col-head");
       var titleNode = el("span", "col-title", groupTitle(g));
-      titleNode.lang = "hi";
+      titleNode.lang = state.lang;
       head.appendChild(titleNode);
       head.appendChild(el("span", "col-count", "(" + counts[g] + ")"));
+      if (students.length) head.appendChild(el("span", "print-share", groupPercentages(counts)[g] + "%"));
       col.appendChild(head);
-      col.appendChild(el("p", "col-sub", PB_GROUPS[g].hint));
+      col.appendChild(el("p", "col-sub", groupLevelNames(g)));
       var list = el("div", "col-list");
       var items = sorted.filter(function (s) { return PB_LEVELS[s.latest.level].group === g; });
       if (!items.length) list.appendChild(el("div", "col-empty", q ? t("empty.noMatch") : t("empty.noStudents")));
@@ -2552,7 +2653,7 @@
     top.appendChild(el("span", "wpm-chip " + wpmClass, s.latest.wpm + " WPM"));
     // The colour says "weak" to a sighted teacher; the word says it to everyone.
     top.appendChild(el("span", "flag flag-" + g, t("flag." + g)));
-    top.appendChild(el("span", "student-level", PB_LEVELS[s.latest.level].short));
+    top.appendChild(el("span", "student-level", levelName(s.latest.level)));
     var remove = el("button", "student-delete", t("card.delete"));
     remove.type = "button";
     remove.setAttribute("aria-label", t("card.deleteFor", { name: label }));
@@ -2561,18 +2662,20 @@
     card.appendChild(top);
 
     var st = el("div", "student-stumble");
-    st.lang = "hi";
+    var lang = recordLanguage(s.latest);
     var stuck = validStumbles(s.latest.stuck).slice(0, 3);
     if (stuck.length) {
       st.appendChild(el("span", "muted", t("card.stumbled")));
-      stuck.forEach(function (w) { st.appendChild(el("span", "stumble-chip", w)); });
+      stuck.forEach(function (w) { var chip = el("span", "stumble-chip", w); chip.lang = lang === "unknown" ? "" : lang; st.appendChild(chip); });
     } else {
       st.appendChild(el("span", "stumble-none", t("card.noStumbles")));
     }
     card.appendChild(st);
     var foot = el("div", "student-foot");
     foot.appendChild(el("div", "student-meta",
-      t("card.lastRead", { when: lastReadLabel(s.latest.ts), acc: Math.round(s.latest.acc * 100) })));
+      t("card.lastRead", { when: lastReadLabel(s.latest.ts), acc: Math.round(s.latest.acc * 100) }) + " · " + assessmentLanguageLabel(lang) + (s.latest.passage ? " · " + s.latest.passage : "")));
+    var printDetails = [assessmentLanguageLabel(lang), s.latest.passage, Math.round(s.latest.acc * 100) + "%", formatRunDate(s.latest.ts)].filter(Boolean);
+    foot.appendChild(el("div", "student-print-meta", printDetails.join(" · ")));
     var hist = el("button", "student-history", t("card.history", { n: s.history.length }));
     hist.type = "button";
     hist.setAttribute("aria-label", "View check history for " + label);
@@ -2588,11 +2691,12 @@
     var runs = student.history.slice().reverse();
     $("#hist-title").textContent = label;
     var level = PB_LEVELS[student.latest.level] || PB_LEVELS.beginner;
-    $("#hist-sub").textContent = t(runs.length === 1 ? "hist.one" : "hist.sub", { n: runs.length, level: level.title, group: groupName(level.group) });
+    $("#hist-sub").textContent = t(runs.length === 1 ? "hist.one" : "hist.sub", { n: runs.length, level: levelName(level.key), group: groupName(level.group) });
     var body = $("#hist-body");
     body.innerHTML = "";
 
-    var trend = historyTrend(student.history);
+    var latestLang = recordLanguage(student.latest);
+    var trend = latestLang === "unknown" ? "" : historyTrend(student.history.filter(function (r) { return recordLanguage(r) === latestLang; }));
     if (trend) body.appendChild(el("p", "hist-trend", trend));
     var list = el("ul", "hist-list");
     list.setAttribute("aria-label", t("hist.listLabel"));
@@ -2614,10 +2718,10 @@
       fill.style.width = Math.max(6, Math.round((Number(r.wpm) || 0) / maxWpm * 100)) + "%";
       bar.appendChild(fill);
       row.appendChild(bar);
-      var meta = lv.short + " · " + (r.passage || t("roster.readingPassage")) + " · " + modeLabel(r.mode);
+      var meta = levelName(lv.key) + " · " + assessmentLanguageLabel(recordLanguage(r)) + " · " + (r.passage || t("roster.readingPassage")) + " · " + modeLabel(r.mode);
       if (r.seconds) meta += " · " + Math.round(r.seconds) + "s";
       var metaNode = el("div", "hist-meta", meta);
-      metaNode.lang = "hi";
+      metaNode.lang = state.lang;
       row.appendChild(metaNode);
       list.appendChild(row);
     });
@@ -2767,9 +2871,11 @@
   /* ---------- remediation ---------- */
   function renderRemediation() {
     renderChrome();
-    var rows = studentsFromRows(state.classRows).map(function (s) { return s.latest; });
+    var lang = state.insightLanguage || passageLanguage(state.passage);
+    $("#rem-class").textContent = displayClassName() + " · " + assessmentLanguageLabel(lang);
+    var rows = studentsFromRows(state.classRows.filter(function (r) { return recordLanguage(r) === lang; })).map(function (s) { return s.latest; });
     var words = topStumbleWords(rows, 5);
-    $("#rem-sub").textContent = t("rem.subLine", { n: rows.length });
+    $("#rem-sub").textContent = t("rem.subLine", { n: rows.length }) + " · " + t("assessment.focus", { language: assessmentLanguageLabel(lang) });
 
     var host = $("#rem-words");
     host.innerHTML = "";
@@ -2779,10 +2885,12 @@
     words.forEach(function (w) {
       var card = el("div", "word-card");
       var top = el("div", "word-card-top");
-      top.appendChild(el("span", "word-big", w.word));
+      var wordNode = el("span", "word-big", w.word);
+      wordNode.lang = lang;
+      top.appendChild(wordNode);
       top.appendChild(el("span", "word-count", t("count.students", { n: w.students })));
       card.appendChild(top);
-      var brk = breakWord(w.word);
+      var brk = lang === "en" ? { parts: Array.from(w.word).join(" + "), note: t("assessment.letters") } : breakWord(w.word);
       card.appendChild(el("div", "word-break", brk.parts));
       card.appendChild(el("div", "word-note", brk.note));
       host.appendChild(card);
@@ -2794,13 +2902,13 @@
     rows.forEach(function (r) { counts[PB_LEVELS[r.level].group]++; });
     [1, 2, 3].forEach(function (g) {
       var groupWords = topStumbleWords(rows.filter(function (r) { return PB_LEVELS[r.level].group === g; }), 3);
-      var plan = planForGroup(g, groupWords);
+      var plan = planForGroup(g, groupWords, lang);
       var card = el("div", "plan-card");
       card.appendChild(el("span", "status status-" + (g === 1 ? "red" : g === 2 ? "amber" : "green"), t("count.groupStudents", { group: groupName(g), n: counts[g] })));
       card.appendChild(el("h3", "plan-title", plan.title));
-      card.appendChild(el("p", "plan-dur", t("plan.durFocus", { duration: plan.duration, focus: t("groupFocus." + g) })));
+      card.appendChild(el("p", "plan-dur", t("plan.durFocus", { duration: plan.duration, focus: g === 1 && lang === "en" ? t("assessment.plan1") : t("groupFocus." + g) })));
       var ul = el("ul", "plan-list");
-      planBullets(g, groupWords).forEach(function (b) { ul.appendChild(el("li", null, b)); });
+      planBullets(g, groupWords, lang).forEach(function (b) { ul.appendChild(el("li", null, b)); });
       card.appendChild(ul);
       var btn = el("button", "btn", t("result.viewGuide") + " →");
       btn.type = "button";
@@ -2820,12 +2928,13 @@
     $("#rem-ai-note").textContent = t("ai.note");
   }
 
-  function planBullets(g, words) {
+  function planBullets(g, words, lang) {
     var w1 = words[0] ? words[0].word : "";
     var w2 = words[1] ? words[1].word : "";
     var w3 = words[2] ? words[2].word : "";
     var target = w1 || t("plan.theWord");
     var pair = w2 ? t("plan.andWord", { word: w2 }) : "";
+    if (g === 1 && lang === "en") return [t("assessment.planBullet", { word: target }), t("assessment.planSummary"), t("plan.b1c")];
     if (g === 1) {
       return [
         t("plan.b1a", { word: target }),
@@ -2922,6 +3031,7 @@
     $("#menu-print").addEventListener("click", function () { $("#teacher-menu").hidden = true; doPrint(); });
     $("#menu-demo").addEventListener("click", function () {
       $("#teacher-menu").hidden = true;
+      if (state.lang === "en") return;
       if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
       if (!window.confirm(t("confirm.replaceDemo", { n: PB_DEMO_ROWS.length }))) return;
       fillDemoClass();
@@ -2936,7 +3046,12 @@
     var ta = $("#passage-text");
     ta.addEventListener("input", function () {
       updatePassageMeta();
-      state.passage = { id: "custom", label: "Custom passage", tag: "typed", text: ta.value };
+      state.passage = { id: "custom", label: t("assessment.custom"), tag: "typed", text: ta.value,
+        language: identifyPassageLanguage(ta.value, passageLanguage(state.passage)) };
+      ta.lang = state.passage.language;
+      updateBatchButton();
+      renderChapterChips();
+      renderChrome();
       savePassage();
     });
 
@@ -2996,7 +3111,7 @@
       go("setup");
       toast(t("toast.savedNext"));
     });
-    $("#rail-guide").addEventListener("click", function () { go("remediation"); });
+    $("#rail-guide").addEventListener("click", function () { go("remediation", state.result && state.result.language); });
 
     $("#btn-privacy").addEventListener("click", function () {
       state.anonymized = !state.anonymized;
@@ -3019,7 +3134,7 @@
     if (!countWords(text)) { toast(t("toast.passageFirst")); return; }
     state.passage = state.passage && state.passage.text === text
       ? state.passage
-      : { id: "custom", label: "Custom passage", tag: "typed", text: text };
+      : { id: "custom", label: t("assessment.custom"), tag: "typed", text: text, language: identifyPassageLanguage(text, state.lang) };
     savePassage();
     state.studentName = $("#student-name").value.trim();
     if (!state.studentName) { toast(t("toast.addName")); $("#student-name").focus(); return; }

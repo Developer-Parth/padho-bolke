@@ -107,3 +107,22 @@ const PB_DEMO_CLIP = {
   text: "हमारे गाँव के पास एक नदी बहती है। नदी का पानी ठंडा और साफ़ है। सुबह लोग नदी पर कपड़े धोने आते हैं। बच्चे किनारे पर खेलते हैं। शाम को सूरज नदी में डूबता दिखता है।",
   stumbleAt: ["ठंडा", "कपड़े"]
 };
+
+// Original project samples, paired by difficulty with the Hindi chapter picks.
+// These passages are not ASER assessment material or textbook excerpts.
+const PB_PASSAGES_EN = [
+  { id: "en-pond", label: "The Village Pond", tag: "Class 2 · Paragraph", level: "para",
+    text: "There is a pond near our village. Ducks swim across it in the morning. Children sit on the bank after school. On sunny days, they can see the clouds in the still water." },
+  { id: "en-market", label: "Market Day", tag: "Class 2 · Paragraph", level: "para",
+    text: "On Saturdays a market opens by the bus stop. People bring baskets of fruit and jars of honey. My brother helps me pick six small oranges. We carry them home and share them at lunch." },
+  { id: "en-box", label: "My Lunch Box", tag: "Class 1 · Easy", level: "para",
+    text: "My lunch box is red. I put an egg and a bun in it. At school I sit next to my friend. We eat under a big tree." },
+  { id: "en-kite", label: "The Kite in the Tree", tag: "Class 2 · Story", level: "story",
+    text: "Tara ran with her kite. A gust lifted it into a tree. Tara could not reach the string. Her friend found a long stick and lifted the string off a branch. The kite fell softly into the grass, and Tara thanked her friend." },
+  { id: "en-dog", label: "The Dog and the Ball", tag: "Class 1 · Easy", level: "para",
+    text: "Our dog has a blue ball. I roll it on the floor. The ball goes under a chair. The dog gets down low. He pulls the ball out and brings it back to me." },
+  { id: "en-wind", label: "A Windy Morning", tag: "Class 2 · Paragraph", level: "para",
+    text: "The wind woke me up this morning. It blew dry leaves across the yard. My scarf slipped from the wall and caught on the gate. I went outside to fetch it. The air felt cool, so I tied it around my neck." },
+  { id: "en-pots", label: "The Two Pots", tag: "Class 2 · Story", level: "story",
+    text: "Asha planted two beans, one in each of two pots. She put one pot by the window and the other on a shelf. She gave both pots the same amount of water. One morning the plant on the shelf bent towards the light. Asha moved it beside the other plant. A week later both plants stood tall, and each had a new leaf." }
+];

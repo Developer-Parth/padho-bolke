@@ -1,7 +1,7 @@
 // Server route for speech-to-text. The provider key stays here, on the server.
 // POST /api/transcribe
-//   body: { audioBase64: string, seconds: number }   (Content-Type: application/json)
-//   200:  { text: string, provider: "kalpna" }
+//   body: { audioBase64: string, seconds: number, language?: "hi" | "en" }   (Content-Type: application/json)
+//   200:  { text: string, provider: "kalpna", language: "hi" | "en" }
 //   4xx/5xx: { error: string, code: string }
 //
 // The browser never talks to the provider. It posts a short WAV clip here, this
@@ -17,9 +17,8 @@
 const PROVIDER_URL = "https://api.kalpna.ai/v1/speech/transcribe";
 // The provider takes the clip in a field called "audio" and selects the model
 // itself, so no model field is sent. Language is explicit: this app scores a
-// Hindi textbook passage read aloud, and the model does not detect language.
+// Hindi or English passage read aloud, and the model does not detect language.
 const AUDIO_FIELD = "audio";
-const LANGUAGE = "hi";
 const MAX_SECONDS = 45;
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
@@ -188,9 +187,10 @@ module.exports = async function handler(req, res) {
       "The provider transcribes up to 45 seconds per file. Send a clip of 45 seconds or less.");
   }
 
+  const language = body.language === "en" ? "en" : "hi";
   const form = new FormData();
   form.append(AUDIO_FIELD, new Blob([buffer], { type: "audio/wav" }), "clip.wav");
-  form.append("language", LANGUAGE);
+  form.append("language", language);
 
   const controller = new AbortController();
   const timer = setTimeout(function () { controller.abort(); }, UPSTREAM_TIMEOUT_MS);
@@ -218,9 +218,23 @@ module.exports = async function handler(req, res) {
   try { payload = raw ? JSON.parse(raw) : null; } catch (e) { payload = null; }
 
   if (!upstream.ok) {
+    const providerCode = payload && payload.error && payload.error.code;
+    if (upstream.status === 422 && providerCode === "unsupported_language") {
+      return fail(res, 422, "unsupported_language", "The speech service did not accept this assessment language.");
+    }
+    if (upstream.status === 429 && providerCode === "quota_exceeded") {
+      return fail(res, 429, "quota_exceeded", "The speech service's audio quota has been used up.");
+    }
+    if (upstream.status === 429 && providerCode === "rate_limited") {
+      return fail(res, 429, "rate_limited", "The speech service is receiving too many clips. Try again later.");
+    }
     const detail = (payload && (payload.error && (payload.error.message || payload.error) || payload.message)) || "";
     return fail(res, 502, "upstream_error",
       withStop("The speech service refused the request" + (detail ? ": " + String(detail).replace(/[\u0000-\u001f]+/g, " ").slice(0, 240) : " (HTTP " + upstream.status + ")")));
+  }
+
+  if (language === "en" && payload && payload.language && payload.language !== "en") {
+    return fail(res, 502, "language_mismatch", "The speech service returned a transcript for a different language.");
   }
 
   const text = (payload && (payload.text || payload.transcript)) ||
@@ -231,5 +245,5 @@ module.exports = async function handler(req, res) {
       "The speech service answered but returned no transcript for this clip.");
   }
 
-  res.status(200).json({ text: String(text), provider: "kalpna" });
+  res.status(200).json({ text: String(text), provider: "kalpna", language: language });
 };

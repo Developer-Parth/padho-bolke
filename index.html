@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padho Bolke — oral reading assessment</title>
 <meta name="theme-color" content="#ECF6F2">
-<meta name="description" content="One minute of Hindi reading per child gives words per minute, an ASER level, and the exact words they stumbled on.">
+<meta name="description" content="Assess oral reading in Hindi or English: words per minute, an estimated reading level and the words a child stumbled on.">
 <link rel="canonical" href="https://padho-bolke.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Padho Bolke">
 <meta property="og:url" content="https://padho-bolke.vercel.app/">
-<meta property="og:title" content="Padho Bolke | Hindi oral reading assessment">
-<meta property="og:description" content="One minute of Hindi reading per child gives words per minute, an ASER level, and the exact words they stumbled on.">
+<meta property="og:title" content="Padho Bolke | Hindi and English oral reading assessment">
+<meta property="og:description" content="Assess oral reading in Hindi or English: words per minute, an estimated reading level and the words a child stumbled on.">
 <meta property="og:image" content="https://padho-bolke.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Padho Bolke, Hindi oral reading assessment">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Padho Bolke | Hindi oral reading assessment">
-<meta name="twitter:description" content="One minute of Hindi reading per child gives words per minute, an ASER level, and the exact words they stumbled on.">
+<meta name="twitter:title" content="Padho Bolke | Hindi and English oral reading assessment">
+<meta name="twitter:description" content="Assess oral reading in Hindi or English: words per minute, an estimated reading level and the words a child stumbled on.">
 <meta name="twitter:image" content="https://padho-bolke.vercel.app/og.png">
 <meta name="twitter:image:alt" content="Padho Bolke, Hindi oral reading assessment">
 <link rel="stylesheet" href="styles.css">
@@ -78,16 +78,17 @@
 
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title" data-i18n="setup.card1">1. Paste or pick a Hindi textbook passage</h2>
+        <h2 class="card-title" data-i18n="setup.card1">1. Paste or pick a reading passage</h2>
         <p class="card-sub" data-i18n="setup.card1sub">The passage the student reads aloud, or a ready chapter.</p>
       </div>
-      <textarea id="passage-text" class="passage-input" rows="4" lang="hi" aria-label="Hindi passage to read aloud" placeholder="Paste or type a Hindi passage…"></textarea>
+      <textarea id="passage-text" class="passage-input" rows="4" lang="hi" aria-label="Passage to read aloud" placeholder="Paste or type a passage…"></textarea>
       <div class="passage-meta">
         <span class="count-chip" id="passage-count">0 words</span>
         <span class="count-chip" id="passage-time">Reading time ~0:00</span>
       </div>
       <p class="label" data-i18n="setup.quick">Quick chapter picks</p>
       <div class="chips" id="chapter-chips"></div>
+      <p class="card-sub" data-i18n="assessment.sampleNote">These original practice passages are not official ASER materials.</p>
     </section>
 
     <section class="card">
@@ -158,7 +159,7 @@
         <p class="notice" id="mic-error" role="alert" hidden><strong data-i18n="mic.errorTitle">Live Mic couldn’t pick up a reading. No score was saved.</strong> <span data-i18n="mic.errorBody">Check microphone permission first, then your internet connection, then whether your microphone is connected and selected. To continue offline, choose Type heard or Tap words above.</span></p>
       </div>
       <div class="mode-block" id="block-typed" role="tabpanel" aria-labelledby="tab-typed" hidden>
-        <textarea id="typed-input" class="passage-input" rows="3" lang="hi" aria-label="Hindi words the child read" placeholder="Type the Hindi words you heard…" data-i18n-placeholder="read.typedPlaceholder"></textarea>
+        <textarea id="typed-input" class="passage-input" rows="3" lang="hi" aria-label="Words the child read" placeholder="Type the words you heard…" data-i18n-placeholder="read.typedPlaceholder"></textarea>
         <p class="count-chip" id="typed-count" data-i18n="count.zeroTyped">0 words typed</p>
       </div>
       <div class="mode-block" id="block-tap" role="tabpanel" aria-labelledby="tab-tap" hidden>
