@@ -7,6 +7,301 @@
   var SEED_VERSION = 4;
   var META_KEY = "padho-bolke-class-meta";
   var ROSTER_KEY = "padho-bolke-roster-v1";
+  var LANG_KEY = "padho-bolke-lang";
+  /* ---------- interface language ---------- */
+  // One key per visible string. Hindi is the default; the passages, the ASER
+  // level names, the student names and the stumble words never translate.
+  var STRINGS = {
+    "demo.badge": { hi: "डेमो: नमूना ऑडियो", en: "Demo: synthetic audio" },
+    "footer.offline": { hi: "लिखकर और शब्द दबाकर जाँच बिना इंटरनेट के भी चलती है", en: "Type heard and Tap words work offline" },
+    "group.1": { hi: "बुनियादी · शुरुआती–अक्षर", en: "Foundational · Beginner–Letter" },
+    "group.1short": { hi: "बुनियादी", en: "Foundational" },
+    "group.2": { hi: "विकासशील · शब्द–अनुच्छेद", en: "Developing · Word–Paragraph" },
+    "group.2short": { hi: "विकासशील", en: "Developing" },
+    "group.3": { hi: "धाराप्रवाह · कहानी", en: "Fluent · Story" },
+    "group.3short": { hi: "धाराप्रवाह", en: "Fluent" },
+    "lang.en": { hi: "अंग्रेज़ी", en: "English" },
+    "lang.hi": { hi: "हिंदी", en: "Hindi" },
+    "lang.label": { hi: "भाषा", en: "Language" },
+ "count.words": { hi: "शब्द", en: "words" },
+ "dlg.alreadyIn": { hi: "{n} पहले से कक्षा में", en: "{n} already in class" },
+ "dlg.blank": { hi: "(खाली)", en: "(blank)" },
+ "dlg.cancel": { hi: "रद्द करें", en: "Cancel" },
+ "dlg.close": { hi: "बंद करें", en: "Close" },
+ "dlg.dropSeed": { hi: "इस कक्षा के {n} नमूना छात्र हट जाएँगे। जो असली जाँचें सहेजी हैं वे बनी रहेंगी। वापस लेने पर सब लौट आएगा।", en: "The {n} fictional sample students in this class will be removed. Importing keeps any real checks already saved. Undo puts everything back." },
+ "dlg.fixThese": { hi: "छोड़े गए, फ़ाइल में ठीक करें", en: "Skipped, fix these in the file" },
+ "dlg.import": { hi: "आयात करें", en: "Import" },
+ "dlg.importN": { hi: "{n} नाम आयात करें", en: "Import {n} names" },
+
+ "dlg.importTitle": { hi: "कक्षा सूची आयात करें", en: "Import class list" },
+ "dlg.lineReason": { hi: "पंक्ति {line}: {name} ({reason})", en: "Line {line}: {name} ({reason})" },
+ "dlg.namesRead": { hi: "{name} · {n} नाम पढ़े गए", en: "{name} · {n} names read" },
+ "dlg.nothingNew": { hi: "जोड़ने को कुछ नया नहीं। फ़ाइल में चिह्नित पंक्तियाँ ठीक करके फिर आयात करें।", en: "Nothing new to add. Fix the flagged rows in the file and import it again." },
+ "dlg.nothingToImport": { hi: "आयात करने को कुछ नहीं", en: "Nothing to import" },
+ "dlg.repeated": { hi: "{n} फ़ाइल में दोहराए गए", en: "{n} repeated in the file" },
+ "dlg.skippedCount": { hi: "{n} छोड़े गए", en: "{n} skipped" },
+ "dlg.toAdd": { hi: "{n} जोड़े जाएँगे", en: "{n} to add" },
+ "dlg.truncated": { hi: "इस फ़ाइल में {n} पंक्तियाँ हैं। केवल पहली {max} पढ़ी गईं।", en: "That file has {n} rows. Only the first {max} were read." },
+ "dlg.unchanged": { hi: "जैसे हैं वैसे", en: "Left unchanged" },
+ "dlg.whyAlready": { hi: "पहले से कक्षा में", en: "already in the class" },
+ "dlg.whyLong": { hi: "80 अक्षरों से लंबा", en: "longer than 80 characters" },
+ "dlg.whyNoName": { hi: "इस पंक्ति में कोई नाम नहीं", en: "no name in this row" },
+ "dlg.whyRepeat": { hi: "पंक्ति {line} जैसा ही नाम", en: "same name as line {line}" },
+ "dlg.willAdd": { hi: "जोड़े जाएँगे", en: "Will be added" },
+ "hist.acc": { hi: "{n}% शुद्धता", en: "{n}% accuracy" },
+ "hist.latest": { hi: "नवीनतम", en: "latest" },
+ "hist.listLabel": { hi: "सहेजी जाँचें, नई पहले", en: "Saved checks, newest first" },
+ "hist.one": { hi: "{n} सहेजी जाँच · {level} · {group}", en: "{n} saved check · {level} · {group}" },
+ "hist.same": { hi: "{from} से गति और शुद्धता वही है।", en: "Same words per minute and accuracy since {from}." },
+ "hist.sub": { hi: "{n} सहेजी जाँच · {level} · {group}", en: "{n} saved checks · {level} · {group}" },
+
+ "hist.trend": { hi: "{parts}, {from} से {to} तक।", en: "{parts} since {from} to {to}." },
+ "hist.accShort": { hi: "शुद्धता", en: "accuracy" },
+ "hist.wpm": { hi: "{n} शब्द/मिनट", en: "{n} WPM" },
+ "plan.duration": { hi: "15 मिनट", en: "15 min" },
+ "clip.queued": { hi: "कतार में", en: "Queued" },
+ "result.meta": { hi: "{name} · {seconds} सेकंड पढ़ा", en: "{name} · {seconds} s read" },
+ "result.inClass": { hi: "कक्षा में {n}", en: "{n} in class" },
+ "result.backToClips": { hi: "क्लिप पर वापस", en: "Back to clips" },
+ "read.sub": { hi: "{mode} · छात्र: {name}", en: "{mode} · Student: {name}" },
+ "read.student": { hi: "छात्र", en: "Student" },
+ "rail.target": { hi: "लक्ष्य: {n} wpm", en: "Target: {n} wpm" },
+ "rail.estimated": { hi: "अनुमानित", en: "Estimated" },
+ "rail.students": { hi: "{n} छात्र", en: "{n} students" },
+ "sort.wpmDesc": { hi: "WPM (ज़्यादा से कम)", en: "WPM (high to low)" },
+ "sort.wpmAsc": { hi: "WPM (कम से ज़्यादा)", en: "WPM (low to high)" },
+ "sort.name": { hi: "नाम", en: "Name" },
+ "sort.last": { hi: "पिछली जाँच", en: "Last read" },
+ "rail.targetPlain": { hi: "लक्ष्य: 45 wpm", en: "Target: 45" },
+ "rail.studentsZero": { hi: "0 छात्र", en: "0 students" },
+ "read.title": { hi: "पठन", en: "Reading" },
+ "roster.view": { hi: "देखें", en: "View" },
+ "count.tappedShort": { hi: "{n} दबाए", en: "{n} tapped" },
+ "flag.1": { hi: "ध्यान दें", en: "Needs attention" },
+ "flag.2": { hi: "अभ्यास में", en: "Practising" },
+ "flag.3": { hi: "लक्ष्य पर", en: "On target" },
+ "card.deleteFor": { hi: "{name} की जाँचें हटाएँ", en: "Delete checks for {name}" },
+ "foot.meta": { hi: "{n} छात्रों की जाँच हो चुकी। पढ़ो बोलके नाम और स्कोर इस ब्राउज़र में रखता है, और निर्यात या प्रिंट में कक्षा डेटा जा सकता है।", en: "{n} students checked. Padho Bolke saves names and scores in this browser. Exports and prints can include class data." },
+ "count.zeroTyped": { hi: "0 शब्द लिखे", en: "0 words typed" },
+ "count.zeroTapped": { hi: "0 शब्द दबाए", en: "0 words tapped" },
+ "count.zeroTappedShort": { hi: "0 दबाए", en: "0 tapped" },
+ "plan.durFocus": { hi: "{duration} · ज़ोर: {focus}", en: "{duration} · focus: {focus}" },
+ "groupFocus.1": { hi: "अक्षर और मात्रा पहचान", en: "letter and matra recognition" },
+ "groupFocus.2": { hi: "शब्द और वाक्य बहाव", en: "word and sentence flow" },
+ "groupFocus.3": { hi: "कहानी की समझ", en: "story comprehension" },
+ "plan.theWord": { hi: "लक्ष्य शब्द", en: "the target word" },
+ "plan.andWord": { hi: " और {word}", en: " and {word}" },
+ "plan.toWord": { hi: " से {word}", en: " to {word}" },
+ "plan.fromWord": { hi: ", {word} से शुरू", en: ", starting from {word}" },
+ "plan.b1a": { hi: "{word} के अक्षरों पर फ़्लैशकार्ड अभ्यास, फिर दो अक्षर के जोड़", en: "Flashcard drill on the letters inside {word}, then two-letter blends" },
+ "plan.b1b": { hi: "{word}{second} का सामूहिक पाठ: शिक्षक पहले पढ़ें, कक्षा दोहराए", en: "Choral reading of {word}{second}, teacher leading, class echoing" },
+ "plan.b1c": { hi: "हर बच्चा एक-एक पंक्ति लिखकर ज़ोर से पढ़े, शिक्षक सुनें", en: "Individual tracing and reading aloud, one line each, with the teacher listening" },
+ "plan.b2a": { hi: "{word}{second} तक शब्द श्रृंखला, हर कड़ी ज़ोर से पढ़ें", en: "Word chain from {word}{second}, reading each link aloud" },
+ "plan.b2b": { hi: "पाठ की जोड़ी में प्रतिध्वनि पढ़ाई, एक-एक वाक्य", en: "Paired echo reading of the passage, one sentence at a time" },
+ "plan.b2c": { hi: "शिक्षक वाक्यांश के ठहराव और साँस देखें, रफ़्तार नहीं", en: "Teacher check on phrase pauses and breath, not on speed" },
+ "plan.b3a": { hi: "जोड़ी में पात्रों की आवाज़ के साथ भाव से पढ़ना{word}", en: "Partnered expressive reading with character voices{word}" },
+ "plan.b3b": { hi: "पाठ को तीन वाक्यों में, फिर एक वाक्य में सुनाना", en: "Retell the passage in three sentences, then in one" },
+ "plan.b3c": { hi: "आखिरी पाँच मिनट ये पाठक विकासशील समूह को पढ़ाएँ", en: "These readers coach the developing group for the last five minutes" },
+ "ai.chipBrowser": { hi: "ब्राउज़र की स्पीच सेवा", en: "Browser speech recognition" },
+ "ai.chipKalpna": { hi: "कल्पना से क्लिप ट्रांसक्रिप्शन", en: "Kalpna clip transcription" },
+ "ai.chipOffline": { hi: "लिखकर और दबाकर स्कोर: बिना इंटरनेट", en: "Typed and tap scoring: offline" },
+ "ai.note": { hi: "लाइव माइक आपके ब्राउज़र की स्पीच सेवा से ऑडियो भेजता है और एक कॉपी इस टैब में रह सकती है जब तक अगली जाँच न शुरू करें या टैब बंद न करें। क्लिप स्कोर करने पर हर क्लिप के पहले 45 सेकंड पढ़ो बोलके सर्वर से कल्पना तक जाते हैं; पढ़ो बोलके सर्वर पर क्लिप नहीं रखता। पढ़ो बोलके नाम और स्कोर इस ब्राउज़र में रखता है, और निर्यात या प्रिंट में कक्षा डेटा जा सकता है।", en: "Live Mic sends audio to your browser's speech service, and a playback copy may stay in this tab until you start another check or close the tab. Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna; Padho Bolke does not save clips on its server. Padho Bolke saves names and scores in this browser, and exports or prints can include class data." },
+ "rem.subLine": { hi: "नवीनतम आकलन से कक्षा के लिए ठोस कदम · {n} छात्रों का आकलन", en: "Targeted classroom interventions from the latest assessment · {n} students assessed" },
+ "count.students": { hi: "{n} छात्र", en: "{n} students" },
+ "count.groupStudents": { hi: "{group} · {n} छात्र", en: "{group} · {n} students" },
+ "letters.matra": { hi: "मात्रा: {list}", en: "Matra: {list}" },
+ "letters.noMatra": { hi: "कोई मात्रा नहीं", en: "No matra" },
+ "letters.conjunct": { hi: "संयुक्त अक्षर", en: "conjunct" },
+ "mic.errorTitle": { hi: "लाइव माइक को पढ़ाई सुनाई नहीं दी। कोई स्कोर सहेजा नहीं गया।", en: "Live Mic couldn't pick up a reading. No score was saved." },
+ "mic.errorBody": { hi: "पहले माइक्रोफ़ोन की अनुमति जाँचें, फिर इंटरनेट कनेक्शन, फिर देखें कि माइक्रोफ़ोन जुड़ा और चुना हुआ है। बिना इंटरनेट जारी रखने के लिए ऊपर से सुना हुआ लिखें या शब्द दबाएँ चुनें।", en: "Check microphone permission first, then your internet connection, then whether your microphone is connected and selected. To continue offline, choose Type heard or Tap words above." },
+ "mic.offlineNote": { hi: "लाइव माइक आपके ब्राउज़र की स्पीच सेवा से ऑडियो भेजता है। एक कॉपी इस टैब में रह सकती है जब तक अगली जाँच न शुरू करें या टैब बंद न करें।", en: "Live Mic sends audio to your browser's speech service. A playback copy may stay in this tab until you start another check or close the tab." },
+ "mic.privacyNote": { hi: "पढ़ो बोलके नाम और स्कोर इस ब्राउज़र में रखता है। निर्यात और प्रिंट में कक्षा डेटा जा सकता है।", en: "Padho Bolke saves names and scores in this browser. Exports and prints can include class data." },
+ "clip.transcribing": { hi: "लिखा जा रहा है", en: "Transcribing" },
+ "clip.retrying": { hi: "फिर कोशिश", en: "Retrying" },
+ "clip.done": { hi: "हो गया", en: "Done" },
+ "clip.failed": { hi: "नहीं हुआ", en: "Failed" },
+ "clip.scoring": { hi: "क्लिप स्कोर हो रही हैं…", en: "Scoring clips…" },
+ "clip.scoreOne": { hi: "{n} क्लिप स्कोर करें", en: "Score {n} clip" },
+ "clip.scoreMany": { hi: "{n} क्लिप स्कोर करें", en: "Score {n} clips" },
+ "clip.progress": { hi: "क्लिप {i} / {n} स्कोर हो रही है…", en: "Scoring clip {i} of {n}…" },
+ "clip.progressTime": { hi: "क्लिप {i} / {n} · {time}", en: "Scoring clip {i} of {n} · {time}" },
+ "clip.summary": { hi: "{ok} स्कोर हुईं, {bad} नहीं हुईं।", en: "{ok} scored, {bad} failed." },
+ "clip.error": { hi: "यह क्लिप स्कोर नहीं हो सकी।", en: "This clip could not be scored." },
+ "clip.httpFail": { hi: "ट्रांसक्रिप्शन नहीं हुआ (HTTP {code})।", en: "Transcription failed (HTTP {code})." },
+ "groupChip.1": { hi: "बुनियादी (शुरुआती–अक्षर)", en: "Foundational (Beginner–Letter)" },
+ "groupChip.2": { hi: "विकासशील (शब्द–अनुच्छेद)", en: "Developing (Word–Paragraph)" },
+ "groupChip.3": { hi: "धाराप्रवाह (कहानी)", en: "Fluent (Story)" },
+ "groupBlurb.1": { hi: "अक्षर और मात्रा पहचानने में ज़्यादा अभ्यास चाहिए", en: "Needs intensive letter and matra recognition" },
+ "groupBlurb.2": { hi: "जाने-पहचाने शब्द पढ़ लेते हैं, वाक्य बहने में अटकते हैं", en: "Reads familiar words, struggling with sentence flow" },
+ "groupBlurb.3": { hi: "कहानी लय और समझ के साथ पढ़ते हैं", en: "Reads stories with natural rhythm and comprehension" },
+ "plan.g1summary": { hi: "अक्षरों और दो अक्षर के शब्दों के फ़्लैशकार्ड, लक्ष्य शब्द का सामूहिक पाठ, फिर हर बच्चे का लिखना और पढ़ना।", en: "Flashcards for letters and two-letter words, choral reading of the target word, then individual tracing and reading." },
+ "plan.g1title": { hi: "अक्षर और मात्रा अभ्यास: {word}", en: "Letter & matra drill: {word}" },
+ "plan.g1titlePlain": { hi: "अक्षर और मात्रा पहचान अभ्यास", en: "Letter & matra recognition drill" },
+ "plan.g2summary": { hi: "लक्ष्य शब्द से शब्द श्रृंखला बनाएँ, पाठ की जोड़ी में प्रतिध्वनि पढ़ाई, फिर वाक्यांश के ठहराव की जाँच।", en: "Build word chains from the target word, paired echo reading of the passage, then a check on phrase-level pauses." },
+ "plan.g2title": { hi: "{word} से शब्द श्रृंखला", en: "Word chaining with {word}" },
+ "plan.g2titlePlain": { hi: "शब्द श्रृंखला और जोड़ी में पढ़ना", en: "Word chaining & paired reading" },
+ "plan.g3summary": { hi: "जोड़ी में भाव के साथ पढ़ना, तीन वाक्यों में सुनाना, फिर ये पाठक विकासशील समूह को सिखाएँ।", en: "Partnered expressive reading with character voices, retelling in three sentences, then these readers coach the developing group." },
+ "plan.g3title": { hi: "कहानी समझ और साथी सहायक", en: "Story comprehension & peer helpers" },
+
+
+
+
+ "toast.addedFiles": { hi: "{n} फ़ाइल जोड़ी गई", en: "{n} file(s) added" },
+ "toast.skippedFiles": { hi: "{n} फ़ाइल छोड़ी गई: ऑडियो नहीं, 25 MB से बड़ी, या 30 से ज़्यादा फ़ाइलें", en: "{n} file(s) skipped: not audio, over 25 MB, or over 30 files" },
+ "card.daysAgo": { hi: "{n} दिन पहले", en: "{n}d ago" },
+ "card.delete": { hi: "हटाएँ", en: "Delete" },
+ "card.history": { hi: "इतिहास ({n})", en: "History ({n})" },
+ "card.lastRead": { hi: "पिछली बार: {when} · शुद्धता: {acc}%", en: "Last read: {when} · Accuracy: {acc}%" },
+ "card.noStumbles": { hi: "कोई अटकाव नहीं", en: "No stumbles" },
+ "card.stumbled": { hi: "अटके:", en: "Stumbled:" },
+ "card.today": { hi: "आज", en: "today" },
+ "confirm.clear": { hi: "इस ब्राउज़र में सहेजी सभी जाँचें हटाएँ? इस टैब में वापस ले सकते हैं जब तक पेज छोड़ें या रीलोड न करें। खाली सूची रीलोड करने पर केवल नमूना छात्र आते हैं।", en: "Clear all student checks saved in this browser? You can undo in this tab until you leave or reload the page. Reloading an empty roster brings back only sample students." },
+ "confirm.deleteStudent": { hi: "{name} की सभी सहेजी जाँचें इस ब्राउज़र से हटाएँ? यह वापस नहीं आएगा।", en: "Delete all saved checks for {name} in this browser? This cannot be undone." },
+ "confirm.replaceDemo": { hi: "इस ब्राउज़र की कक्षा को {n} नमूना छात्रों से बदलें? इससे सहेजी सूची बदल जाएगी।", en: "Replace the class in this browser with {n} sample students? This replaces the saved roster." },
+ "empty.noMatch": { hi: "इस समूह में कोई नहीं", en: "No match in this group" },
+ "empty.noResult": { hi: "अभी कोई परिणाम नहीं। आकलन शुरू करें।", en: "No result yet. Start an assessment." },
+ "empty.noStudents": { hi: "अभी कोई छात्र नहीं", en: "No students yet" },
+ "empty.noStumbles": { hi: "अभी कोई अटका शब्द दर्ज नहीं।", en: "No stumbled words yet." },
+ "empty.noStumblesInsights": { hi: "अभी कोई अटका शब्द दर्ज नहीं। पहले एक आकलन करें।", en: "No stumbled words recorded yet. Run an assessment first." },
+ "roster.anonName": { hi: "छात्र #{n}", en: "Student #{n}" },
+ "roster.classClearedNote": { hi: "कक्षा साफ़ की गई। इस टैब में वापस ले सकते हैं जब तक रीलोड या बंद न करें।", en: "Class cleared. Undo is available in this tab until you reload or close it." },
+ "roster.emptyNote": { hi: "सूची खाली है। आप 27 नमूना छात्र वापस ला सकते हैं।", en: "The roster is empty. You can restore the 27 fictional sample students." },
+ "roster.importedNote": { hi: "{n} नाम आयात हुए। इस टैब में वापस ले सकते हैं जब तक रीलोड या बंद न करें।", en: "{n} names imported. Undo is available in this tab until you reload or close it." },
+ "roster.railTag": { hi: "सुझाया गया कदम", en: "Recommended intervention" },
+ "roster.readingPassage": { hi: "पढ़ने का पाठ", en: "Reading passage" },
+ "roster.resultCrumb": { hi: "पठन परिणाम: {name}", en: "Reading result: {name}" },
+ "roster.sampleNote": { hi: "ये {n} छात्र नमूना कक्षा हैं, असली बच्चे नहीं। नई कक्षा खाली शुरू होती है: मेन्यू से कक्षा डेटा हटाएँ, या अपनी सूची आयात करें।", en: "These {n} students are a sample class, not real children. A new class starts empty: use Clear class data in the menu, or import your class list." },
+ "roster.viewKanban": { hi: "देखें: समूह कानबन ({n} छात्र)", en: "View: Group kanban ({n} students)" },
+ "roster.viewKanbanOne": { hi: "देखें: समूह कानबन ({n} छात्र)", en: "View: Group kanban ({n} student)" },
+ "roster.viewList": { hi: "देखें: कक्षा सूची ({n} छात्र, कोई जाँच नहीं)", en: "View: class list ({n} students, none checked yet)" },
+ "roster.viewNone": { hi: "देखें: समूह कानबन (0 छात्र)", en: "View: Group kanban (0 students)" },
+ "toast.addName": { hi: "बच्चे का नाम भरें", en: "Add the student's name" },
+ "toast.addNamePerClip": { hi: "स्कोर करने से पहले हर क्लिप के लिए नाम या आईडी भरें।", en: "Add a student name or ID for each clip before scoring." },
+ "toast.audioFailed": { hi: "यह ऑडियो फ़ाइल चल नहीं सकी।", en: "This audio file could not be played." },
+ "toast.checksDeleted": { hi: "{name} की सहेजी जाँचें हट गईं।", en: "Saved checks deleted for {name}." },
+ "toast.classEmpty": { hi: "कक्षा खाली है", en: "Class is empty" },
+ "toast.classRestored": { hi: "कक्षा वापस आ गई।", en: "Class restored." },
+ "toast.csvDownloaded": { hi: "CSV डाउनलोड हो गई", en: "CSV downloaded" },
+ "toast.demoLoaded": { hi: "डेमो कक्षा लोड हुई: नमूना ऑडियो, असली बच्चे नहीं", en: "Demo class loaded: synthetic audio, not real children" },
+ "toast.fileUnreadable": { hi: "वह फ़ाइल पढ़ी नहीं जा सकी।", en: "Could not read that file." },
+ "toast.importAdded": { hi: "कक्षा सूची में {n} नाम जुड़े।", en: "{n} names added to the class list." },
+ "toast.importAddedOne": { hi: "कक्षा सूची में {n} नाम जुड़ा।", en: "{n} name added to the class list." },
+ "toast.importUndone": { hi: "आयात वापस लिया गया।", en: "Import undone." },
+ "toast.noPlayback": { hi: "इस रन की रिकॉर्डिंग नहीं है।", en: "Recording playback is unavailable." },
+ "toast.offlineBatch": { hi: "क्लिप स्कोर करने के लिए ऑनलाइन सर्वर चाहिए। लिखकर और शब्द दबाकर जाँच बिना इंटरनेट के चलती है।", en: "Clip scoring needs the online Padho Bolke server. Type heard and Tap words work offline." },
+ "toast.onePassage": { hi: "{n} और दस्तावेज़ छोड़े गए: एक बार में एक पाठ।", en: "{n} more document(s) ignored: one passage at a time." },
+ "toast.pageOne": { hi: " ({n} पेज)", en: " ({n} page)" },
+ "toast.pagesMany": { hi: " ({n} पेज)", en: " ({n} pages)" },
+ "toast.passageFirst": { hi: "पहले पाठ चुनें या चिपकाएँ", en: "Paste or pick a passage first" },
+ "toast.passageFirstDot": { hi: "पहले पाठ चुनें या चिपकाएँ।", en: "Paste or pick a passage first." },
+ "toast.passageLoaded": { hi: "{name} से पाठ लोड हुआ{pages}।", en: "Passage loaded from {name}{pages}." },
+ "toast.passageSelected": { hi: "पाठ चुना: {name}", en: "Passage selected: {name}" },
+ "toast.pdfBroken": { hi: "उस PDF की हिंदी साफ़ नहीं निकली। कुछ लोड नहीं हुआ।", en: "That PDF's Hindi did not come out cleanly. Nothing was loaded." },
+ "toast.pdfNoText": { hi: "उस PDF में स्कोर करने के लिए पाठ नहीं है।", en: "That PDF has no text to score." },
+ "toast.pickPassage": { hi: "पहले पाठ चुनें", en: "Pick a passage first" },
+ "toast.pressStart": { hi: "पहले पढ़ना शुरू करें दबाएँ", en: "Press Start reading first" },
+ "toast.readyFor": { hi: "{name} के लिए तैयार", en: "Ready for {name}" },
+ "toast.removedFromList": { hi: "कक्षा सूची से हटाया गया।", en: "Removed from the class list." },
+ "toast.samplesRestored": { hi: "27 नमूना छात्र वापस आ गए।", en: "27 sample students restored." },
+ "toast.savedNext": { hi: "सहेजा गया। अगला बच्चा तैयार है।", en: "Saved. Ready for the next student." },
+ "toast.showingClass": { hi: "{name} दिखा रहे हैं", en: "Showing the {name}" },
+ "toast.waitBatch": { hi: "मौजूदा बैच पूरा होने दें।", en: "Wait for the current batch to finish." },
+ "count.readingTime": { hi: "पढ़ने का समय", en: "Reading time" },
+ "count.wordsTyped": { hi: "शब्द लिखे", en: "words typed" },
+ "count.wordsTapped": { hi: "शब्द दबाए", en: "words tapped" },
+ "hint.voice": { hi: "बच्चे से एक मिनट तक ज़ोर से पढ़ने को कहें।", en: "Have the student read aloud for up to one minute." },
+ "hint.typed": { hi: "जो शब्द सुनाई दिए और पढ़ने का समय भरें।", en: "Enter the words heard and the reading time." },
+ "hint.tap": { hi: "हर सही पढ़ा गया शब्द दबाएँ।", en: "Tap each word read correctly." },
+ "target.met": { hi: "लक्ष्य: {target} wpm · पूरा", en: "Target: {target} wpm · met" },
+ "target.short": { hi: "लक्ष्य: {target} wpm · {short} कम", en: "Target: {target} wpm · {short} short" },
+ "note.voice": { hi: "माइक से {seconds} में स्कोर किया।", en: "Scored live from the microphone over {seconds}." },
+ "note.typed": { hi: "लिखे हुए पाठ से {seconds} में स्कोर किया।", en: "Scored from the typed transcript over {seconds}." },
+ "note.batchTrimmed": { hi: "इस क्लिप के केवल पहले 45 सेकंड लिखे और स्कोर किए गए।", en: "Only the first 45 seconds of this clip were transcribed and scored." },
+ "note.batch": { hi: "अपलोड की गई क्लिप से {seconds} में स्कोर किया।", en: "Scored from the uploaded clip over {seconds}." },
+ "note.tap": { hi: "दबाए गए शब्दों से {seconds} में स्कोर किया।", en: "Scored from tapped words over {seconds}." },
+ "note.noAudioLive": { hi: "सुनने के लिए ऑडियो नहीं: यह जाँच लाइव स्कोर हुई और रिकॉर्डिंग नहीं रखी गई।", en: "No audio to play: this run was scored live, and the recording was not kept." },
+ "note.noAudioManual": { hi: "सुनने के लिए ऑडियो नहीं: यह जाँच लिखकर या दबाकर स्कोर हुई।", en: "No audio to play: this run was scored from typing or tapping." },
+ "seconds.one": { hi: "{n} सेकंड", en: "{n} second" },
+ "seconds.many": { hi: "{n} सेकंड", en: "{n} seconds" },
+    "menu.clear": { hi: "कक्षा डेटा हटाएँ", en: "Clear class data" },
+    "menu.csv": { hi: "कक्षा CSV डाउनलोड करें", en: "Download class CSV" },
+    "menu.demo": { hi: "डेमो कक्षा लोड करें", en: "Load demo class" },
+    "menu.import": { hi: "कक्षा सूची आयात करें", en: "Import class list" },
+    "menu.print": { hi: "कक्षा शीट प्रिंट करें", en: "Print class sheet" },
+    "nav.assessments": { hi: "आकलन", en: "Assessments" },
+    "nav.insights": { hi: "निष्कर्ष", en: "Insights" },
+    "nav.roster": { hi: "कक्षा सूची", en: "Class Roster" },
+    "nav.search": { hi: "छात्र खोजें", en: "Search students" },
+    "print.printed": { hi: "प्रिंट", en: "Printed" },
+    "print.students": { hi: "छात्र", en: "students" },
+    "print.title": { hi: "कक्षा समूह और अनाम सूची", en: "Class Groups & Anonymized Roster" },
+    "read.cancel": { hi: "रद्द करें", en: "Cancel" },
+    "read.crumb": { hi: "पठन परिणाम", en: "Reading assignment" },
+    "read.crumbNow": { hi: "लाइव पठन", en: "Live reading" },
+    "read.micOff": { hi: "माइक बंद", en: "Mic off" },
+    "read.passage": { hi: "पाठ", en: "Passage" },
+    "read.score": { hi: "पढ़ाई स्कोर करें", en: "Score reading" },
+    "read.seconds": { hi: "बच्चे ने कितने सेकंड पढ़ा", en: "Seconds the child read" },
+    "read.start": { hi: "पढ़ना शुरू करें", en: "Start reading" },
+    "read.stop": { hi: "रोकें और स्कोर करें", en: "Stop and score" },
+    "read.tabTap": { hi: "शब्द दबाएँ", en: "Tap words" },
+    "read.tabTyped": { hi: "सुना हुआ लिखें", en: "Type heard" },
+    "read.tabVoice": { hi: "लाइव माइक", en: "Live Mic" },
+    "read.tapHint": { hi: "हर वह शब्द दबाएँ जो बच्चे ने सही पढ़ा। दोबारा दबाने पर हट जाएगा।", en: "Tap each word the child read correctly. Tap again to undo." },
+    "read.typedPlaceholder": { hi: "जो हिंदी शब्द सुनाई दिए वे लिखें…", en: "Type the Hindi words you heard…" },
+    "rem.ai": { hi: "ज़िम्मेदार AI और गोपनीयता", en: "Responsible AI & privacy disclosure" },
+    "rem.crumb": { hi: "सुधार और कार्य योजना", en: "Remediation & Action Plan" },
+    "rem.local": { hi: "स्थानीय · कोई खाता नहीं", en: "Local-first · no accounts" },
+    "rem.plan": { hi: "कल की 15 मिनट की कक्षा योजना", en: "Tomorrow's 15-minute classroom plan" },
+    "rem.planSub": { hi: "हर समूह के लिए एक अभ्यास, कुल 15 मिनट।", en: "One drill per group, 15 minutes total." },
+    "rem.sub": { hi: "नवीनतम आकलन से कक्षा के लिए ठोस कदम।", en: "Targeted classroom interventions from the latest assessment." },
+    "rem.title": { hi: "कल की 15 मिनट की सुधार योजना", en: "Tomorrow's 15-minute remediation plan" },
+    "rem.topWords": { hi: "कक्षा में सबसे ज़्यादा अटके 5 शब्द", en: "Top 5 stumbled words across the class" },
+    "rem.topWordsSub": { hi: "पूरी कक्षा में आवृत्ति और अक्षर विश्लेषण", en: "Class-wide frequency and letter breakdown" },
+    "result.aserLevel": { hi: "ASER स्तर", en: "ASER level" },
+    "result.classFrequency": { hi: "पूरी कक्षा में कितनी बार", en: "Class-wide frequency" },
+    "result.classGroups": { hi: "कक्षा समूह", en: "Class groups" },
+    "result.estimated": { hi: "अनुमानित", en: "Estimated" },
+    "result.hesitations": { hi: "झिझक और ग़लतियाँ", en: "Hesitations & errors" },
+    "result.newAssessment": { hi: "नया आकलन", en: "New assessment" },
+    "result.saveNext": { hi: "सहेजें और अगला बच्चा", en: "Save & next student" },
+    "result.stumbled": { hi: "अटके शब्द", en: "Stumbled words" },
+    "result.topWords": { hi: "सबसे ज़्यादा अटके 5 शब्द", en: "Top 5 stumbled words" },
+    "result.viewGuide": { hi: "गतिविधि देखें", en: "View activity guide" },
+    "result.wordsPerMinute": { hi: "प्रति मिनट शब्द", en: "Words per minute" },
+    "roster.import": { hi: "कक्षा सूची आयात करें", en: "Import class list" },
+    "roster.notYet": { hi: "अभी जाँच नहीं हुई", en: "Not yet assessed" },
+    "roster.notYetSub": { hi: "कक्षा सूची में है, कोई जाँच सहेजी नहीं गई। शुरू करने के लिए नाम दबाएँ।", en: "On the class list, with no check saved yet. Tap a name to start one." },
+    "roster.print": { hi: "प्रिंट / समूह शीट", en: "Print / Export group sheet" },
+    "roster.privacyOff": { hi: "गोपनीयता: असली नाम", en: "Privacy Mode: Real names" },
+    "roster.privacyOn": { hi: "गोपनीयता: अनाम आईडी", en: "Privacy Mode: Anonymized IDs" },
+    "roster.restoreSamples": { hi: "27 नमूना छात्र वापस लाएँ", en: "Restore 27 sample students" },
+    "roster.searchPlaceholder": { hi: "छात्र खोजें…", en: "Search students…" },
+    "roster.sort": { hi: "क्रम", en: "Sort" },
+    "roster.title": { hi: "कक्षा समूह और अनाम सूची", en: "Class Groups & Anonymized Roster" },
+    "roster.undoClear": { hi: "साफ़ करना वापस लें", en: "Undo clear" },
+    "roster.undoImport": { hi: "आयात वापस लें", en: "Undo import" },
+    "setup.batchNote": { hi: "एक क्लिप को स्कोर होने में लगभग एक मिनट तक लग सकता है। क्लिप एक के बाद एक स्कोर होती हैं।", en: "Scoring a clip can take up to about a minute. Clips are scored one at a time." },
+    "setup.card1": { hi: "1. हिंदी पाठ चिपकाएँ या चुनें", en: "1. Paste or pick a Hindi textbook passage" },
+    "setup.card1sub": { hi: "जो पाठ बच्चा ज़ोर से पढ़ेगा, या तैयार अध्याय।", en: "The passage the student reads aloud, or a ready chapter." },
+    "setup.card2": { hi: "2. बच्चों की ऑडियो क्लिप जोड़ें", en: "2. Add student audio clips" },
+    "setup.card2sub": { hi: "हर जाँच के लिए एक क्लिप। बैच की सभी क्लिप में वही पाठ रहेगा।", en: "Add one clip per check. Use the same passage for every clip in the batch." },
+    "setup.clipPrivacy": { hi: "क्लिप स्कोर करने पर हर क्लिप के पहले 45 सेकंड पढ़ो बोलके सर्वर से कल्पना तक जाते हैं। पढ़ो बोलके सर्वर पर क्लिप नहीं रखता। केवल वही ऑडियो अपलोड करें जिसे साझा करने की अनुमति हो।", en: "Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share." },
+    "setup.crumb": { hi: "आकलन", en: "Assessments" },
+    "setup.crumbNow": { hi: "तैयारी और बैच अपलोड", en: "Setup & Batch Upload" },
+    "setup.dropSub": { hi: "ऑडियो क्लिप, PDF या TXT · 30 क्लिप तक · हर एक 25 MB तक", en: "Audio clips, a PDF or a TXT · up to 30 clips · 25 MB each" },
+    "setup.dropTitle": { hi: "ऑडियो फ़ाइल यहाँ छोड़ें, या <span class=\"linkish\">फ़ाइल चुनें</span>", en: "Drop audio files here, or <span class=\"linkish\">browse files</span>" },
+    "setup.liveMic": { hi: "लाइव माइक", en: "Use Live Mic" },
+    "setup.quick": { hi: "तैयार अध्याय", en: "Quick chapter picks" },
+    "setup.scoreClips": { hi: "क्लिप स्कोर करें", en: "Score clips" },
+    "setup.start": { hi: "आकलन शुरू करें", en: "Start assessment" },
+    "setup.studentLabel": { hi: "अभी पढ़ रहा बच्चा (बिना अपलोड)", en: "Student reading now (without an upload)" },
+    "setup.studentPlaceholder": { hi: "नाम या आईडी", en: "Name or ID" },
+    "setup.sub": { hi: "पढ़ने का पाठ तैयार करें और मौखिक पठन आकलन शुरू करें।", en: "Prepare a reading passage and start an oral reading assessment." },
+    "setup.title": { hi: "तैयारी और बैच अपलोड", en: "Setup & Batch Upload" },
+    "teacher.role": { hi: "शिक्षक", en: "Teacher" },
+  };
+
   var TARGET_WPM = 45;
   var MAX_CLIPS = 30;
   var MAX_CLIP_BYTES = 25 * 1024 * 1024;
@@ -37,6 +332,7 @@
     anonymized: true,
     sort: "wpm-desc",
     search: "",
+    lang: "hi",
     className: "Class 5A",
     language: "Hindi",
     demo: false,
@@ -155,6 +451,100 @@
     } catch (e) {}
   }
 
+  /* ---------- language ---------- */
+  function loadLang() {
+    try {
+      var stored = localStorage.getItem(LANG_KEY);
+      if (stored === "hi" || stored === "en") return stored;
+    } catch (e) {}
+    return "hi";
+  }
+  function saveLang() {
+    try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
+  }
+  // {name}-style placeholders, because Hindi word order is not English word
+  // order: "over {seconds} seconds" cannot be built by gluing strings together.
+  function t(key, vars) {
+    var entry = STRINGS[key];
+    var text = entry ? (entry[state.lang] || entry.hi || entry.en || key) : key;
+    if (!vars) return text;
+    return String(text).replace(/\{(\w+)\}/g, function (whole, name) {
+      return vars[name] == null ? whole : String(vars[name]);
+    });
+  }
+  function langName(lang) { return t(lang === "en" ? "lang.en" : "lang.hi"); }
+
+  // Static text carries data-i18n, data-i18n-html (for a string with markup),
+  // data-i18n-placeholder and data-i18n-aria. Everything generated by the app
+  // asks for its own strings, so nothing is translated twice.
+  function applyStatic() {
+    document.documentElement.lang = state.lang;
+    $$("[data-i18n]").forEach(function (node) {
+      node.textContent = t(node.getAttribute("data-i18n"));
+    });
+    $$("[data-i18n-html]").forEach(function (node) {
+      node.innerHTML = t(node.getAttribute("data-i18n-html"));
+    });
+    $$("[data-i18n-placeholder]").forEach(function (node) {
+      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
+    });
+    $$("[data-i18n-aria]").forEach(function (node) {
+      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
+    });
+    var picker = document.getElementById("lang-select");
+    if (picker) picker.value = state.lang;
+    var dropSub = document.querySelector("#drop .drop-sub");
+    if (dropSub) dropSub.textContent = t("setup.dropSub");
+    var demoBadge = document.getElementById("demo-badge");
+    if (demoBadge) demoBadge.innerHTML = '<span class="demo-dot" aria-hidden="true"></span>' + t("demo.badge");
+  }
+
+  // Switching language must not lose work in progress: a typed transcript, a
+  // half-built batch, the chosen passage, the student on the form.
+  function setLang(lang) {
+    if (lang !== "hi" && lang !== "en") return;
+    state.lang = lang;
+    saveLang();
+    applyStatic();
+    if (state.batchRunning) { renderChrome(); return; }
+    if (state.view === "setup") renderSetup();
+    else if (state.view === "roster") renderRoster();
+    else if (state.view === "remediation") renderRemediation();
+    else if (state.view === "result") renderResult();
+    else if (state.view === "read" && !state.session) renderRead();
+    else if (state.view === "read") {
+      // mid-reading: only the labels, never the passage or the taps
+      renderReadLabels();
+    }
+    renderChrome();
+  }
+
+  function buildLangPicker() {
+    var host = document.querySelector(".topbar-right");
+    if (!host || document.getElementById("lang-select")) return;
+    var wrap = document.createElement("label");
+    wrap.className = "lang-picker";
+    wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6B7280;margin-right:2px";
+    var select = document.createElement("select");
+    select.id = "lang-select";
+    select.style.cssText = "font:inherit;font-size:12px;padding:5px 6px;max-width:92px;border:1px solid #E5E7EB;border-radius:9px;background:#fff;color:#111827";
+    select.setAttribute("data-i18n-aria", "lang.label");
+    select.setAttribute("aria-label", t("lang.label"));
+    [["hi", "lang.hi"], ["en", "lang.en"]].forEach(function (pair) {
+      var option = document.createElement("option");
+      option.value = pair[0];
+      option.textContent = t(pair[1]);
+      select.appendChild(option);
+    });
+    select.value = state.lang;
+    select.addEventListener("change", function () {
+      setLang(select.value);
+      select.focus();
+    });
+    wrap.appendChild(select);
+    host.insertBefore(wrap, host.firstChild);
+  }
+
   function loadRoster() {
     try {
       var raw = localStorage.getItem(ROSTER_KEY);
@@ -219,7 +609,7 @@
     if (state.view === "read" && view !== "read" && state.session && state.session.running) {
       var run = state.session;
       run.running = false;
-      clearInterval(run.timer);
+      stopTickLoop(run);
       clearTimeout(run.voiceStopTimer);
       if (run.recognition) { try { run.recognition.stop(); } catch (e) {} }
       stopRecording();
@@ -259,7 +649,7 @@
     var demo = state.classRows.some(function (r) { return r && r.demo; });
     $("#demo-badge").hidden = !demo;
     var checked = studentsFromRows(state.classRows).length;
-    $("#foot-meta").textContent = checked + " students checked. " + CLASS_PRIVACY;
+    $("#foot-meta").textContent = t("foot.meta", { n: checked });
   }
 
   /* ---------- setup screen ---------- */
@@ -288,8 +678,8 @@
   function updatePassageMeta() {
     var text = $("#passage-text").value;
     var words = countWords(text);
-    $("#passage-count").textContent = words + (words === 1 ? " word" : " words");
-    $("#passage-time").textContent = "Reading time ~" + readingClock(words);
+    $("#passage-count").textContent = words + " " + t("count.words");
+    $("#passage-time").textContent = t("count.readingTime") + " ~" + readingClock(words);
     $("#btn-start").disabled = !words;
     updateBatchButton();
   }
@@ -313,7 +703,7 @@
         updatePassageMeta();
         renderChapterChips();
         renderChrome();
-        toast("Passage selected: " + p.label);
+        toast(t("toast.passageSelected", { name: p.label }));
       });
       host.appendChild(b);
     });
@@ -331,10 +721,11 @@
       c.durationNode = el("span", "clip-dur", c.dur ? formatClock(c.dur) : "");
       top.appendChild(c.durationNode);
       var statuses = {
-        queued: ["Queued", "grey"], transcribing: ["Transcribing", "amber"],
-        retrying: ["Retrying", "amber"], done: ["Done", "green"], failed: ["Failed", "red"]
+        queued: ["clip.queued", "grey"], transcribing: ["clip.transcribing", "amber"],
+        retrying: ["clip.retrying", "amber"], done: ["clip.done", "green"], failed: ["clip.failed", "red"]
       };
       var status = statuses[c.status] || statuses.queued;
+      status = [t(status[0]), status[1]];
       var chip = el("span", "status status-" + status[1], status[0]);
       chip.title = status[0];
       top.appendChild(chip);
@@ -406,7 +797,7 @@
     var button = $("#btn-score-clips");
     $("#batch-actions").hidden = !state.clips.length;
     button.disabled = state.batchRunning || !pending.length || !countWords($("#passage-text").value);
-    button.textContent = state.batchRunning ? "Scoring clips…" : pending.length ? "Score " + pending.length + (pending.length === 1 ? " clip" : " clips") : "Score clips";
+    button.textContent = state.batchRunning ? t("clip.scoring") : pending.length ? t(pending.length === 1 ? "clip.scoreOne" : "clip.scoreMany", { n: pending.length }) : t("setup.scoreClips");
   }
 
   function playClip(c) {
@@ -414,17 +805,165 @@
       if (state.audioEl) { state.audioEl.pause(); }
       var a = new Audio(c.url);
       state.audioEl = a;
-      a.play().catch(function () { toast("This audio file could not be played."); });
-    } catch (e) { toast("This audio file could not be played."); }
+      a.play().catch(function () { toast(t("toast.audioFailed")); });
+    } catch (e) { toast(t("toast.audioFailed")); }
+  }
+
+  /* ---------- passage from a file (PDF or text) ---------- */
+  // document-import.js is a separate, self-contained module: it owns pdf.js and
+  // the extraction. app.js only decides where the text goes and what to say when
+  // there is none. Everything this adds to the page is created here, so the
+  // markup in index.html does not have to know about it.
+  var DOC_ACCEPT = "audio/*,.pdf,.txt,text/plain,application/pdf";
+
+  // The skin owns styles.css, so the few rules this pass needs are injected
+  // here and can be moved into the sheet later. Three things only: tabular
+  // figures with a slashed zero, button labels that never wrap, and full-height
+  // layout in small viewport units so a phone's chrome does not shift the page.
+  function injectStyle() {
+    if (document.getElementById("pb-code-style")) return;
+    var style = document.createElement("style");
+    style.id = "pb-code-style";
+    style.textContent = [
+      "#fig-wpm, #fig-stumble, #clock, #live-stat, .wpm-chip, .hist-acc, .hist-date,",
+      ".count-chip, .figure strong, .col-count, .student-meta, .live-taps {",
+      "  font-variant-numeric: tabular-nums;",
+      '  font-feature-settings: "zero" 1, "tnum" 1;',
+      "}",
+      ".btn, button.btn, .mode-tab { white-space: nowrap; }",
+      "@supports (min-height: 100svh) { html, body { min-height: 100svh; } }"
+    ].join("\n");
+    document.head.appendChild(style);
+  }
+
+  function loadDocumentModule() {
+    if (window.PBDocs) return;
+    try {
+      var tag = document.createElement("script");
+      tag.src = "document-import.js";
+      tag.async = true;
+      document.head.appendChild(tag);
+    } catch (e) {}
+  }
+
+  function isDocumentFile(file) {
+    if (!file) return false;
+    if (window.PBDocs) return window.PBDocs.accept(file);
+    return /\.(pdf|txt|md)$/i.test(file.name || "") ||
+      /^(application\/pdf|text\/plain)$/i.test(file.type || "");
+  }
+
+  function isAudioFile(file) {
+    return /^audio\//.test(file.type || "") || /\.(mp3|wav|m4a|ogg|webm)$/i.test(file.name || "");
+  }
+
+  function passageNoteNode() {
+    var node = document.getElementById("passage-file-note");
+    if (node) return node;
+    var drop = document.getElementById("drop");
+    if (!drop || !drop.parentNode) return null;
+    node = document.createElement("p");
+    node.id = "passage-file-note";
+    node.className = "notice";
+    node.setAttribute("role", "status");
+    node.hidden = true;
+    drop.parentNode.insertBefore(node, drop.nextSibling);
+    return node;
+  }
+
+  function setPassageNote(message, tone) {
+    var node = passageNoteNode();
+    if (!node) return;
+    if (!message) { node.hidden = true; node.textContent = ""; return; }
+    node.textContent = message;
+    node.hidden = false;
+    if (tone === "info") {
+      node.style.background = "#EFF6FF";
+      node.style.borderColor = "#DBEAFE";
+      node.style.color = "#1D4ED8";
+    } else {
+      node.style.background = "";
+      node.style.borderColor = "";
+      node.style.color = "";
+    }
+  }
+
+  function describeDropTargets() {
+    var drop = document.getElementById("drop");
+    if (!drop) return;
+    var sub = drop.querySelector(".drop-sub");
+    if (sub && !sub.getAttribute("data-pb-docs")) {
+      sub.setAttribute("data-pb-docs", "1");
+      sub.textContent = t("setup.dropSub");
+    }
+    var input = document.getElementById("file-input");
+    if (input) input.setAttribute("accept", DOC_ACCEPT);
+  }
+
+  function applyImportedPassage(result, file) {
+    var text = result.text;
+    var label = (file.name || "Imported passage").replace(/\.[a-z0-9]+$/i, "");
+    $("#passage-text").value = text;
+    state.passage = { id: "imported", label: label, tag: result.kind === "pdf" ? "PDF import" : "text import", text: text };
+    savePassage();
+    updatePassageMeta();
+    renderChapterChips();
+    renderChrome();
+    setPassageNote("", "info");
+    var pages = result.pages ? " (" + result.pages + (result.pages === 1 ? " page" : " pages") + ")" : "";
+    toast(t("toast.passageLoaded", { name: file.name, pages: pages }));
+    // Say the caveat where it can be acted on: the text is right there to check.
+    if (result.kind === "pdf") {
+      setPassageNote("Text taken from the PDF. Check the passage above before scoring: a PDF whose fonts carry no readable mapping can lose Hindi matras.", "info");
+    }
+  }
+
+  async function importPassageFromFile(file) {
+    if (!window.PBDocs) {
+      setPassageNote("The file reader is still loading. Try dropping the file again in a moment.", "error");
+      return;
+    }
+    var title = document.querySelector("#drop .drop-title");
+    var original = title ? title.textContent : "";
+    if (title) title.textContent = "Reading " + file.name + "…";
+    setPassageNote("Reading " + file.name + "…", "info");
+    try {
+      var result = await window.PBDocs.extract(file);
+      if (!result.ok) {
+        setPassageNote(result.message, "error");
+        toast(result.reason === "empty"
+          ? "That PDF has no text to score."
+          : result.reason === "broken-text"
+            ? "That PDF's Hindi did not come out cleanly. Nothing was loaded."
+            : "That file could not be read.");
+        return;
+      }
+      applyImportedPassage(result, file);
+    } catch (e) {
+      setPassageNote("That file could not be read: " + (e && e.message ? e.message : "unknown error") + ".", "error");
+    } finally {
+      if (title && original) title.textContent = original;
+    }
   }
 
   function addFiles(files) {
-    if (state.batchRunning) { toast("Wait for the current batch to finish."); return; }
+    if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
     var list = Array.prototype.slice.call(files || []);
+    var documents = list.filter(isDocumentFile);
+    if (documents.length) {
+      // One passage at a time: the first document wins and the rest are named,
+      // because silently picking one of three would be a guess.
+      importPassageFromFile(documents[0]);
+      if (documents.length > 1) {
+        toast(t("toast.onePassage", { n: documents.length - 1 }));
+      }
+      list = list.filter(function (f) { return documents.indexOf(f) < 0; });
+      if (!list.length) return;
+    }
     var added = 0, skipped = 0;
     list.forEach(function (f) {
       if (state.clips.length >= MAX_CLIPS) { skipped++; return; }
-      if (!/^audio\//.test(f.type) && !/\.(mp3|wav|m4a|ogg|webm)$/i.test(f.name)) { skipped++; return; }
+      if (!isAudioFile(f)) { skipped++; return; }
       if (f.size > MAX_CLIP_BYTES) { skipped++; return; }
       var clip = { name: f.name, url: URL.createObjectURL(f), dur: 0, file: f, student: "", status: "queued" };
       state.clips.push(clip);
@@ -436,8 +975,8 @@
       }, { once: true });
     });
     renderClipList();
-    if (skipped) toast(skipped + " file(s) skipped: not audio, over 25 MB, or over 30 files");
-    else if (added) toast(added + " file(s) added");
+    if (skipped) toast(t("toast.skippedFiles", { n: skipped }));
+    else if (added) toast(t("toast.addedFiles", { n: added }));
   }
 
   // 16 kHz mono PCM keeps even the base64 JSON version of a 45-second WAV below 2 MB.
@@ -530,7 +1069,7 @@
         var reason = data && typeof data.error === "string" && data.error;
         var failure = new Error(reason || (response.status === 404 || response.status === 405 || response.status === 501
           ? "Clip scoring needs the online Padho Bolke server. Use the online app or try Type heard or Tap words."
-          : "Transcription failed (HTTP " + response.status + ")."));
+          : t("clip.httpFail", { code: response.status })));
         failure.status = response.status;
         throw failure;
       }
@@ -550,16 +1089,16 @@
     var clips = state.clips.filter(function (c) { return c.status === "queued" || c.status === "failed"; });
     if (!clips.length) return;
     var passage = state.passage;
-    if (!passage || !countWords(passage.text)) { toast("Paste or pick a passage first."); return; }
+    if (!passage || !countWords(passage.text)) { toast(t("toast.passageFirstDot")); return; }
     var unnamed = clips.find(function (c) { return !c.student.trim(); });
     if (unnamed) {
-      toast("Add a student name or ID for each clip before scoring.");
+      toast(t("toast.addNamePerClip"));
       unnamed.studentInput.setAttribute("aria-invalid", "true");
       unnamed.studentInput.focus();
       return;
     }
     if (location.protocol === "file:") {
-      toast("Clip scoring needs the online Padho Bolke server. Type heard and Tap words work offline.");
+      toast(t("toast.offlineBatch"));
       return;
     }
     state.batchRunning = true;
@@ -571,12 +1110,12 @@
         clip.status = "transcribing";
         clip.startedAt = Date.now();
         clip.error = "";
-        $("#batch-progress").textContent = "Scoring clip " + (i + 1) + " of " + clips.length + "…";
+        $("#batch-progress").textContent = t("clip.progress", { i: i + 1, n: clips.length });
         renderClipList();
         var ticker = setInterval(function () {
           if (clip.elapsedNode) clip.elapsedNode.textContent = clipElapsedText(clip);
           if (state.batchRunning) {
-            $("#batch-progress").textContent = "Scoring clip " + (i + 1) + " of " + clips.length + " · " + clipElapsedText(clip);
+            $("#batch-progress").textContent = t("clip.progressTime", { i: i + 1, n: clips.length, time: clipElapsedText(clip) });
           }
         }, 1000);
         try {
@@ -595,7 +1134,7 @@
           succeeded++;
         } catch (e) {
           clip.status = "failed";
-          clip.error = e && e.message ? e.message : "This clip could not be scored.";
+          clip.error = e && e.message ? e.message : t("clip.error");
         } finally {
           clearInterval(ticker);
           clip.startedAt = 0;
@@ -610,7 +1149,7 @@
       }
     } finally {
       state.batchRunning = false;
-      $("#batch-progress").textContent = succeeded + " scored, " + (clips.length - succeeded) + " failed.";
+      $("#batch-progress").textContent = t("clip.summary", { ok: succeeded, bad: clips.length - succeeded });
       renderClipList();
     }
   }
@@ -714,7 +1253,7 @@
     });
     saveClass();
     renderChrome();
-    toast("Demo class loaded: synthetic audio, not real children");
+    toast(t("toast.demoLoaded"));
   }
   function removeCachedAssessments(matches) {
     state.clips = state.clips.filter(function (clip) {
@@ -737,7 +1276,7 @@
       go("roster");
       return;
     }
-    if (!window.confirm("Clear all student checks saved in this browser? You can undo in this tab until you leave or reload the page. Reloading an empty roster brings back only sample students.")) return;
+    if (!window.confirm(t("confirm.clear"))) return;
     state.clearUndo = state.classRows.slice();
     state.classRows = [];
     removeCachedAssessments(function () { return true; });
@@ -749,23 +1288,23 @@
   }
 
   function undoClear() {
-    if (state.batchRunning) { toast("Wait for the current batch to finish."); return; }
+    if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
     if (!state.clearUndo) return;
     state.classRows = state.clearUndo.concat(state.classRows.filter(function (r) { return !r.seeded; }));
     state.clearUndo = null;
     saveClass();
     renderRoster();
     $("#btn-privacy").focus();
-    toast("Class restored.");
+    toast(t("toast.classRestored"));
   }
 
   function restoreSamples() {
-    if (state.batchRunning) { toast("Wait for the current batch to finish."); return; }
+    if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
     if (state.classRows.length || rosterNames().length) return;
     seedClassIfEmpty();
     renderRoster();
     focusRosterRecovery();
-    toast("27 sample students restored.");
+    toast(t("toast.samplesRestored"));
   }
 
   function focusRosterRecovery() {
@@ -773,8 +1312,8 @@
   }
 
   function deleteStudent(student, label) {
-    if (state.batchRunning) { toast("Wait for the current batch to finish."); return; }
-    if (!window.confirm("Delete all saved checks for " + label + " in this browser? This cannot be undone.")) return;
+    if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
+    if (!window.confirm(t("confirm.deleteStudent", { name: label }))) return;
     state.classRows = state.classRows.filter(function (row) { return row.name !== student.name; });
     // Deleting after an earlier clear must not let Undo bring this student back.
     if (state.clearUndo) state.clearUndo = state.clearUndo.filter(function (row) { return row.name !== student.name; });
@@ -782,7 +1321,7 @@
     saveClass();
     renderRoster();
     $("#roster-search").focus();
-    toast("Saved checks deleted for " + label + ".");
+    toast(t("toast.checksDeleted", { name: label }));
   }
 
   function studentsFromRows(rows) {
@@ -811,8 +1350,9 @@
 
   function exportCsv() {
     var rows = state.classRows;
-    if (!rows.length) { toast("Class is empty"); return; }
+    if (!rows.length) { toast(t("toast.classEmpty")); return; }
     var head = ["name", "wpm", "accuracy", "aser_level", "group", "stumbled_words", "mode", "passage", "seconds", "checked_on"];
+    if (state.lang === "hi") head = ["नाम", "wpm", "शुद्धता", "aser_स्तर", "समूह", "अटके_शब्द", "तरीका", "पाठ", "सेकंड", "जाँच_तिथि"];
     var lines = [head.join(",")];
     rows.forEach(function (r) {
       lines.push([
@@ -828,7 +1368,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    toast("CSV downloaded");
+    toast(t("toast.csvDownloaded"));
   }
   function q(s) {
     var text = String(s == null ? "" : s);
@@ -905,20 +1445,20 @@
     var add = [], skipped = [], problems = [];
     parsed.names.forEach(function (r) {
       if (!r.name) {
-        problems.push({ line: r.line, text: "(blank)", reason: "no name in this row" });
+        problems.push({ line: r.line, text: t("dlg.blank"), reason: t("dlg.whyNoName") });
         return;
       }
       if (r.name.length > 80) {
-        problems.push({ line: r.line, text: r.name.slice(0, 24) + "…", reason: "longer than 80 characters" });
+        problems.push({ line: r.line, text: r.name.slice(0, 24) + "…", reason: t("dlg.whyLong") });
         return;
       }
       var key = normalizeNameKey(r.name);
       if (existing[key]) {
-        skipped.push({ line: r.line, name: r.name, reason: "already in the class" });
+        skipped.push({ line: r.line, name: r.name, reason: t("dlg.whyAlready"), code: "existing" });
         return;
       }
       if (inFile[key]) {
-        skipped.push({ line: r.line, name: r.name, reason: "same name as line " + inFile[key] });
+        skipped.push({ line: r.line, name: r.name, reason: t("dlg.whyRepeat", { line: inFile[key] }), code: "duplicate" });
         return;
       }
       inFile[key] = r.line;
@@ -944,7 +1484,11 @@
   function longDate(ts) {
     var d = new Date(ts == null ? Date.now() : ts);
     if (isNaN(d.getTime())) return "";
-    return d.getDate() + " " + MONTHS_LONG[d.getMonth()] + " " + d.getFullYear();
+    try {
+      return d.toLocaleDateString(localeTag(), { day: "numeric", month: "long", year: "numeric" });
+    } catch (e) {
+      return d.getDate() + " " + MONTHS_LONG[d.getMonth()] + " " + d.getFullYear();
+    }
   }
 
   // A judge opening this cold should know the class is a sample without being
@@ -958,10 +1502,20 @@
     $("#sample-note").hidden = true;
   }
 
+  // Month names come from the browser's own locale data, so a third language
+  // later needs no month table of its own.
+  function localeTag() {
+    return state.lang === "en" ? "en-IN" : "hi-IN";
+  }
   function formatRunDate(ts) {
     var d = new Date(ts == null ? Date.now() : ts);
     if (isNaN(d.getTime())) return "—";
-    var stamp = d.getDate() + " " + MONTHS[d.getMonth()];
+    var stamp;
+    try {
+      stamp = d.toLocaleDateString(localeTag(), { day: "numeric", month: "short" });
+    } catch (e) {
+      stamp = d.getDate() + " " + MONTHS[d.getMonth()];
+    }
     return d.getFullYear() === new Date().getFullYear() ? stamp : stamp + " " + d.getFullYear();
   }
 
@@ -972,10 +1526,9 @@
     var da = Math.round((last.acc || 0) * 100) - Math.round((first.acc || 0) * 100);
     var parts = [];
     if (dw) parts.push((dw > 0 ? "+" : "") + dw + " WPM");
-    if (da) parts.push((da > 0 ? "+" : "") + da + "% accuracy");
-    var span = formatRunDate(first.ts) + " to " + formatRunDate(last.ts);
-    if (!parts.length) return "Same words per minute and accuracy since " + formatRunDate(first.ts) + ".";
-    return parts.join(", ") + " since " + span + ".";
+    if (da) parts.push((da > 0 ? "+" : "") + da + "% " + t("hist.accShort"));
+    if (!parts.length) return t("hist.same", { from: formatRunDate(first.ts) });
+    return t("hist.trend", { parts: parts.join(", "), from: formatRunDate(first.ts), to: formatRunDate(last.ts) });
   }
 
   function isoDate(ts) {
@@ -990,9 +1543,9 @@
   }
   function lastReadLabel(ts) {
     var days = Math.floor((Date.now() - (ts || Date.now())) / 86400000);
-    if (days <= 0) return "today";
-    if (days === 1) return "1d ago";
-    return days + "d ago";
+    if (days <= 0) return t("card.today");
+    if (days === 1) return t("card.daysAgo", { n: 1 });
+    return t("card.daysAgo", { n: days });
   }
 
   var PUNCT = /[।॥,;:!?"'’“”()\[\]{}<>…—–\-\.\/\\|*_~`^%$#@+=]/g;
@@ -1221,10 +1774,10 @@
     var text = currentPassageText();
     var name = $("#student-name").value.trim() || state.studentName || "Student";
     state.studentName = name;
-    var modeLabel = state.mode === "voice" ? "Live Mic" : state.mode === "typed" ? "Type heard" : "Tap words";
-    $("#read-name").textContent = state.passage ? state.passage.label : "Reading passage";
-    $("#read-sub").textContent = modeLabel + " · Student: " + name;
-    $("#read-crumb").textContent = "Reading";
+    var modeLabel = state.mode === "voice" ? t("read.tabVoice") : state.mode === "typed" ? t("read.tabTyped") : t("read.tabTap");
+    $("#read-name").textContent = state.passage ? state.passage.label : t("roster.readingPassage");
+    $("#read-sub").textContent = t("read.sub", { mode: modeLabel, name: name });
+    $("#read-crumb").textContent = t("read.crumbNow");
     $("#passage-title").textContent = displayClassName() + " · " + displayLanguage();
     $("#mode-hint").textContent = hintForMode(state.mode);
 
@@ -1251,12 +1804,12 @@
     $("#btn-stop").textContent = state.mode === "voice" ? "Stop & score" : "Score reading";
     $("#block-typed").hidden = state.mode !== "typed";
     $("#block-tap").hidden = state.mode !== "tap";
-    $("#mic-state").textContent = "Mic off";
+    $("#mic-state").textContent = t("read.micOff");
     $("#mic-state").classList.remove("is-live");
     $("#mic-error").hidden = true;
     $("#typed-input").value = "";
-    $("#typed-count").textContent = "0 words typed";
-    $("#tap-count").textContent = "0 words tapped";
+    $("#typed-count").textContent = "0 " + t("count.wordsTyped");
+    $("#tap-count").textContent = "0 " + t("count.wordsTapped");
     $("#clock").textContent = "1:00";
     $("#clock").classList.remove("is-low");
     $("#live-stat").textContent = "0 wpm";
@@ -1270,10 +1823,18 @@
     resetRecording();
   }
 
+  function renderReadLabels() {
+    var modeName = state.mode === "voice" ? t("read.tabVoice") : state.mode === "typed" ? t("read.tabTyped") : t("read.tabTap");
+    $("#read-sub").textContent = t("read.sub", { mode: modeName, name: state.studentName || t("read.student") });
+    $("#mode-hint").textContent = hintForMode(state.mode);
+    $("#btn-stop").textContent = state.mode === "voice" ? t("read.stop") : t("read.score");
+    $("#btn-run").textContent = t("read.start");
+  }
+
   function hintForMode(mode) {
-    if (mode === "voice") return "Have the student read aloud for up to one minute.";
-    if (mode === "typed") return "Enter the words heard and the reading time.";
-    return "Tap each word read correctly.";
+    if (mode === "voice") return t("hint.voice");
+    if (mode === "typed") return t("hint.typed");
+    return t("hint.tap");
   }
 
   function displayPassageTokens(text) {
@@ -1292,7 +1853,7 @@
   /* ---------- session ---------- */
   function startSession() {
     var text = currentPassageText();
-    if (!countWords(text)) { toast("Pick a passage first"); return; }
+    if (!countWords(text)) { toast(t("toast.pickPassage")); return; }
     state.session = {
       startedAt: performance.now(),
       running: true,
@@ -1312,10 +1873,33 @@
       $("#clock").textContent = "1:00";
       $("#clock").classList.remove("is-low");
       startVoice(state.session);
-      if (state.session.running) state.session.timer = setInterval(tick, 120);
+      if (state.session.running) startTickLoop(state.session);
     }
     $("#live-taps").classList.toggle("is-hidden", state.mode !== "tap");
     if (state.mode !== "tap") $("#live-taps").classList.add("is-hidden");
+  }
+
+  // The record meter is driven by the frame clock, not a timer: it stays smooth
+  // when the browser is busy and it stops dead when the tab is hidden. The DOM
+  // is written only when the displayed value changes, so a frame does no work
+  // it does not need and never reads layout.
+  function startTickLoop(s) {
+    stopTickLoop(s);
+    if (typeof requestAnimationFrame !== "function") { s.timer = setInterval(tick, 120); return; }
+    var loop = function () {
+      if (!state.session || state.session !== s || !s.running) { s.raf = 0; return; }
+      tick();
+      s.raf = requestAnimationFrame(loop);
+    };
+    s.raf = requestAnimationFrame(loop);
+  }
+
+  function stopTickLoop(s) {
+    if (!s) return;
+    if (s.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(s.raf);
+    if (s.timer) clearInterval(s.timer);
+    s.raf = 0;
+    s.timer = 0;
   }
 
   function tick() {
@@ -1323,8 +1907,12 @@
     if (!s || !s.running) return;
     var elapsed = (performance.now() - s.startedAt) / 1000;
     var left = Math.max(0, SESSION_SECONDS - elapsed);
-    $("#clock").textContent = formatClock(left);
-    $("#clock").classList.toggle("is-low", left <= 10);
+    var clockText = formatClock(left);
+    var clockNode = $("#clock");
+    if (clockNode.textContent !== clockText) {
+      clockNode.textContent = clockText;
+      clockNode.classList.toggle("is-low", left <= 10);
+    }
     updateLive(elapsed);
     if (left <= 0) stopSession(true);
   }
@@ -1337,7 +1925,7 @@
       : countMatchedLive(s);
     if (state.mode === "tap") {
       var el2 = $("#live-taps");
-      el2.textContent = matched + " tapped";
+      el2.textContent = t("count.tappedShort", { n: matched });
       el2.classList.remove("is-hidden");
     }
     if (state.mode === "voice" && s.voiceConfirmed && elapsed >= 2) {
@@ -1363,12 +1951,12 @@
   function failVoiceRun(run) {
     if (!voiceRunIsActive(run)) return;
     run.running = false;
-    clearInterval(run.timer);
+    stopTickLoop(run);
     clearTimeout(run.voiceStopTimer);
     if (run.recognition) { try { run.recognition.abort(); } catch (e) {} }
     stopRecording();
     clearHighlight();
-    $("#mic-state").textContent = "Mic off";
+    $("#mic-state").textContent = t("read.micOff");
     $("#mic-state").classList.remove("is-live");
     $("#mic-error").hidden = false;
     $("#clock").textContent = "1:00";
@@ -1525,7 +2113,7 @@
       s.voiceSeconds = auto ? SESSION_SECONDS : Math.min(SESSION_SECONDS, (performance.now() - s.startedAt) / 1000);
       s.voiceSeconds = Math.max(1, s.voiceSeconds);
       s.voiceStopping = true;
-      clearInterval(s.timer);
+      stopTickLoop(s);
       $("#btn-stop").disabled = true;
       // Give Chrome a moment to deliver any last transcript before judging an empty run.
       s.voiceStopTimer = setTimeout(function () { finishVoiceStop(s); }, 1500);
@@ -1539,8 +2127,8 @@
 
   function finishSession(s, elapsed) {
     s.running = false;
-    clearInterval(s.timer);
-    $("#mic-state").textContent = "Mic off";
+    stopTickLoop(s);
+    $("#mic-state").textContent = t("read.micOff");
     $("#mic-state").classList.remove("is-live");
     $$(".mode-tab").forEach(function (b) { b.disabled = false; });
 
@@ -1584,13 +2172,13 @@
     renderChrome();
     var r = state.result;
     if (!r) {
-      $("#result-passage-body").textContent = "No result yet. Start an assessment.";
+      $("#result-passage-body").textContent = t("empty.noResult");
       return;
     }
-    $("#result-crumb").textContent = "Reading result: " + r.name;
+    $("#result-crumb").textContent = t("roster.resultCrumb", { name: r.name });
     $("#result-passage").textContent = r.passage ? r.passage.label : "Passage";
     $("#result-title").textContent = r.passage ? r.passage.label : "Passage";
-    $("#result-meta").textContent = displayClassName() + " · " + Math.round(r.seconds) + " s read";
+    $("#result-meta").textContent = t("result.meta", { name: displayClassName(), seconds: Math.round(r.seconds) });
 
     var tokens = displayPassageTokens(r.passage ? r.passage.text : "");
     var lastMatch = -1;
@@ -1608,7 +2196,15 @@
     var m = motion();
     if (m) m.countUp($("#fig-wpm"), r.score.wpm);
     else $("#fig-wpm").textContent = r.score.wpm;
-    $("#fig-target").textContent = r.score.wpm >= TARGET_WPM ? "Target: " + TARGET_WPM + " wpm · met" : "Target: " + TARGET_WPM + " wpm · " + (TARGET_WPM - r.score.wpm) + " short";
+    $("#fig-target").textContent = r.score.wpm >= TARGET_WPM
+      ? t("target.met", { target: TARGET_WPM })
+      : t("target.short", { target: TARGET_WPM, short: TARGET_WPM - r.score.wpm });
+    var flag = $("#fig-flag");
+    if (flag) {
+      flag.textContent = r.score.group === 1 ? t("flag.1") : r.score.group === 2 ? t("flag.2") : t("flag.3");
+      flag.className = "figure-flag flag-" + r.score.group;
+      flag.hidden = false;
+    }
     $("#fig-level").textContent = PB_LEVELS[r.score.level].title.split(" (")[0];
     $("#fig-level-sub").textContent = "ASER · " + groupName(r.score.group);
     var stumbles = 0;
@@ -1618,16 +2214,18 @@
     });
     $("#fig-stumble").textContent = stumbles;
     var secs = Math.round(r.seconds);
-    var secLabel = secs + (secs === 1 ? " second" : " seconds");
+    var secLabel = t(secs === 1 ? "seconds.one" : "seconds.many", { n: secs });
     $("#result-note").textContent = r.mode === "voice"
-      ? "Scored live from the microphone over " + secLabel + "."
+      ? t("note.voice", { seconds: secLabel })
       : r.mode === "typed"
-        ? "Scored from the typed transcript over " + secLabel + "."
+        ? t("note.typed", { seconds: secLabel })
         : r.mode === "batch"
-          ? r.trimmed ? "Only the first 45 seconds of this clip were transcribed and scored." : "Scored from the uploaded clip over " + secLabel + "."
-          : "Scored from tapped words over " + secLabel + ".";
-    $("#btn-back-setup").textContent = r.mode === "batch" ? "Back to clips" : "New assessment";
+          ? (r.trimmed ? t("note.batchTrimmed") : t("note.batch", { seconds: secLabel }))
+          : t("note.tap", { seconds: secLabel });
+    $("#btn-back-setup").textContent = t(r.mode === "batch" ? "result.backToClips" : "result.newAssessment");
     $("#btn-save-next").hidden = r.mode === "batch";
+    var saveLabel = $("#btn-save-next").querySelector("[data-i18n]");
+    if (saveLabel) saveLabel.textContent = t("result.saveNext");
 
     renderPlayer(r);
     renderResultRail();
@@ -1638,10 +2236,10 @@
     host.innerHTML = "";
     if (!r.hasAudio || !state.recordUrl) {
       var note = el("p", "player-note", r.mode === "voice"
-        ? "No audio to play: this run was scored live, and the recording was not kept."
+        ? t("note.noAudioLive")
         : r.mode === "batch"
           ? "You can play the original clip on the setup screen."
-          : "No audio to play: this run was scored from typing or tapping.");
+          : t("note.noAudioManual"));
       host.appendChild(note);
       return;
     }
@@ -1663,7 +2261,7 @@
       if (audio.paused) {
         if (state.audioEl && state.audioEl !== audio) state.audioEl.pause();
         state.audioEl = audio;
-        audio.play().then(function () { btn.textContent = "❚❚"; }).catch(function () { toast("Recording playback is unavailable."); });
+        audio.play().then(function () { btn.textContent = "❚❚"; }).catch(function () { toast(t("toast.noPlayback")); });
       }
       else { audio.pause(); btn.textContent = "▶"; }
     });
@@ -1701,7 +2299,7 @@
     var students = studentsFromRows(state.classRows);
     var counts = { 1: 0, 2: 0, 3: 0 };
     students.forEach(function (s) { counts[PB_LEVELS[s.latest.level].group]++; });
-    $("#rail-count").textContent = students.length + " in class";
+    $("#rail-count").textContent = t("result.inClass", { n: students.length });
     renderGroupStack($("#rail-stack"), counts);
 
     var groups = $("#rail-groups");
@@ -1710,10 +2308,10 @@
       var card = el("div", "group-card");
       var top = el("div", "g-top");
       top.appendChild(el("span", "status status-" + (g === 1 ? "red" : g === 2 ? "amber" : "green"), groupChip(g)));
-      top.appendChild(el("span", "g-count", counts[g] + " students"));
+      top.appendChild(el("span", "g-count", t("count.students", { n: counts[g] })));
       card.appendChild(top);
       card.appendChild(el("div", "g-sub", groupBlurb(g)));
-      card.appendChild(el("span", "g-view", "View →"));
+      card.appendChild(el("span", "g-view", t("roster.view") + " →"));
       card.addEventListener("click", function () { go("roster"); });
       groups.appendChild(card);
     });
@@ -1721,7 +2319,7 @@
     var words = topStumbleWords(students.map(function (s) { return s.latest; }), 5);
     var chips = $("#rail-words");
     chips.innerHTML = "";
-    if (!words.length) chips.appendChild(el("span", "muted", "No stumbled words yet."));
+    if (!words.length) chips.appendChild(el("span", "muted", t("empty.noStumbles")));
     words.forEach(function (w) {
       var chip = el("span", "word-chip");
       chip.appendChild(el("b", null, w.word));
@@ -1731,31 +2329,25 @@
 
     var biggest = counts[3] >= counts[2] && counts[3] >= counts[1] ? 3 : (counts[2] >= counts[1] ? 2 : 1);
     var advice = planForGroup(biggest, words);
-    $("#rail-tag").textContent = "Recommended intervention";
+    $("#rail-tag").textContent = t("roster.railTag");
     $("#rail-advice-title").textContent = advice.title;
     $("#rail-advice-body").textContent = advice.duration + " · " + advice.summary;
   }
 
   function groupName(g) {
-    return g === 1 ? "Foundational" : g === 2 ? "Developing" : "Fluent";
+    return t("group." + g + "short");
   }
 
   function groupChip(g) {
-    if (g === 1) return "Foundational (Beginner–Letter)";
-    if (g === 2) return "Developing (Word–Paragraph)";
-    return "Fluent (Story)";
+    return t("groupChip." + g);
   }
 
   function groupBlurb(g) {
-    if (g === 1) return "Needs intensive letter and matra recognition";
-    if (g === 2) return "Reads familiar words, struggling with sentence flow";
-    return "Reads stories with natural rhythm and comprehension";
+    return t("groupBlurb." + g);
   }
 
   function groupTitle(g) {
-    if (g === 1) return "Foundational · Beginner–Letter";
-    if (g === 2) return "Developing · Word–Paragraph";
-    return "Fluent · Story";
+    return t("group." + g);
   }
 
   function validStumbles(words) {
@@ -1787,22 +2379,22 @@
     var top = words.length ? words[0].word : "";
     if (g === 1) {
       return {
-        title: top ? "Letter & matra drill: " + top : "Letter & matra recognition drill",
-        duration: "15 min",
-        summary: "Flashcards for letters and two-letter words, choral reading of the target word, then individual tracing and reading."
+        title: top ? t("plan.g1title", { word: top }) : t("plan.g1titlePlain"),
+        duration: t("plan.duration"),
+        summary: t("plan.g1summary")
       };
     }
     if (g === 2) {
       return {
-        title: top ? "Word chaining with " + top : "Word chaining & paired reading",
-        duration: "15 min",
-        summary: "Build word chains from the target word, paired echo reading of the passage, then a check on phrase-level pauses."
+        title: top ? t("plan.g2title", { word: top }) : t("plan.g2titlePlain"),
+        duration: t("plan.duration"),
+        summary: t("plan.g2summary")
       };
     }
     return {
-      title: "Story comprehension & peer helpers",
-      duration: "15 min",
-      summary: "Partnered expressive reading with character voices, retelling in three sentences, then these readers coach the developing group."
+      title: t("plan.g3title"),
+      duration: t("plan.duration"),
+      summary: t("plan.g3summary")
     };
   }
 
@@ -1844,28 +2436,27 @@
     renderGroupStack($("#roster-stack"), counts);
     var pending = unassessedNames();
     $("#roster-view-label").textContent = students.length
-      ? "View: Group kanban (" + students.length + (students.length === 1 ? " student)" : " students)")
+      ? t(students.length === 1 ? "roster.viewKanbanOne" : "roster.viewKanban", { n: students.length })
       : pending.length
-        ? "View: class list (" + pending.length + " students, none checked yet)"
-        : "View: Group kanban (0 students)";
+        ? t("roster.viewList", { n: pending.length })
+        : t("roster.viewNone");
     var hasClear = !!state.clearUndo, hasImport = !!state.importUndo;
     $("#roster-recovery").hidden = !(hasClear || hasImport || (students.length === 0 && pending.length === 0));
     $("#btn-undo-clear").hidden = !hasClear;
     $("#btn-undo-import").hidden = !hasImport;
     $("#btn-restore-samples").hidden = !(students.length === 0 && pending.length === 0);
     $("#roster-recovery-note").textContent = hasClear
-      ? "Class cleared. Undo is available in this tab until you reload or close it."
+      ? t("roster.classClearedNote")
       : hasImport
-        ? state.importUndo.added + " names imported. Undo is available in this tab until you reload or close it."
-        : "The roster is empty. You can restore the 27 fictional sample students.";
-    $("#privacy-label").textContent = state.anonymized ? "Privacy Mode: Anonymized IDs" : "Privacy Mode: Real names";
-    $("#print-date").textContent = "Printed " + longDate(Date.now()) + " · " + students.length + (students.length === 1 ? " student" : " students");
+        ? t("roster.importedNote", { n: state.importUndo.added })
+        : t("roster.emptyNote");
+    $("#privacy-label").textContent = state.anonymized ? t("roster.privacyOn") : t("roster.privacyOff");
+    $("#print-date").textContent = t("print.printed") + " " + longDate(Date.now()) + " · " + students.length + " " + t("print.students");
     var allSample = state.classRows.length > 0 && state.classRows.every(isSeedRow);
     var showNote = allSample && !state.roster.length && !sampleNoteDismissed();
     $("#sample-note").hidden = !showNote;
     if (showNote) {
-      $("#sample-note-text").textContent = "These " + students.length + " students are a sample class, not real children. " +
-        "A new class starts empty: use Clear class data in the menu, or import your class list.";
+      $("#sample-note-text").textContent = t("roster.sampleNote", { n: students.length });
     }
 
     $("#kanban").hidden = students.length === 0 && pending.length > 0;
@@ -1886,7 +2477,7 @@
       col.appendChild(el("p", "col-sub", PB_GROUPS[g].hint));
       var list = el("div", "col-list");
       var items = sorted.filter(function (s) { return PB_LEVELS[s.latest.level].group === g; });
-      if (!items.length) list.appendChild(el("div", "col-empty", q ? "No match in this group" : "No students yet"));
+      if (!items.length) list.appendChild(el("div", "col-empty", q ? t("empty.noMatch") : t("empty.noStudents")));
       items.forEach(function (s) { list.appendChild(studentCard(s, g)); });
       col.appendChild(list);
       kanban.appendChild(col);
@@ -1908,7 +2499,7 @@
     var host = $("#roster-pending");
     host.hidden = !pending.length;
     if (!pending.length) { $("#roster-pending-list").innerHTML = ""; return; }
-    $("#roster-pending-count").textContent = pending.length + (pending.length === 1 ? " student" : " students");
+    $("#roster-pending-count").textContent = t("count.students", { n: pending.length });
     var list = $("#roster-pending-list");
     list.innerHTML = "";
     pending.forEach(function (name) {
@@ -1921,7 +2512,7 @@
         go("setup");
         $("#student-name").value = name;
         $("#student-name").focus();
-        toast("Ready for " + name);
+        toast(t("toast.readyFor", { name: name }));
       });
       wrap.appendChild(b);
       var x = el("button", "pending-x", "×");
@@ -1938,7 +2529,7 @@
     if (!state.anonymized) return s.name;
     var students = studentsFromRows(state.classRows);
     var idx = students.map(function (x) { return x.name; }).indexOf(s.name) + 1;
-    return "Student #" + (idx < 10 ? "0" + idx : idx);
+    return t("roster.anonName", { n: (idx < 10 ? "0" + idx : idx) });
   }
 
   function sortStudents(a, b) {
@@ -1957,10 +2548,12 @@
     top.appendChild(nameNode);
     var wpmClass = g === 1 ? "wpm-red" : g === 2 ? "wpm-amber" : "wpm-green";
     top.appendChild(el("span", "wpm-chip " + wpmClass, s.latest.wpm + " WPM"));
+    // The colour says "weak" to a sighted teacher; the word says it to everyone.
+    top.appendChild(el("span", "flag flag-" + g, t("flag." + g)));
     top.appendChild(el("span", "student-level", PB_LEVELS[s.latest.level].short));
-    var remove = el("button", "student-delete", "Delete");
+    var remove = el("button", "student-delete", t("card.delete"));
     remove.type = "button";
-    remove.setAttribute("aria-label", "Delete checks for " + label);
+    remove.setAttribute("aria-label", t("card.deleteFor", { name: label }));
     remove.addEventListener("click", function () { deleteStudent(s, label); });
     top.appendChild(remove);
     card.appendChild(top);
@@ -1969,16 +2562,16 @@
     st.lang = "hi";
     var stuck = validStumbles(s.latest.stuck).slice(0, 3);
     if (stuck.length) {
-      st.appendChild(el("span", "muted", "Stumbled:"));
+      st.appendChild(el("span", "muted", t("card.stumbled")));
       stuck.forEach(function (w) { st.appendChild(el("span", "stumble-chip", w)); });
     } else {
-      st.appendChild(el("span", "stumble-none", "No stumbles"));
+      st.appendChild(el("span", "stumble-none", t("card.noStumbles")));
     }
     card.appendChild(st);
     var foot = el("div", "student-foot");
     foot.appendChild(el("div", "student-meta",
-      "Last read: " + lastReadLabel(s.latest.ts) + " · Accuracy: " + Math.round(s.latest.acc * 100) + "%"));
-    var hist = el("button", "student-history", "History (" + s.history.length + ")");
+      t("card.lastRead", { when: lastReadLabel(s.latest.ts), acc: Math.round(s.latest.acc * 100) })));
+    var hist = el("button", "student-history", t("card.history", { n: s.history.length }));
     hist.type = "button";
     hist.setAttribute("aria-label", "View check history for " + label);
     hist.addEventListener("click", function () { openHistory(s); });
@@ -1993,15 +2586,14 @@
     var runs = student.history.slice().reverse();
     $("#hist-title").textContent = label;
     var level = PB_LEVELS[student.latest.level] || PB_LEVELS.beginner;
-    $("#hist-sub").textContent = runs.length + (runs.length === 1 ? " saved check" : " saved checks") +
-      " · " + level.title + " · " + groupName(level.group);
+    $("#hist-sub").textContent = t(runs.length === 1 ? "hist.one" : "hist.sub", { n: runs.length, level: level.title, group: groupName(level.group) });
     var body = $("#hist-body");
     body.innerHTML = "";
 
     var trend = historyTrend(student.history);
     if (trend) body.appendChild(el("p", "hist-trend", trend));
     var list = el("ul", "hist-list");
-    list.setAttribute("aria-label", "Saved checks, newest first");
+    list.setAttribute("aria-label", t("hist.listLabel"));
     body.appendChild(list);
 
     var maxWpm = runs.reduce(function (m, r) { return Math.max(m, Number(r.wpm) || 0); }, 1);
@@ -2011,16 +2603,16 @@
       var top = el("div", "hist-top");
       top.appendChild(el("span", "hist-date", formatRunDate(r.ts)));
       top.appendChild(el("span", "wpm-chip " + (lv.group === 1 ? "wpm-red" : lv.group === 2 ? "wpm-amber" : "wpm-green"),
-        Math.round(Number(r.wpm) || 0) + " WPM"));
-      top.appendChild(el("span", "hist-acc", Math.round((Number(r.acc) || 0) * 100) + "% accuracy"));
-      if (i === 0) top.appendChild(el("span", "hist-tag", "latest"));
+        t("hist.wpm", { n: Math.round(Number(r.wpm) || 0) })));
+      top.appendChild(el("span", "hist-acc", t("hist.acc", { n: Math.round((Number(r.acc) || 0) * 100) })));
+      if (i === 0) top.appendChild(el("span", "hist-tag", t("hist.latest")));
       row.appendChild(top);
       var bar = el("div", "hist-bar");
       var fill = el("span", "hist-fill hist-g" + lv.group);
       fill.style.width = Math.max(6, Math.round((Number(r.wpm) || 0) / maxWpm * 100)) + "%";
       bar.appendChild(fill);
       row.appendChild(bar);
-      var meta = lv.short + " · " + (r.passage || "Passage") + " · " + modeLabel(r.mode);
+      var meta = lv.short + " · " + (r.passage || t("roster.readingPassage")) + " · " + modeLabel(r.mode);
       if (r.seconds) meta += " · " + Math.round(r.seconds) + "s";
       var metaNode = el("div", "hist-meta", meta);
       metaNode.lang = "hi";
@@ -2048,7 +2640,7 @@
     if (!file) return;
     var reader = new FileReader();
     reader.onload = function () { previewImport(String(reader.result || ""), file.name); };
-    reader.onerror = function () { toast("Could not read that file."); };
+    reader.onerror = function () { toast(t("toast.fileUnreadable")); };
     reader.readAsText(file, "utf-8");
   }
 
@@ -2066,7 +2658,7 @@
     plan.seedCount = studentsFromRows(seedRows).length;
     plan.fileName = fileName || "Pasted list";
     plan.truncatedFrom = readAll > MAX_IMPORT_ROWS ? readAll : 0;
-    plan.skippedDuplicates = plan.skipped.filter(function (r) { return r.reason.indexOf("same name") === 0; }).length;
+    plan.skippedDuplicates = plan.skipped.filter(function (r) { return r.code === "duplicate"; }).length;
     plan.skippedExisting = plan.skipped.length - plan.skippedDuplicates;
     state.importPlan = plan;
     renderImportPreview(plan);
@@ -2076,55 +2668,55 @@
   function renderImportPreview(plan) {
     var body = $("#imp-body");
     body.innerHTML = "";
-    body.appendChild(el("p", "sheet-lead", plan.fileName + " · " + plan.total + (plan.total === 1 ? " name read" : " names read")));
+    body.appendChild(el("p", "sheet-lead", t("dlg.namesRead", { name: plan.fileName, n: plan.total })));
 
     var summary = el("div", "imp-summary");
-    summary.appendChild(el("span", "imp-stat imp-add", plan.add.length + " to add"));
-    if (plan.skippedExisting) summary.appendChild(el("span", "imp-stat imp-skip", plan.skippedExisting + " already in class"));
-    if (plan.skippedDuplicates) summary.appendChild(el("span", "imp-stat imp-skip", plan.skippedDuplicates + " repeated in the file"));
-    if (plan.problems.length) summary.appendChild(el("span", "imp-stat imp-bad", plan.problems.length + " skipped"));
+    summary.appendChild(el("span", "imp-stat imp-add", t("dlg.toAdd", { n: plan.add.length })));
+    if (plan.skippedExisting) summary.appendChild(el("span", "imp-stat imp-skip", t("dlg.alreadyIn", { n: plan.skippedExisting })));
+    if (plan.skippedDuplicates) summary.appendChild(el("span", "imp-stat imp-skip", t("dlg.repeated", { n: plan.skippedDuplicates })));
+    if (plan.problems.length) summary.appendChild(el("span", "imp-stat imp-bad", t("dlg.skippedCount", { n: plan.problems.length })));
     body.appendChild(summary);
 
     if (plan.truncatedFrom) {
-      body.appendChild(el("p", "notice", "That file has " + plan.truncatedFrom + " rows. Only the first " + MAX_IMPORT_ROWS + " were read."));
+      body.appendChild(el("p", "notice", t("dlg.truncated", { n: plan.truncatedFrom, max: MAX_IMPORT_ROWS })));
     }
 
     if (plan.dropSeed) {
-      body.appendChild(el("p", "notice", "The " + plan.seedCount + " fictional sample students in this class will be removed. Importing keeps any real checks already saved. Undo puts everything back."));
+      body.appendChild(el("p", "notice", t("dlg.dropSeed", { n: plan.seedCount })));
     }
 
     if (plan.add.length) {
-      body.appendChild(el("p", "label", "Will be added"));
+      body.appendChild(el("p", "label", t("dlg.willAdd")));
       var chips = el("div", "imp-chips");
       plan.add.forEach(function (name) { chips.appendChild(el("span", "imp-name", name)); });
       body.appendChild(chips);
     }
 
     if (plan.skipped.length) {
-      body.appendChild(el("p", "label", "Left unchanged"));
+      body.appendChild(el("p", "label", t("dlg.unchanged")));
       var skipList = el("ul", "imp-list");
       plan.skipped.forEach(function (r) {
-        skipList.appendChild(el("li", "", "Line " + r.line + ": " + r.name + " (" + r.reason + ")"));
+        skipList.appendChild(el("li", "", t("dlg.lineReason", { line: r.line, name: r.name, reason: r.reason })));
       });
       body.appendChild(skipList);
     }
 
     if (plan.problems.length) {
-      body.appendChild(el("p", "label", "Skipped, fix these in the file"));
+      body.appendChild(el("p", "label", t("dlg.fixThese")));
       var badList = el("ul", "imp-list imp-list-bad");
       plan.problems.forEach(function (r) {
-        badList.appendChild(el("li", "", "Line " + r.line + ": " + r.text + " (" + r.reason + ")"));
+        badList.appendChild(el("li", "", t("dlg.lineReason", { line: r.line, name: r.text, reason: r.reason })));
       });
       body.appendChild(badList);
     }
 
     if (!plan.add.length) {
-      body.appendChild(el("p", "card-sub", "Nothing new to add. Fix the flagged rows in the file and import it again."));
+      body.appendChild(el("p", "card-sub", t("dlg.nothingNew")));
     }
 
     var btn = $("#imp-confirm");
     btn.disabled = !plan.add.length;
-    btn.textContent = plan.add.length ? "Import " + plan.add.length + (plan.add.length === 1 ? " name" : " names") : "Nothing to import";
+    btn.textContent = plan.add.length ? t("dlg.importN", { n: plan.add.length }) : t("dlg.nothingToImport");
   }
 
   function applyImport() {
@@ -2148,7 +2740,7 @@
     saveClass();
     closeSheet("#dlg-import");
     renderRoster();
-    toast(plan.add.length + (plan.add.length === 1 ? " name added to the class list." : " names added to the class list."));
+    toast(t(plan.add.length === 1 ? "toast.importAddedOne" : "toast.importAdded", { n: plan.add.length }));
   }
 
   function undoImport() {
@@ -2159,7 +2751,7 @@
     saveRoster();
     saveClass();
     renderRoster();
-    toast("Import undone.");
+    toast(t("toast.importUndone"));
   }
 
   function removeFromRoster(name) {
@@ -2167,7 +2759,7 @@
     state.roster = state.roster.filter(function (n) { return normalizeNameKey(n) !== key; });
     saveRoster();
     renderRoster();
-    toast("Removed from the class list.");
+    toast(t("toast.removedFromList"));
   }
 
   /* ---------- remediation ---------- */
@@ -2175,19 +2767,18 @@
     renderChrome();
     var rows = studentsFromRows(state.classRows).map(function (s) { return s.latest; });
     var words = topStumbleWords(rows, 5);
-    $("#rem-sub").textContent = "Targeted classroom interventions from the latest assessment · " +
-      rows.length + " students assessed";
+    $("#rem-sub").textContent = t("rem.subLine", { n: rows.length });
 
     var host = $("#rem-words");
     host.innerHTML = "";
     if (!words.length) {
-      host.appendChild(el("div", "empty-card", "No stumbled words recorded yet. Run an assessment first."));
+      host.appendChild(el("div", "empty-card", t("empty.noStumblesInsights")));
     }
     words.forEach(function (w) {
       var card = el("div", "word-card");
       var top = el("div", "word-card-top");
       top.appendChild(el("span", "word-big", w.word));
-      top.appendChild(el("span", "word-count", w.students + " students"));
+      top.appendChild(el("span", "word-count", t("count.students", { n: w.students })));
       card.appendChild(top);
       var brk = breakWord(w.word);
       card.appendChild(el("div", "word-break", brk.parts));
@@ -2203,17 +2794,17 @@
       var groupWords = topStumbleWords(rows.filter(function (r) { return PB_LEVELS[r.level].group === g; }), 3);
       var plan = planForGroup(g, groupWords);
       var card = el("div", "plan-card");
-      card.appendChild(el("span", "status status-" + (g === 1 ? "red" : g === 2 ? "amber" : "green"), groupName(g) + " · " + counts[g] + " students"));
+      card.appendChild(el("span", "status status-" + (g === 1 ? "red" : g === 2 ? "amber" : "green"), t("count.groupStudents", { group: groupName(g), n: counts[g] })));
       card.appendChild(el("h3", "plan-title", plan.title));
-      card.appendChild(el("p", "plan-dur", plan.duration + " · focus: " + PB_GROUPS[g].hint));
+      card.appendChild(el("p", "plan-dur", t("plan.durFocus", { duration: plan.duration, focus: t("groupFocus." + g) })));
       var ul = el("ul", "plan-list");
       planBullets(g, groupWords).forEach(function (b) { ul.appendChild(el("li", null, b)); });
       card.appendChild(ul);
-      var btn = el("button", "btn", "View activity guide →");
+      var btn = el("button", "btn", t("result.viewGuide") + " →");
       btn.type = "button";
       btn.addEventListener("click", function () {
         go("roster");
-        toast("Showing the " + groupName(g) + " group in the roster");
+        toast(t("toast.showingClass", { name: groupName(g) }));
       });
       card.appendChild(btn);
       plans.appendChild(card);
@@ -2221,34 +2812,36 @@
 
     var chips = $("#rem-ai-chips");
     chips.innerHTML = "";
-    ["Browser speech recognition", "Kalpna clip transcription", "Typed and tap scoring: offline"].forEach(function (t) {
-      chips.appendChild(el("span", "tag-chip", t));
+    [t("ai.chipBrowser"), t("ai.chipKalpna"), t("ai.chipOffline")].forEach(function (label) {
+      chips.appendChild(el("span", "tag-chip", label));
     });
-    $("#rem-ai-note").textContent = MIC_PRIVACY + " " + CLIP_PRIVACY + " " + CLASS_PRIVACY;
+    $("#rem-ai-note").textContent = t("ai.note");
   }
 
   function planBullets(g, words) {
     var w1 = words[0] ? words[0].word : "";
     var w2 = words[1] ? words[1].word : "";
     var w3 = words[2] ? words[2].word : "";
+    var target = w1 || t("plan.theWord");
+    var pair = w2 ? t("plan.andWord", { word: w2 }) : "";
     if (g === 1) {
       return [
-        "Flashcard drill on the letters inside " + (w1 || "the target word") + ", then two-letter blends",
-        "Choral reading of " + (w1 || "the word") + (w2 ? " and " + w2 : "") + ", teacher leading, class echoing",
-        "Individual tracing and reading aloud, one line each, with the teacher listening"
+        t("plan.b1a", { word: target }),
+        t("plan.b1b", { word: target, second: pair }),
+        t("plan.b1c")
       ];
     }
     if (g === 2) {
       return [
-        "Word chain from " + (w1 || "the target word") + (w2 ? " to " + w2 : "") + ", reading each link aloud",
-        "Paired echo reading of the passage, one sentence at a time",
-        "Teacher check on phrase pauses and breath, not on speed"
+        t("plan.b2a", { word: target, second: w2 ? t("plan.toWord", { word: w2 }) : "" }),
+        t("plan.b2b"),
+        t("plan.b2c")
       ];
     }
     return [
-      "Partnered expressive reading with character voices" + (w3 ? ", starting from " + w3 : ""),
-      "Retell the passage in three sentences, then in one",
-      "These readers coach the developing group for the last five minutes"
+      t("plan.b3a", { word: w3 ? t("plan.fromWord", { word: w3 }) : "" }),
+      t("plan.b3b"),
+      t("plan.b3c")
     ];
   }
 
@@ -2273,15 +2866,15 @@
     }
     if (current) parts.push(current);
     var noteBits = Object.keys(matras);
-    var note = noteBits.length ? "Matra: " + noteBits.join(", ") : "No matra";
-    if (conjunct) note += " · conjunct";
+    var note = noteBits.length ? t("letters.matra", { list: noteBits.join(", ") }) : t("letters.noMatra");
+    if (conjunct) note += " · " + t("letters.conjunct");
     return { parts: parts.join(" + "), note: note };
   }
 
   /* ---------- wiring ---------- */
   function wire() {
-    $("#clip-privacy").textContent = CLIP_PRIVACY;
-    $("#mic-note").textContent = MIC_PRIVACY;
+    $("#clip-privacy").textContent = t("setup.clipPrivacy");
+    $("#mic-note").textContent = t("mic.offlineNote");
     $("#btn-score-clips").addEventListener("click", scoreBatch);
     $("#btn-undo-clear").addEventListener("click", undoClear);
     $("#btn-undo-import").addEventListener("click", undoImport);
@@ -2328,14 +2921,14 @@
     $("#menu-print").addEventListener("click", function () { $("#teacher-menu").hidden = true; doPrint(); });
     $("#menu-demo").addEventListener("click", function () {
       $("#teacher-menu").hidden = true;
-      if (state.batchRunning) { toast("Wait for the current batch to finish."); return; }
-      if (!window.confirm("Replace the class in this browser with " + PB_DEMO_ROWS.length + " sample students? This replaces the saved roster.")) return;
+      if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
+      if (!window.confirm(t("confirm.replaceDemo", { n: PB_DEMO_ROWS.length }))) return;
       fillDemoClass();
       go(state.view);
     });
     $("#menu-clear").addEventListener("click", function () {
       $("#teacher-menu").hidden = true;
-      if (state.batchRunning) { toast("Wait for the current batch to finish."); return; }
+      if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
       clearClass();
     });
 
@@ -2379,12 +2972,12 @@
     });
     $("#typed-input").addEventListener("input", function () {
       var n = countWords($("#typed-input").value);
-      $("#typed-count").textContent = n + (n === 1 ? " word typed" : " words typed");
+      $("#typed-count").textContent = n + " " + t("count.wordsTyped");
     });
     $("#passage").addEventListener("click", function (e) {
       var w = e.target.closest(".w");
       if (!w || state.mode !== "tap") return;
-      if (!state.session || !state.session.running) { toast("Press Start reading first"); return; }
+      if (!state.session || !state.session.running) { toast(t("toast.pressStart")); return; }
       var i = Number(w.getAttribute("data-i"));
       if (i < 0) return;
       var on = !state.session.tapped[i];
@@ -2400,7 +2993,7 @@
       $("#student-name").value = "";
       state.studentName = "";
       go("setup");
-      toast("Saved. Ready for the next student.");
+      toast(t("toast.savedNext"));
     });
     $("#rail-guide").addEventListener("click", function () { go("remediation"); });
 
@@ -2422,13 +3015,13 @@
 
   function beginAssessment() {
     var text = $("#passage-text").value;
-    if (!countWords(text)) { toast("Paste or pick a passage first"); return; }
+    if (!countWords(text)) { toast(t("toast.passageFirst")); return; }
     state.passage = state.passage && state.passage.text === text
       ? state.passage
       : { id: "custom", label: "Custom passage", tag: "typed", text: text };
     savePassage();
     state.studentName = $("#student-name").value.trim();
-    if (!state.studentName) { toast("Add the student's name"); $("#student-name").focus(); return; }
+    if (!state.studentName) { toast(t("toast.addName")); $("#student-name").focus(); return; }
     resetRecording();
     go("read");
   }
@@ -2446,6 +3039,12 @@
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
   }
+  injectStyle();
+  state.lang = loadLang();
+  buildLangPicker();
+  applyStatic();
+  loadDocumentModule();
+  describeDropTargets();
   restoreMeta();
   restorePassage();
   seedClassIfEmpty();
