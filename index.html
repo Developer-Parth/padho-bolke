@@ -1,254 +1,321 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8" />
-  <meta name="theme-color" content="#F5EFE2" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>पढ़ो बोलके — एक मिनट में कक्षा का पढ़ना</title>
-<meta name="description" content="शिक्षक के एक फ़ोन पर हिंदी पठन जाँच: बच्चा एक मिनट पढ़ता है, ऐप शब्द प्रति मिनट, अटके शब्द, ASER स्तर और कक्षा के तीन समूह बनाता है।" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101A15'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23F5EFE2' font-family='serif'%3E%E0%A4%AA%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="fonts-a.css" />
-  <link rel="stylesheet" href="fonts-b.css" />
-  <link rel="stylesheet" href="fonts-c.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padho Bolke — oral reading assessment</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="fonts-a.css">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body data-view="home">
-<a class="skip" href="#main">मुख्य भाग पर जाएँ</a>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <a class="brand" href="#" data-go="class" aria-label="पढ़ो बोलके, होम">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-        <path d="M6 8.5c0-1.1.9-2 2-2h9.5c1.1 0 2 .9 2 2v13c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2v-13Z" stroke="currentColor" stroke-width="2"/>
-        <path d="M11 11.5h6M11 15h6M11 18.5h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M23 11.5c1.7 1.2 1.7 7.8 0 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M26.5 9c3 2.4 3 11.6 0 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-      </svg>
-    </span>
-    <span class="brand-text">
-      <strong>पढ़ो बोलके</strong>
-      <small>हिंदी पठन जाँच · शिक्षक के लिए</small>
-    </span>
-  </a>
-  <nav class="topnav" aria-label="मुख्य">
-    <button class="navlink" data-go="class">कक्षा</button>
-    <span class="device-chip" title="कोई बच्चा लॉगिन नहीं, कोई अकाउंट नहीं">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      एक साझा फ़ोन
-    </span>
-  </nav>
+  <div class="topbar-in">
+    <button class="brand" id="brand" type="button">Padho Bolke</button>
+    <span class="topbar-sep" aria-hidden="true"></span>
+    <span class="class-chip" id="class-chip">Class 5A · Hindi</span>
+    <span class="demo-badge" id="demo-badge" hidden><span class="demo-dot" aria-hidden="true"></span>Demo: synthetic audio</span>
+
+    <nav class="topnav" aria-label="Main">
+      <button class="navlink" id="nav-assessments" type="button" data-go="setup">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Assessments</span>
+      </button>
+      <button class="navlink" id="nav-roster" type="button" data-go="roster">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.5 6.5a3 3 0 0 1 0 5.6M18 20c-.2-1.6-.7-2.9-1.5-3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Class Roster</span>
+      </button>
+      <button class="navlink" id="nav-insights" type="button" data-go="remediation">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M4 19.5V13M9.5 19.5V8M15 19.5v-9M20.5 19.5V5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Insights</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="btn-search" type="button" aria-label="Search students">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 15.6 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <button class="teacher-chip" id="btn-teacher" type="button" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar" aria-hidden="true">SS</span>
+        <span class="teacher-text"><strong>S. Sharma</strong><span>Teacher</span></span>
+      </button>
+      <div class="menu" id="teacher-menu" role="menu" hidden>
+        <button class="menu-item" type="button" id="menu-import" role="menuitem">Import class list</button>
+        <button class="menu-item" type="button" id="menu-csv" role="menuitem">Download class CSV</button>
+        <button class="menu-item" type="button" id="menu-print" role="menuitem">Print class sheet</button>
+        <button class="menu-item" type="button" id="menu-demo" role="menuitem">Load demo class</button>
+        <button class="menu-item is-danger" type="button" id="menu-clear" role="menuitem">Clear class data</button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main id="main">
 
   <section class="view" id="view-setup">
-    <div class="view-head">
-      <p class="eyebrow">कदम 1 / 3</p>
-      <h2>कौन-सा पाठ पढ़वाना है?</h2>
-      <p class="sub">एक बार चुनिए, फिर पूरी कक्षा उसी पाठ पर जाँची जाएगी।</p>
-    </div>
+    <div class="crumbs"><span>Assessments</span><span class="crumb-sep">/</span><span class="crumb-now">Setup &amp; Batch Upload</span></div>
+    <h1 class="page-title">Setup &amp; Batch Upload</h1>
+    <p class="page-sub">Prepare a reading passage and start an oral reading assessment.</p>
 
-    <div class="setup-grid">
-      <div class="panel">
-        <div class="tabs" role="tablist">
-          <button class="tab is-on" data-tab="paste" role="tab">किताब का अनुच्छेद</button>
-          <button class="tab" data-tab="sample" role="tab">नमूना पाठ</button>
-          <button class="tab" data-tab="ladder" role="tab">ASER सीढ़ी</button>
-        </div>
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">1. Paste or pick a Hindi textbook passage</h2>
+        <p class="card-sub">The passage the student reads aloud, or a ready chapter.</p>
+      </div>
+      <textarea id="passage-text" class="passage-input" rows="4" placeholder="Paste or type a Hindi passage…"></textarea>
+      <div class="passage-meta">
+        <span class="count-chip" id="passage-count">0 words</span>
+        <span class="count-chip" id="passage-time">Reading time ~0:00</span>
+      </div>
+      <p class="label">Quick chapter picks</p>
+      <div class="chips" id="chapter-chips"></div>
+    </section>
 
-        <div class="tabpane is-on" data-pane="paste">
-          <label class="field-label" for="paste-text">अनुच्छेद यहाँ चिपकाइए या टाइप कीजिए</label>
-          <textarea id="paste-text" rows="7" placeholder="जैसे: हमारे गाँव के पास एक नदी बहती है…"></textarea>
-          <div class="paste-meta">
-            <span id="paste-count">0 शब्द · 0 अक्षर</span>
-            <span class="muted">कोई सीमा नहीं, कोई इंतज़ार नहीं</span>
-          </div>
-        </div>
-
-        <div class="tabpane" data-pane="sample">
-          <div class="sample-list" id="sample-list"></div>
-        </div>
-
-        <div class="tabpane" data-pane="ladder">
-          <p class="ladder-note">ASER सीढ़ी: अक्षर → शब्द → अनुच्छेद → कहानी। बच्चा जहाँ अटके, वहीं से स्तर तय होता है।</p>
-          <ol class="ladder" id="ladder-list"></ol>
-        </div>
-
-        <div class="setup-actions">
-          <button class="btn btn-ghost" data-go="class">वापस</button>
-          <button class="btn btn-primary" id="btn-setup-next">आगे बढ़ें</button>
-        </div>
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">2. Add student audio clips</h2>
+        <p class="card-sub">Add one clip per check. Use the same passage for every clip in the batch.</p>
       </div>
 
-      <aside class="panel panel-aside">
-        <h3>इस पाठ पर क्या मिलेगा</h3>
-        <dl class="preview-dl">
-          <div><dt>शब्द</dt><dd id="pv-words">—</dd></div>
-          <div><dt>पंक्तियाँ</dt><dd id="pv-lines">—</dd></div>
-          <div><dt>अनुमानित समय</dt><dd id="pv-time">—</dd></div>
-        </dl>
-        <p class="aside-note" id="pv-note">पाठ चुनने पर यहाँ सारांश दिखेगा।</p>
-      </aside>
-    </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add audio files">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 16.5V5m0 0L7.5 9.5M12 5l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <p class="drop-title">Drop audio files here, or <span class="linkish">browse files</span></p>
+        <p class="drop-sub">MP3, WAV, M4A, OGG or WebM · up to 30 files · 25 MB each</p>
+        <input type="file" id="file-input" accept="audio/*" multiple hidden>
+      </div>
+
+      <p class="card-sub clip-privacy" id="clip-privacy"></p>
+      <ul class="clip-list" id="clip-list"></ul>
+      <div class="batch-actions" id="batch-actions" hidden>
+        <span class="muted" id="batch-progress" aria-live="polite"></span>
+        <button class="btn btn-primary" id="btn-score-clips" type="button">Score clips</button>
+      </div>
+
+      <div class="card-actions">
+        <label class="field">
+          <span class="label">Student reading now (without an upload)</span>
+          <input id="student-name" class="text-input" placeholder="Name or ID" maxlength="80" autocomplete="off" spellcheck="false" list="student-names">
+          <datalist id="student-names"></datalist>
+        </label>
+        <div class="actions-right">
+          <button class="btn" id="btn-live-mic" type="button">Use Live Mic</button>
+          <button class="btn btn-primary" id="btn-start" type="button">Start assessment <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
   </section>
 
   <section class="view" id="view-read">
+    <div class="crumbs"><span>Assessments</span><span class="crumb-sep">/</span><span class="crumb-now" id="read-crumb">Live reading</span></div>
     <div class="read-top">
-      <div class="read-id">
-        <label class="field-label" for="student-name">बच्चे का नाम</label>
-        <input id="student-name" type="text" placeholder="जैसे: आरती" autocomplete="off" />
+      <div>
+        <h1 class="page-title" id="read-name">Reading</h1>
+        <p class="page-sub" id="read-sub">Live Mic</p>
       </div>
-      <div class="read-modes" role="tablist" aria-label="जाँच का तरीका">
-        <button class="mode is-on" data-mode="voice">🎙️ आवाज़</button>
-        <button class="mode" data-mode="tap">👆 शब्द दबाएँ</button>
-        <button class="mode" data-mode="type">⌨️ टाइप</button>
-      </div>
-      <div class="read-clock">
-        <span id="clock">1:00</span>
-        <small>बचा समय</small>
+      <div class="read-side-top">
+        <label class="seconds-field" id="seconds-wrap" hidden>
+          <span class="label">Seconds the child read</span>
+          <input id="read-seconds" class="text-input" type="number" min="5" max="60" step="1" value="60">
+        </label>
+        <div class="read-clock" id="clock">1:00</div>
       </div>
     </div>
 
-    <div class="read-body">
-      <article class="passage-card">
-        <div class="passage-head">
-          <span id="passage-title">अनुच्छेद</span>
-          <span class="passage-hint" id="mode-hint">माइक चालू करें, बच्चा एक मिनट पढ़े।</span>
-        </div>
-        <div class="passage" id="passage" lang="hi"></div>
-        <div class="read-controls">
-          <button class="btn btn-primary btn-lg" id="btn-start">पढ़ना शुरू करें</button>
-          <button class="btn btn-ghost" id="btn-stop" disabled>रोकें और स्कोर देखें</button>
-          <span class="live-stat" id="live-stat">0 शब्द/मिनट</span>
-        </div>
-      </article>
+    <section class="card">
+      <div class="mode-tabs" role="tablist" aria-label="Scoring mode">
+        <button class="mode-tab is-on" type="button" data-mode="voice" role="tab">Live Mic</button>
+        <button class="mode-tab" type="button" data-mode="typed" role="tab">Type heard</button>
+        <button class="mode-tab" type="button" data-mode="tap" role="tab">Tap words</button>
+      </div>
+      <div class="passage-head">
+        <span class="label" id="passage-title">Passage</span>
+        <span class="passage-hint" id="mode-hint">Have the student read aloud for up to one minute.</span>
+      </div>
+      <div class="passage" id="passage" lang="hi"></div>
 
-      <aside class="read-side">
-        <div class="side-block" id="block-voice">
-          <h4>माइक</h4>
-          <p class="mic-state" id="mic-state">बंद</p>
-          <p class="side-note">आवाज़ ब्राउज़र से Google के सर्वर जाती है। रिकॉर्डिंग यहाँ नहीं रुकती।</p>
+      <div class="mode-block" id="block-voice">
+        <div class="mic-row"><span class="mic-dot" id="mic-state">Mic off</span><span class="muted" id="mic-note"></span></div>
+        <p class="notice" id="mic-error" role="alert" hidden><strong>Live Mic couldn't pick up a reading. No score was saved.</strong> Check microphone permission first, then your internet connection, then whether your microphone is connected and selected. To continue offline, choose Type heard or Tap words above.</p>
+      </div>
+      <div class="mode-block" id="block-typed" hidden>
+        <textarea id="typed-input" class="passage-input" rows="3" placeholder="Type the Hindi words you heard…"></textarea>
+        <p class="count-chip" id="typed-count">0 words typed</p>
+      </div>
+      <div class="mode-block" id="block-tap" hidden>
+        <p class="card-sub">Tap each word the child read correctly. Tap again to undo.</p>
+        <p class="count-chip" id="tap-count">0 words tapped</p>
+      </div>
+
+      <div class="card-actions">
+        <div class="actions-left"><span class="live-stat is-hidden" id="live-stat">0 wpm</span><span class="live-taps is-hidden" id="live-taps">0 tapped</span></div>
+        <div class="actions-right">
+          <button class="btn" id="btn-abandon" type="button">Cancel</button>
+          <button class="btn btn-primary" id="btn-run" type="button">Start reading</button>
+          <button class="btn btn-primary" id="btn-stop" type="button" hidden>Stop and score</button>
         </div>
-        <div class="side-block" id="block-tap">
-          <h4>शब्द दबाएँ</h4>
-          <p class="side-note">जो शब्द बच्चे ने ठीक पढ़ा, उस पर दबाइए। ग़लत दबा तो दोबारा दबाकर हटा दीजिए।</p>
-        </div>
-        <div class="side-block" id="block-type">
-          <h4>सुने हुए शब्द टाइप करें</h4>
-          <textarea id="typed-input" rows="5" aria-label="जो बच्चे ने पढ़ा, वही यहाँ टाइप कीजिए" placeholder="जो बच्चे ने पढ़ा, वही टाइप कीजिए…"></textarea>
-          <p class="typed-count" id="typed-count">0 शब्द लिखे</p>
-          <label class="field-label" for="read-seconds">बच्चे ने कितने सेकंड पढ़ा?</label>
-          <input id="read-seconds" type="number" min="5" max="60" step="1" value="60" inputmode="numeric" />
-        </div>
-        <div class="side-block side-transcript" id="block-transcript">
-          <h4>सुना जा रहा है</h4>
-          <p class="transcript" id="transcript">—</p>
-        </div>
-      </aside>
-    </div>
+      </div>
+    </section>
   </section>
 
   <section class="view" id="view-result">
-    <div class="result-head">
-      <p class="eyebrow">परिणाम</p>
-      <h2 id="result-name">बच्चा</h2>
-      <p class="sub" id="result-line">एक मिनट का पाठ</p>
-    </div>
-
-    <div class="score-row">
-      <div class="score-wpm"><span id="r-wpm">0</span><small>शब्द/मिनट</small></div>
-      <span class="score-badge">अनुमानित स्तर <b id="r-level">—</b></span>
-      <div class="score-side">
-        <div><b id="r-acc">0%</b> शुद्धता</div>
-        <div id="r-group-card">समूह <b id="r-group">—</b></div>
-      </div>
-    </div>
-
+    <div class="crumbs"><span id="result-crumb">Reading assignment</span><span class="crumb-sep">·</span><span class="crumb-now" id="result-passage">Passage</span></div>
     <div class="result-grid">
-      <div class="panel">
-        <h3>अटके शब्द</h3>
-        <div class="chips" id="r-stuck"><span class="muted">कोई नहीं — शाबाश!</span></div>
-        <h3 class="mt">पढ़ा गया पाठ</h3>
-        <div class="passage passage-small" id="r-passage" lang="hi"></div>
-      </div>
-      <aside class="panel panel-aside">
-        <h3>इस बच्चे के लिए</h3>
-        <p id="r-advice" class="advice">—</p>
-        <div class="result-actions">
-          <button class="btn btn-primary" id="btn-next">अगला बच्चा</button>
-          <button class="btn btn-ghost" data-go="class">कक्षा देखें</button>
+      <div class="result-main">
+        <section class="card">
+          <div class="card-head row">
+            <h2 class="card-title" id="result-title">Passage</h2>
+            <span class="meta-chip" id="result-meta"></span>
+          </div>
+          <div class="passage passage-read" id="result-passage-body" lang="hi"></div>
+          <div id="audio-host"></div>
+        </section>
+
+        <div class="figures">
+          <div class="figure"><span class="label">Words per minute</span><strong id="fig-wpm">0</strong><span class="figure-sub" id="fig-target">Target: 45</span></div>
+          <div class="figure"><span class="label">ASER level</span><strong id="fig-level">—</strong><span class="figure-sub" id="fig-level-sub">Estimated</span></div>
+          <div class="figure"><span class="label">Stumbled words</span><strong id="fig-stumble">0</strong><span class="figure-sub">Hesitations &amp; errors</span></div>
         </div>
-        <p class="aside-note">स्कोर अनुमानित है। एक बार और सुनकर पुष्टि कीजिए।</p>
+
+        <div class="card-actions">
+          <div class="actions-left"><span class="muted" id="result-note"></span></div>
+          <div class="actions-right">
+            <button class="btn" id="btn-back-setup" type="button">New assessment</button>
+            <button class="btn btn-primary" id="btn-save-next" type="button">Save &amp; next student <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result-rail">
+        <section class="card">
+          <div class="card-head row"><h2 class="card-title">Class groups</h2><span class="muted" id="rail-count">0 students</span></div>
+          <div class="stack" id="rail-stack"></div>
+          <div class="group-cards" id="rail-groups"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">Top 5 stumbled words</h2><p class="card-sub">Class-wide frequency</p></div>
+          <div class="chips" id="rail-words"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><span class="tag-chip" id="rail-tag">Recommended intervention</span></div>
+          <h3 class="mini-title" id="rail-advice-title">—</h3>
+          <p class="card-sub" id="rail-advice-body"></p>
+          <button class="btn" id="rail-guide" type="button">View activity guide <span aria-hidden="true">→</span></button>
+        </section>
       </aside>
     </div>
   </section>
 
-  <section class="view is-on" id="view-class">
-    <div class="print-head"><strong>पढ़ो बोलके — कक्षा रिपोर्ट</strong><span id="print-meta"></span></div>
-    <div class="view-head class-head">
+  <section class="view" id="view-roster">
+    <div class="roster-head">
       <div>
-        <p class="eyebrow">कक्षा</p>
-        <h2>तीन समूह, एक नज़र में</h2>
-        <p class="sub" id="class-sub">अभी कोई बच्चा जाँचा नहीं गया।</p>
+        <h1 class="page-title">Class Groups &amp; Anonymized Roster</h1>
+        <p class="page-sub" id="roster-sub">Class 5A · Hindi</p>
       </div>
-      <div class="class-actions">
-        <button class="btn btn-primary" id="btn-new-check" type="button" data-go="setup">नई जाँच</button>
-        <button class="btn btn-ghost" id="btn-demo" type="button">नमूना कक्षा</button>
-        <button class="btn btn-ghost" id="btn-csv">CSV डाउनलोड</button>
-        <button class="btn btn-ghost" id="btn-print">प्रिंट</button>
-        <button class="btn btn-ghost" id="btn-clear">कक्षा खाली करें</button>
+      <div class="stack stack-wide" id="roster-stack"></div>
+      <div class="roster-actions">
+        <button class="btn" id="btn-privacy" type="button"><span class="lock" aria-hidden="true">🔒</span><span id="privacy-label">Privacy Mode: Anonymized IDs</span></button>
+        <button class="btn" id="btn-import" type="button">Import class list</button>
+        <button class="btn" id="btn-print" type="button">Print / Export group sheet</button>
       </div>
     </div>
 
-    <div class="inst">
-      <div class="inst-head">
-        <h3 class="inst-title">आज की कक्षा</h3>
-        <p class="inst-sub">पाँच ASER स्तरों पर पूरी कक्षा</p>
-      </div>
-      <div class="dist" id="dist-bar"></div>
-      <div class="inst-figs">
-        <div class="inst-fig"><b id="st-count">0</b><span>बच्चे</span></div>
-        <div class="inst-fig"><b id="st-avg">—</b><span>औसत शब्द/मिनट</span></div>
-        <div class="inst-fig"><b id="st-acc">—</b><span>औसत शुद्धता</span></div>
-        <div class="inst-fig"><b id="st-story">—</b><span>धाराप्रवाह समूह</span></div>
+    <div class="roster-controls">
+      <p class="label" id="roster-view-label">View: Group kanban</p>
+      <div class="roster-controls-right">
+        <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 15.6 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="roster-search" placeholder="Search students…" autocomplete="off"></label>
+        <label class="select"><span class="label">Sort</span><select id="roster-sort">
+          <option value="wpm-desc">WPM (high to low)</option>
+          <option value="wpm-asc">WPM (low to high)</option>
+          <option value="name">Name</option>
+          <option value="last">Last read</option>
+        </select></label>
       </div>
     </div>
 
-    <div class="groups" id="groups">
-      <section class="group" data-g="1">
-        <header><span class="dot dot-1"></span><h2>बुनियादी</h2><span class="group-count" data-count="1">0</span></header>
-        <p class="group-note">शुरुआती और अक्षर स्तर — पहले अक्षर, फिर दो-अक्षर शब्द। साथ बैठकर, ज़ोर से।</p>
-        <div class="group-list" data-list="1"></div>
-      </section>
-      <section class="group" data-g="2">
-        <header><span class="dot dot-2"></span><h2>विकासशील</h2><span class="group-count" data-count="2">0</span></header>
-        <p class="group-note">शब्द और अनुच्छेद स्तर — वाक्य जोड़कर पढ़ना, गति पर काम।</p>
-        <div class="group-list" data-list="2"></div>
-      </section>
-      <section class="group" data-g="3">
-        <header><span class="dot dot-3"></span><h2>धाराप्रवाह</h2><span class="group-count" data-count="3">0</span></header>
-        <p class="group-note">कहानी स्तर — पूरा पाठ, समझ के साथ। ये बाकी कक्षा को पढ़ा सकते हैं।</p>
-        <div class="group-list" data-list="3"></div>
-      </section>
+    <div class="roster-recovery" id="roster-recovery" hidden>
+      <p class="card-sub" id="roster-recovery-note" role="status"></p>
+      <button class="btn" id="btn-undo-clear" type="button" hidden>Undo clear</button>
+      <button class="btn" id="btn-undo-import" type="button" hidden>Undo import</button>
+      <button class="btn" id="btn-restore-samples" type="button" hidden>Restore 27 sample students</button>
     </div>
+    <div class="kanban" id="kanban"></div>
+
+    <section class="card roster-pending" id="roster-pending" hidden>
+      <div class="card-head row">
+        <h2 class="card-title">Not yet assessed</h2>
+        <span class="muted" id="roster-pending-count"></span>
+      </div>
+      <p class="card-sub">On the class list, with no check saved yet. Tap a name to start one.</p>
+      <div class="chips" id="roster-pending-list"></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-remediation">
+    <div class="crumbs"><span>Remediation &amp; Action Plan</span><span class="crumb-sep">·</span><span class="crumb-now" id="rem-class">Class 5A · Hindi</span></div>
+    <h1 class="page-title">Tomorrow's 15-Min Remediation Plan</h1>
+    <p class="page-sub" id="rem-sub">Targeted classroom interventions from the latest assessment.</p>
+
+    <h2 class="section-title">Top 5 stumbled words across the class</h2>
+    <p class="card-sub">Class-wide frequency and letter breakdown</p>
+    <div class="word-cards" id="rem-words"></div>
+
+    <h2 class="section-title">Tomorrow's 15-min classroom plan</h2>
+    <p class="card-sub">One drill per group, 15 minutes total.</p>
+    <div class="plan-cards" id="rem-plans"></div>
+
+    <section class="card ai-card">
+      <div class="card-head row">
+        <h2 class="card-title">Responsible AI &amp; privacy disclosure</h2>
+        <span class="muted">Local-first · no accounts</span>
+      </div>
+      <div class="chips" id="rem-ai-chips"></div>
+      <p class="card-sub" id="rem-ai-note"></p>
+    </section>
   </section>
 
 </main>
 
-<footer class="site-foot">
-  <div>
-    <strong>पढ़ो बोलके</strong>
-    <p>शिक्षक के एक फ़ोन के लिए बना हिंदी पठन-जाँच प्रोटोटाइप। डेटा इसी फ़ोन के ब्राउज़र में रहता है।</p>
-  </div>
-  <div class="foot-links">
-    <button class="linkish" data-go="class">कक्षा</button>
-    <a class="linkish" href="https://github.com/Developer-Parth/padho-bolke" target="_blank" rel="noopener">GitHub</a>
-  </div>
+<footer class="site-foot" id="site-foot">
+  <span>Padho Bolke · Type heard and Tap words work offline</span>
+  <span id="foot-meta"></span>
 </footer>
+
+<input type="file" id="file-import" accept=".csv,.txt,text/csv,text/plain" hidden>
+
+<dialog class="sheet" id="dlg-import" aria-labelledby="imp-title">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="imp-title">Import class list</h2>
+      <p class="sheet-sub">One name per line. A header row and extra columns are fine.</p>
+    </div>
+    <button class="sheet-x" id="imp-close" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="sheet-body" id="imp-body"></div>
+  <div class="sheet-foot">
+    <button class="btn" id="imp-cancel" type="button">Cancel</button>
+    <button class="btn btn-primary" id="imp-confirm" type="button">Import</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="dlg-history" aria-labelledby="hist-title">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="hist-title">History</h2>
+      <p class="sheet-sub" id="hist-sub"></p>
+    </div>
+    <button class="sheet-x" id="hist-close" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="sheet-body" id="hist-body"></div>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="content.js"></script>
+<script src="motion.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

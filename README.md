@@ -2,8 +2,7 @@
 
 A Hindi reading check for a teacher's single phone. A child reads a paragraph out loud for one minute; the app scores words per minute, marks the words they stumbled on, estimates an ASER reading level, sorts the whole class into three teaching groups, and turns each group's own missed words into the next lesson.
 
-**Live:** https://padho-bolke-5xnh.vercel.app/
-**Offline:** open `index.html` from this repo in Chrome. No server, no build step, no network needed for the typed and tap paths.
+**Offline:** open `index.html` in Chrome for Type heard or Tap words. No server, build step or network is needed for those modes. Batch scoring requires the online server.
 
 ---
 
@@ -18,15 +17,24 @@ The app assumes **up to ~30 students on one shared teacher device**. No student 
 
 ## What it does
 
-1. **Pick the text** — paste any textbook paragraph, choose a sample, or climb the ASER ladder (letters → words → paragraph → story).
-2. **Score one child in a minute**, three ways:
-   - **आवाज़ (voice)** — the browser's own speech recognition, Hindi.
-   - **शब्द दबाएँ (tap)** — the teacher taps each word read correctly. Fully offline.
-   - **टाइप (typed)** — the teacher types what they heard. Fully offline, and the default.
-3. **Result card** — words per minute, accuracy, coverage, the stumbled words, the suggested ASER level, the group, and the teacher's confirm-or-override control.
-4. **Class board** — three groups, one card per child, each child's trend since their first check, tap a card for every past check, each group's own stumbled words with a task built from them, CSV export and print.
+1. **Pick the passage.** Paste a Hindi passage or choose one of the seven samples: three Class 2 paragraphs, two Class 1 easy passages, and two Class 2 stories.
+2. **Check a reading.** Use Live Mic, type what you heard, tap correctly read words, or add a batch of recorded clips that all use that passage. Enter the actual reading time in the manual modes. For batch scoring, enter a local name or ID per clip and choose Score clips. Clips are trimmed to the first 45 seconds; the score uses the duration transcribed. Open each finished row to see its result.
+3. **See the result.** The result shows words per minute, reading marks, stumbled words and an estimated ASER level.
+4. **Plan the next lesson.** The roster shows three groups based on each student's latest check. Review the remediation guide, export a CSV or print the group sheet.
 
-The class board starts seeded with **27 anonymised students (छात्र 04–30)** spread across all five levels, so the board, the counts, the stumble words and the remediation are populated on first open. Three demo slots (छात्र 01–03) start empty and fill when a demo clip is played.
+### Motion
+
+Screens cross-fade in over 200 ms, roster cards arrive together a beat apart, the words-per-minute figure counts up on the result screen, the group bar fills from the left, and buttons press in. All of it is CSS animation plus a few lines of the Web Animations API in `motion.js`: no library, no CDN, no build step, nothing to load over the network, and every effect is skipped when the device asks for reduced motion. `motion.js` is a separate file, so if it ever fails to load the app is complete without it.
+
+Every student card has a **History** button: each saved check in order, newest first, with its date, words per minute, accuracy, level, passage and mode, plus one line saying what changed since the first check. No chart library, just the numbers and a bar per run.
+
+### Class list
+
+**Import class list** takes a CSV or a plain text file with one name per line. A header row (`Name`, `Student Name`, `नाम`, `छात्र`) is recognised and skipped, and a roll number column is fine; the name column is found by its header. Comma, semicolon and tab files all read, quoted names keep their commas, and CRLF or a BOM from Excel does no harm.
+
+The preview before importing shows what will be added, what is already in the class, and which rows were skipped and why, with the line number. Names already in the class are left alone rather than duplicated. The fictional sample class is removed by the import, real checks are kept, and **Undo import** puts everything back until the tab is reloaded. Imported names show under **Not yet assessed**; tapping one opens Setup with the name already filled in, and the name field suggests everyone on the list.
+
+An empty roster loads 27 fictional learners when the app opens. Clear class asks for confirmation and removes the local checks; Undo clear can restore them until the tab is reloaded or closed. You can restore the fictional sample roster immediately without reloading. Deleting one student asks for confirmation and removes only that student's checks.
 
 ## Scoring, in full
 
@@ -41,12 +49,17 @@ The class board starts seeded with **27 anonymised students (छात्र 04�
 
 ## Evidence
 
-Two node scripts, no dependencies:
+Node test scripts, no dependencies:
 
 ```bash
 node tests/phonetic.test.js   # 18 cases: spelling variants accepted, different words rejected
 node tests/accuracy.js        # 9 hand-labelled readings, level and stumble accuracy
-node tests/edge.test.js       # 12 cases: empty input, one word, zero seconds, junk, a long passage read partly
+node tests/edge.test.js       # 12 cases: empty inputs and other edge cases
+node tests/batch.test.js      # WAV trim, runtime scoring parity and percentages
+node tests/import.test.js     # CSV parsing, merge rules, history summary
+node tests/seed.test.js       # a version bump never shrinks a class with real checks
+node tests/api.test.js        # the transcribe route: method, origin, size, clip shape, throttle
+node tests/safety.test.js     # hostile stored rows, cold start, CSV formula cells
 ```
 
 Current numbers from `tests/accuracy.js`:
@@ -55,6 +68,10 @@ Current numbers from `tests/accuracy.js`:
 - **Level agreement 9 of 9** with the teacher's label, after the coverage caps.
 - `tests/phonetic.test.js`: **18 passed, 0 failed**.
 - `tests/edge.test.js`: **12 passed, 0 failed** — nothing throws, no NaN, and a long passage read a twelfth of the way reports full accuracy for what was read but stays at letter level through the coverage cap.
+- `tests/api.test.js`: **18 passed, 0 failed** — every way into the route: wrong method, another site's origin, a cross-site form post, `text/plain`, a missing key, an oversized body, malformed base64, base64 that is not a WAV, an oversized clip, a claimed duration over 45 seconds, a provider error that must not leak the key, an empty transcript, and the 21st clip from one address.
+- `tests/safety.test.js`: **17 passed, 0 failed** — rows edited by hand in localStorage are rebuilt field by field: markup stays text, numbers are clamped, an unknown level is recomputed, `__proto__` does not pollute, a cold start keeps a saved class, and a name Excel would run as a formula is exported as text.
+- `tests/seed.test.js`: **7 passed, 0 failed** — a sample-class update replaces a class of sample rows only, and leaves a class holding any real check exactly as it was.
+- `tests/import.test.js`: **17 passed, 0 failed** — header detection, roll-number columns, quoted commas, escaped quotes, BOM and CRLF, semicolon and tab files, in-file repeats, names already in the class, over-long names, forty names in one file, and a corrupt file that must not throw.
 
 What the accuracy set does **not** cover: it is one passage, transcripts written by hand, and the labels are ours. It says nothing about real children's voices, regional accents, or a noisy room.
 
@@ -70,7 +87,11 @@ python3 -m http.server 8000     # then open http://localhost:8000
 
 Or open `index.html` directly. There is no build step and no dependencies; the three Devanagari faces are self-hosted as base64 inside `fonts-a.css`, `fonts-b.css` and `fonts-c.css`, so the page looks identical offline.
 
-Deploy: import the repo in Vercel as a static site, no configuration.
+### What the transcribe route refuses
+
+`/api/transcribe` spends a metered provider quota, so it is closed by default. It answers only `POST`, only from its own origin, and only with `Content-Type: application/json` (which also means a browser on another site cannot post here without a preflight this route never grants). The request body is capped at 3 MB and the decoded clip at 2 MB, and the clip has to actually be a WAV rather than any base64 string. The client's own file name and mime type are ignored, never forwarded. Each client address gets 20 clips per ten minutes and 60 an hour, and the 21st is refused with `429` and `Retry-After`. A missing `KALPNA_API_KEY` fails closed with `503`. The throttle lives in the instance's memory, so it is a speed bump against one warm instance, not a billing control across all of them; the body cap and the provider's own limits are the hard stops.
+
+Batch scoring needs the existing `/api/transcribe` route and a server-side `KALPNA_API_KEY`. Never put this key in the browser bundle. Serving these files with Python or opening `index.html` directly does not run the route. See [Disclosure](DISCLOSURE.md) for the audio flow.
 
 ## Files
 
@@ -78,17 +99,18 @@ Deploy: import the repo in Vercel as a static site, no configuration.
 | --- | --- |
 | `index.html` | Screens: home, setup, reading, result, class |
 | `styles.css` | Design system, layout, print rules |
-| `app.js` | Normalisation, phonetic matching, alignment, scoring, levels, sessions, history, CSV |
+| `app.js` | Normalisation, phonetic matching, alignment, scoring, levels, sessions, class list import, per-student history, CSV |
+| `motion.js` | Screen, card, number and bar motion; optional, and off under reduced motion |
 | `content.js` | Hindi passages, ladder items, sample roster |
 | `fonts-a/b/c.css` | Self-hosted Mukta, Yatra One and Tiro Devanagari Hindi |
-| `tests/` | Phonetic and accuracy test scripts |
-| `DISCLOSURE.md` | Every borrowed library, API and AI-generated asset |
+| `api/transcribe.js` | Server-side connection to Kalpna |
+| `tests/` | Scoring, WAV and rounding test scripts |
+| `DISCLOSURE.md` | Audio and class data handling |
 
 ## Honest limits
 
-- **Hindi only**, one-minute clips, no pause-and-resume inside a clip.
-- Voice mode needs Chrome and a network; audio goes to Google's speech service and this app stores none of it. Typed and tap modes are the reliable path.
-- **Real children's voices, accents and noisy classrooms are untested.** The level is an estimate; the teacher confirms it.
-- The passages are ours, written to match each rung's difficulty. This is not the official ASER tool.
-- Data lives in `localStorage` on one device. Clearing the browser clears the class.
-- **Unverified so far:** that the demo clips are audible on the demo laptop, that live microphone transcription works end to end, that a printed page looks right, and that the offline copy opens from `file://` with the network off. Each is a five-second check on the machine that will run the demo.
+- The app scores Hindi readings. Live readings are capped at one minute; batch scoring transcribes and scores at most the first 45 seconds per clip. Uploads depend on the network, browser audio decoding and the speech provider.
+- Live Mic sends audio to your browser's speech service. A playback copy may stay in this tab until you start another check or close the tab.
+- Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.
+- Padho Bolke saves names and scores in this browser. Exports and prints can include class data. A CSV export escapes any cell that Excel would otherwise run as a formula.
+- The ASER level is an estimate. Tests using written transcripts do not establish accuracy for real children's voices, regional accents or noisy classrooms.

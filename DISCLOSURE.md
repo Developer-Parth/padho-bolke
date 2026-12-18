@@ -1,33 +1,21 @@
 # Disclosure
 
-Everything this project borrows, and what is generated rather than written by hand.
-Judges ask for this by name, so read it before the demo.
+## Code and assets
 
-## Code and libraries
-- No framework and no build step. index.html, app.js, content.js and styles.css are plain HTML, CSS and JavaScript, written for this project.
-- No third-party JavaScript libraries, no CDN scripts, no analytics, no trackers.
-- Fonts are served by Google Fonts (Noto Sans Devanagari, IBM Plex Sans). They are the only third-party requests the page makes.
+- Padho Bolke uses plain HTML, CSS and JavaScript with local fonts. There are no third-party scripts, analytics or trackers in the app.
+- The sample class uses fictional names, scores and reading records. Those are sample data, not reading results from real children.
+- The sample passages were written for this project. The project uses ASER-style reading categories but is not an official ASER assessment.
 
-## AI services
-- Browser speech recognition uses the browser's own Web Speech API. In Chrome this sends the microphone audio to Google's speech service. The app states this on the microphone panel. Nothing is recorded or stored by the app.
-- No other AI service is called at runtime. The app works with the network off: typed and tap modes are fully local, and the bundled demo clips run from fixed transcripts.
+## Audio and class data
 
-## AI-generated content
-- The three demo reading clips are synthetic Hindi audio, generated with a text-to-speech voice. They are not recordings of a child. The voice is disclosed on screen during the demo.
-- All student names in the sample class are invented (बच्चा 1, बच्चा 2, and so on). No real child's name, voice, photo or reading sample appears anywhere in the project or in its data.
+- Live Mic sends audio to your browser's speech service. A playback copy may stay in this tab until you start another check or close the tab.
+- Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.
+- Uploaded clips stay in the tab's queue until you select Score clips. The upload sends a mono WAV with a generic filename, not the name or ID typed in the app, the original filename, or the passage text. This does not remove identifying information a speaker may say in the recording. The app does not make promises about retention by speech service providers.
+- Padho Bolke saves names and scores in this browser. A class list imported from a CSV file is saved in this browser too; the file itself is read on the device and never uploaded. Exports and prints can include class data. Class records can include passage labels, assessment dates and words to practice. The raw transcript is not saved in class storage. The app does not ask students to create an account.
+- Type heard and Tap words work offline. Batch clips need an online app with a configured transcription server. Live Mic depends on the browser's speech service.
 
-## Data
-- Everything stays in the browser's own storage on the teacher's phone. There is no server, no account, no upload and no database.
-- The app asks for no personal data. A teacher can clear the whole class with one button.
+## Scoring limits
 
-## Text
-- The sample passages are written for this project. The ASER 2024 figure, the 55.2% figure and the 30:1 pupil-teacher ratio on the home page are quoted from ASER 2024 and RTE 2009 / NEP 2020 and are labelled on screen.
-
-## What is incomplete
-- Speech recognition depends on the browser and on a network connection; it is not the default path.
-- The ASER level is an estimate from one reading. It is shown as an estimate and the teacher confirms it.
-
-## How the level is decided
-- Words per minute and accuracy set the level, and the level is capped by how much of the passage the child actually read: under a quarter cannot be above letter level, under half cannot be above word level, and story level needs 85% of the passage read. The cap exists so a child who reads four words perfectly is never called a fluent reader, and a child who skips a sentence is never called fluent.
-
-- **Accuracy is of the words the child attempted**, not of the whole passage: a word never read is not counted as an error. How much of the passage that was is reported separately as coverage, and the coverage caps above stop a short read from reaching a fluent level.
+- Words per minute and accuracy guide an estimated ASER level. The share of the passage read caps the estimate: below 25% cannot be above letter, below 50% cannot be above word, and story needs at least 85%. The teacher should review the level before relying on it.
+- Accuracy counts the words attempted, not all words in the passage. Coverage is tracked separately. A long clip is scored from the first 45 seconds only.
+- The tests use written transcripts or synthetic fixtures. They do not establish speech recognition accuracy for children's voices, regional accents or noisy classrooms.
