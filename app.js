@@ -2428,6 +2428,13 @@
   }
 
   /* ---------- boot ---------- */
+  var buildNode = $("#build-marker");
+  if (buildNode) buildNode.textContent = "Build " + (window.PB_BUILD || "dev");
+  // Offline shell. Registration is best effort: if it fails, or the page is
+  // opened from a file, the app behaves exactly as it did without it.
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
+  }
   restoreMeta();
   restorePassage();
   seedClassIfEmpty();
