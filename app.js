@@ -12,6 +12,40 @@
   // One key per visible string. Hindi is the default; the passages, the ASER
   // level names, the student names and the stumble words never translate.
   var STRINGS = {
+    "capture.start": { hi: "रिकॉर्ड करें", en: "Record audio" },
+    "capture.stop": { hi: "रिकॉर्डिंग रोकें", en: "Stop recording" },
+    "capture.opening": { hi: "माइक खुल रहा है…", en: "Opening microphone…" },
+    "capture.finishing": { hi: "रिकॉर्डिंग तैयार हो रही है…", en: "Preparing recording…" },
+    "capture.elapsed": { hi: "{n} सेकंड रिकॉर्ड हुए", en: "Recorded: {n}s" },
+    "capture.denied": { hi: "माइक की अनुमति नहीं मिली। ब्राउज़र में अनुमति दें या फ़ाइल चुनें।", en: "Microphone access was denied. Allow it in your browser, or upload a file." },
+    "capture.failed": { hi: "रिकॉर्डिंग नहीं हो सकी। माइक जाँचें या फ़ाइल अपलोड करें।", en: "Could not record. Check your microphone or upload a file." },
+    "capture.unavailable": { hi: "इस पेज पर माइक से रिकॉर्डिंग उपलब्ध नहीं है। ऑनलाइन ऐप खोलें या ऑडियो फ़ाइल चुनें।", en: "Microphone recording is unavailable here. Open the online app or upload an audio file." },
+    "capture.full": { hi: "सूची में 30 क्लिप हैं। नई क्लिप जोड़ने से पहले कुछ हटाएँ।", en: "The list already has 30 clips. Remove one before adding more." },
+    "capture.wait": { hi: "पहले रिकॉर्डिंग, ZIP आयात या स्कोरिंग पूरी होने दें।", en: "Finish the recording, ZIP import, or scoring first." },
+    "capture.ready": { hi: "रिकॉर्डिंग जुड़ गई। सुनकर जाँचें और स्कोर करने से पहले बच्चे का नाम लिखें।", en: "Recording added. Play it back and enter the student name before scoring." },
+    "capture.empty": { hi: "कोई ऑडियो रिकॉर्ड नहीं हुआ। फिर कोशिश करें।", en: "No audio was recorded. Try again." },
+    "capture.tooBig": { hi: "रिकॉर्डिंग 25 MB से बड़ी है। छोटी क्लिप रिकॉर्ड करें।", en: "The recording exceeds 25 MB. Record a shorter clip." },
+    "capture.filename": { hi: "रिकॉर्ड की गई क्लिप", en: "Recorded clip" },
+    "capture.limit": { hi: "रिकॉर्डिंग 45 सेकंड पर अपने आप रुकेगी। स्कोर दबाने तक ऑडियो नहीं भेजा जाएगा।", en: "Recording stops at 45 seconds. Audio is sent only when you score it." },
+    "zip.hint": { hi: "ZIP में हर क्लिप का नाम बच्चे के नाम पर रखें: ParthThukral.mp3 → Parth Thukral। स्कोर करने से पहले नाम जाँचें।", en: "Name each recording in the ZIP after the student: ParthThukral.mp3 → Parth Thukral. Check the names before scoring." },
+    "zip.loading": { hi: "{name} से क्लिप निकाली जा रही हैं…", en: "Opening recordings in {name}…" },
+    "zip.summary": { hi: "{added} क्लिप जुड़ीं, {skipped} अन्य फ़ाइलें छोड़ीं, {failed} क्लिप पढ़ी नहीं गईं, {overflow} सीमा के बाहर।", en: "{added} clips added; {skipped} other files skipped; {failed} unreadable clips; {overflow} over the limit." },
+    "zip.partialCompatibility": { hi: "{added} क्लिप जुड़ीं। यह ब्राउज़र {unavailable} कंप्रेस की गई क्लिप नहीं खोल सका। ZIP खोलकर क्लिप अलग से अपलोड करें।", en: "{added} clips added. This browser could not open {unavailable} compressed clips. Unzip them and upload the audio files directly." },
+    "zip.zipTooBig": { hi: "ZIP 50 MB से बड़ी है। छोटी ZIP बनाएँ या क्लिप अलग से चुनें।", en: "The ZIP is over 50 MB. Split it or upload audio files directly." },
+    "zip.badZip": { hi: "ZIP नहीं खुली। उसे दोबारा बनाएँ या ऑडियो फ़ाइलें अलग से अपलोड करें।", en: "Could not open the ZIP. Recreate it or upload audio files directly." },
+    "zip.zipVariant": { hi: "इस तरह की ZIP नहीं खुलती। ZIP खोलकर ऑडियो फ़ाइलें अलग से अपलोड करें।", en: "This kind of ZIP is not supported. Unzip it and upload the audio files directly." },
+    "zip.zipEntries": { hi: "ZIP में 500 से ज़्यादा फ़ाइलें हैं। सिर्फ़ बच्चों की क्लिप वाली छोटी ZIP बनाएँ।", en: "The ZIP has more than 500 entries. Make a smaller ZIP of student recordings." },
+    "zip.oneAtATime": { hi: "एक बार में एक ही ZIP खुलती है। बाकी ZIP बाद में जोड़ें।", en: "Only one ZIP can be opened at a time. Add the others separately." },
+    "clip.unsupported_audio": { hi: "स्पीच सेवा यह ऑडियो नहीं पढ़ सकी। WAV या MP3 से कोशिश करें।", en: "The speech service could not decode this audio. Try WAV or MP3." },
+    "clip.viewResult": { hi: "नतीजा देखें", en: "View result" },
+    "clip.playFile": { hi: "{name} चलाएँ", en: "Play {name}" },
+    "clip.removeFile": { hi: "{name} इस सूची से हटाएँ", en: "Remove {name} from this list" },
+    "clip.studentNameFor": { hi: "{name} के लिए बच्चे का नाम या आईडी", en: "Student name or ID for {name}" },
+    "clip.studentName": { hi: "बच्चे का नाम या आईडी", en: "Student name or ID" },
+    "clip.decode": { hi: "फ़ाइल का ऑडियो पढ़ा नहीं जा सका। MP3 या PCM WAV से कोशिश करें।", en: "This file could not be decoded. Try an MP3 or PCM WAV file." },
+    "clip.noSamples": { hi: "क्लिप में ऑडियो नहीं है।", en: "This clip has no audio samples." },
+    "clip.browserAudio": { hi: "यह ब्राउज़र ऑडियो तैयार नहीं कर सकता। नया ब्राउज़र इस्तेमाल करें।", en: "This browser cannot prepare audio clips. Try a current browser." },
+    "setup.dropAria": { hi: "ऑडियो, ZIP, PDF या TXT फ़ाइलें जोड़ें", en: "Add audio, ZIP, PDF or TXT files" },
     "clip.unsupported_language": { hi: "स्पीच सेवा ने यह पठन भाषा स्वीकार नहीं की। सुना हुआ लिखें या शब्द दबाएँ।", en: "The speech service did not accept this reading language. Use Type heard or Tap words." },
     "clip.quota_exceeded": { hi: "स्पीच सेवा की ऑडियो सीमा पूरी हो गई है। अभी सुना हुआ लिखें या शब्द दबाएँ।", en: "The speech service has reached its audio quota. For now, use Type heard or Tap words." },
     "clip.rate_limited": { hi: "अभी बहुत सारी क्लिप भेजी गई हैं। थोड़ी देर बाद फिर कोशिश करें।", en: "Too many clips were submitted. Try again later." },
@@ -312,8 +346,8 @@
     "setup.clipPrivacy": { hi: "क्लिप स्कोर करने पर हर क्लिप के पहले 45 सेकंड पढ़ो बोलके सर्वर से कल्पना तक जाते हैं। पढ़ो बोलके सर्वर पर क्लिप नहीं रखता। केवल वही ऑडियो अपलोड करें जिसे साझा करने की अनुमति हो।", en: "Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share." },
     "setup.crumb": { hi: "आकलन", en: "Assessments" },
     "setup.crumbNow": { hi: "तैयारी और बैच अपलोड", en: "Setup & Batch Upload" },
-    "setup.dropSub": { hi: "ऑडियो क्लिप, PDF या TXT · 30 क्लिप तक · हर एक 25 MB तक", en: "Audio clips, a PDF or a TXT · up to 30 clips · 25 MB each" },
-    "setup.dropTitle": { hi: "ऑडियो फ़ाइल यहाँ छोड़ें, या <span class=\"linkish\">फ़ाइल चुनें</span>", en: "Drop audio files here, or <span class=\"linkish\">browse files</span>" },
+    "setup.dropSub": { hi: "ऑडियो, ZIP, PDF या TXT · 30 क्लिप तक · हर क्लिप 25 MB तक", en: "Audio, ZIP, PDF or TXT · up to 30 clips · 25 MB per clip" },
+    "setup.dropTitle": { hi: "फ़ाइल यहाँ छोड़ें, या <span class=\"linkish\">फ़ाइल चुनें</span>", en: "Drop files here, or <span class=\"linkish\">browse files</span>" },
     "setup.liveMic": { hi: "लाइव माइक", en: "Use Live Mic" },
     "setup.quick": { hi: "तैयार अध्याय", en: "Quick chapter picks" },
     "setup.scoreClips": { hi: "क्लिप स्कोर करें", en: "Score clips" },
@@ -350,6 +384,9 @@
     mode: "voice",
     clips: [],
     batchRunning: false,
+    batchCapture: null,
+    zipLoading: false,
+    batchInputMessage: null,
     clearUndo: null,
     studentName: "",
     anonymized: true,
@@ -557,6 +594,7 @@
     $$("[data-i18n-aria]").forEach(function (node) {
       node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
     });
+    renderBatchCapture();
     var picker = document.getElementById("lang-select");
     if (picker) picker.value = state.lang;
     var dropSub = document.querySelector("#drop .drop-sub");
@@ -681,6 +719,7 @@
       if (run.recognition) { try { run.recognition.stop(); } catch (e) {} }
       stopRecording();
     }
+    if (state.view === "setup" && view !== "setup") stopBatchCapture();
     state.view = view;
     if (view === "remediation") state.insightLanguage = insightLanguage || null;
     if (view === "setup" && !state.batchRunning) switchSamplePassage();
@@ -808,7 +847,7 @@
       var controls = el("div", "clip-controls");
       if (c.status === "done") {
         controls.appendChild(el("span", "clip-student", c.result.name));
-        var result = el("button", "btn clip-result", "View result");
+        var result = el("button", "btn clip-result", t("clip.viewResult"));
         result.type = "button";
         result.addEventListener("click", function () {
           state.result = c.result;
@@ -818,8 +857,8 @@
       } else {
         var input = el("input", "text-input clip-input");
         input.type = "text";
-        input.placeholder = "Student name or ID";
-        input.setAttribute("aria-label", "Student name or ID for " + c.name);
+        input.placeholder = t("clip.studentName");
+        input.setAttribute("aria-label", t("clip.studentNameFor", { name: c.name }));
         input.autocomplete = "off";
         input.maxLength = 80;
         input.value = c.student;
@@ -833,12 +872,12 @@
       }
       var play = el("button", "clip-x", "▶");
       play.type = "button";
-      play.setAttribute("aria-label", "Play " + c.name);
+      play.setAttribute("aria-label", t("clip.playFile", { name: c.name }));
       play.addEventListener("click", function () { playClip(c); });
       controls.appendChild(play);
       var remove = el("button", "clip-x", "×");
       remove.type = "button";
-      remove.setAttribute("aria-label", "Remove " + c.name + " from this list");
+      remove.setAttribute("aria-label", t("clip.removeFile", { name: c.name }));
       remove.disabled = state.batchRunning;
       remove.addEventListener("click", function () {
         if (state.audioEl && state.audioEl.src === c.url) {
@@ -867,7 +906,8 @@
     var pending = state.clips.filter(function (c) { return c.status === "queued" || c.status === "failed"; });
     var button = $("#btn-score-clips");
     $("#batch-actions").hidden = !state.clips.length;
-    button.disabled = state.batchRunning || !pending.length || !countWords($("#passage-text").value);
+    button.disabled = state.batchRunning || !!state.batchCapture || !!state.zipLoading || !pending.length || !countWords($("#passage-text").value);
+    renderBatchCapture();
     button.textContent = state.batchRunning ? t("clip.scoring") : pending.length ? t(pending.length === 1 ? "clip.scoreOne" : "clip.scoreMany", { n: pending.length }) : t("setup.scoreClips");
   }
 
@@ -885,7 +925,7 @@
   // the extraction. app.js only decides where the text goes and what to say when
   // there is none. Everything this adds to the page is created here, so the
   // markup in index.html does not have to know about it.
-  var DOC_ACCEPT = "audio/*,.pdf,.txt,text/plain,application/pdf";
+  var DOC_ACCEPT = "audio/*,.mp3,.m4a,.wav,.ogg,.webm,.zip,application/zip,.pdf,.txt,text/plain,application/pdf";
 
   // The skin owns styles.css, so the few rules this pass needs are injected
   // here and can be moved into the sheet later. Three things only: tabular
@@ -938,7 +978,8 @@
     node.className = "notice";
     node.setAttribute("role", "status");
     node.hidden = true;
-    drop.parentNode.insertBefore(node, drop.nextSibling);
+    var anchor = drop.parentNode.classList.contains("batch-inputs") ? drop.parentNode : drop;
+    anchor.parentNode.insertBefore(node, anchor.nextSibling);
     return node;
   }
 
@@ -1018,51 +1059,178 @@
     }
   }
 
-  function addFiles(files) {
-    if (state.batchRunning) { toast(t("toast.waitBatch")); return; }
+  function enqueueClip(file, student, duration) {
+    if (state.clips.length >= MAX_CLIPS || !file.size || file.size > MAX_CLIP_BYTES) return false;
+    var clip = { name: file.name, url: URL.createObjectURL(file), dur: duration || 0, file: file, student: student || "", status: "queued" };
+    state.clips.push(clip);
+    var probe = new Audio(clip.url);
+    probe.preload = "metadata";
+    probe.addEventListener("loadedmetadata", function () {
+      if (isFinite(probe.duration) && probe.duration > 0) clip.dur = probe.duration;
+      if (clip.durationNode && clip.dur) clip.durationNode.textContent = formatClock(clip.dur);
+    }, { once: true });
+    return true;
+  }
+
+  function setBatchInputMessage(key, vars) {
+    state.batchInputMessage = key ? { key: key, vars: vars } : null;
+    renderBatchCapture();
+  }
+
+  function renderBatchCapture() {
+    var button = $("#btn-record-clip");
+    if (!button) return;
+    var session = state.batchCapture;
+    button.textContent = t(session && session.phase === "recording" ? "capture.stop" : session && session.phase === "requesting" ? "capture.opening" : session && session.phase === "stopping" ? "capture.finishing" : "capture.start");
+    button.disabled = !!(state.batchRunning || state.zipLoading || session && session.phase !== "recording");
+    var elapsed = $("#record-clip-time");
+    elapsed.hidden = !session || session.phase === "requesting";
+    if (!elapsed.hidden) elapsed.textContent = t("capture.elapsed", { n: session.elapsed || 0 });
+    var note = $("#batch-input-note");
+    note.hidden = !state.batchInputMessage;
+    note.textContent = state.batchInputMessage ? t(state.batchInputMessage.key, state.batchInputMessage.vars) : "";
+  }
+
+  function cleanCapture(session) {
+    clearTimeout(session.timeout);
+    if (session.frame) cancelAnimationFrame(session.frame);
+    if (session.stream) session.stream.getTracks().forEach(function (track) { track.stop(); });
+    if (state.batchCapture === session) state.batchCapture = null;
+    updateBatchButton();
+  }
+
+  function stopBatchCapture() {
+    var session = state.batchCapture;
+    if (!session) return;
+    if (session.phase === "requesting") { cleanCapture(session); return; }
+    if (session.phase !== "recording") return;
+    session.phase = "stopping";
+    clearTimeout(session.timeout);
+    if (session.frame) cancelAnimationFrame(session.frame);
+    session.duration = Math.min(CLIP_SECONDS, Math.max(0, (performance.now() - session.started) / 1000));
+    session.elapsed = Math.floor(session.duration);
+    renderBatchCapture();
+    try { session.recorder.stop(); }
+    catch (_) { cleanCapture(session); setBatchInputMessage("capture.failed"); }
+  }
+
+  async function toggleBatchCapture() {
+    if (state.batchCapture) { stopBatchCapture(); return; }
+    if (state.batchRunning || state.zipLoading) return;
+    if (state.clips.length >= MAX_CLIPS) { setBatchInputMessage("capture.full"); return; }
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof MediaRecorder !== "function") {
+      setBatchInputMessage("capture.unavailable"); return;
+    }
+    if (state.audioEl) state.audioEl.pause();
+    var session = { phase: "requesting", chunks: [], bytes: 0, elapsed: 0 };
+    state.batchCapture = session;
+    setBatchInputMessage(null);
+    updateBatchButton();
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (state.batchCapture !== session || state.view !== "setup" || document.hidden) {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+        if (state.batchCapture === session) cleanCapture(session);
+        return;
+      }
+      session.stream = stream;
+      var type = typeof MediaRecorder.isTypeSupported === "function" && ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(function (mime) { return MediaRecorder.isTypeSupported(mime); });
+      var recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+      session.recorder = recorder;
+      recorder.ondataavailable = function (event) {
+        if (state.batchCapture !== session || !event.data || !event.data.size) return;
+        session.bytes += event.data.size;
+        if (session.bytes > MAX_CLIP_BYTES) { session.tooBig = true; stopBatchCapture(); return; }
+        session.chunks.push(event.data);
+      };
+      recorder.onerror = function () { cleanCapture(session); setBatchInputMessage("capture.failed"); };
+      recorder.onstop = function () {
+        if (state.batchCapture !== session) return;
+        var mime = recorder.mimeType || session.chunks[0] && session.chunks[0].type || "";
+        var ext = /mp4|aac/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : /wav/.test(mime) ? "wav" : "webm";
+        cleanCapture(session);
+        if (session.tooBig) { setBatchInputMessage("capture.tooBig"); return; }
+        var file = new File(session.chunks, t("capture.filename") + "." + ext, { type: mime });
+        if (!enqueueClip(file, "", session.duration)) { setBatchInputMessage("capture.empty"); return; }
+        renderClipList();
+        setBatchInputMessage("capture.ready");
+      };
+      recorder.start(1000);
+      session.started = performance.now();
+      session.phase = "recording";
+      session.timeout = setTimeout(stopBatchCapture, CLIP_SECONDS * 1000);
+      function frame(time) {
+        if (state.batchCapture !== session || session.phase !== "recording") return;
+        var current = Math.min(CLIP_SECONDS, Math.max(0, Math.floor((time - session.started) / 1000)));
+        if (session.elapsed !== current) { session.elapsed = current; renderBatchCapture(); }
+        session.frame = requestAnimationFrame(frame);
+      }
+      session.frame = requestAnimationFrame(frame);
+      renderBatchCapture();
+    } catch (err) {
+      if (state.batchCapture !== session) return;
+      cleanCapture(session);
+      setBatchInputMessage(err && (/NotAllowed|PermissionDenied|SecurityError/).test(err.name) ? "capture.denied" : "capture.failed");
+    }
+  }
+
+  async function importAudioZip(file) {
+    if (!window.PBAudioZip) { setBatchInputMessage("zip.badZip"); return; }
+    if (state.clips.length >= MAX_CLIPS) { setBatchInputMessage("capture.full"); return; }
+    state.zipLoading = true;
+    setBatchInputMessage("zip.loading", { name: file.name });
+    updateBatchButton();
+    try {
+      var result = await window.PBAudioZip.read(file, MAX_CLIPS - state.clips.length);
+      result.items.forEach(function (item) { enqueueClip(item.file, item.student); });
+      var stats = { added: result.items.length, skipped: result.skipped, failed: result.failed, overflow: result.overflow, unavailable: result.needsDeflate };
+      setBatchInputMessage(result.needsDeflate ? "zip.partialCompatibility" : "zip.summary", stats);
+    } catch (err) {
+      var key = "zip." + (err && err.code);
+      setBatchInputMessage(hasOwn(STRINGS, key) ? key : "zip.badZip");
+    } finally {
+      state.zipLoading = false;
+      renderClipList();
+    }
+  }
+
+  async function addFiles(files) {
+    if (state.batchRunning || state.batchCapture || state.zipLoading) { toast(t("capture.wait")); return; }
     var list = Array.prototype.slice.call(files || []);
+    var archives = list.filter(function (f) { return /\.zip$/i.test(f.name); });
+    list = list.filter(function (f) { return archives.indexOf(f) < 0; });
     var documents = list.filter(isDocumentFile);
     if (documents.length) {
-      // One passage at a time: the first document wins and the rest are named,
-      // because silently picking one of three would be a guess.
       importPassageFromFile(documents[0]);
-      if (documents.length > 1) {
-        toast(t("toast.onePassage", { n: documents.length - 1 }));
-      }
+      if (documents.length > 1) toast(t("toast.onePassage", { n: documents.length - 1 }));
       list = list.filter(function (f) { return documents.indexOf(f) < 0; });
-      if (!list.length) return;
     }
     var added = 0, skipped = 0;
     list.forEach(function (f) {
-      if (state.clips.length >= MAX_CLIPS) { skipped++; return; }
-      if (!isAudioFile(f)) { skipped++; return; }
-      if (f.size > MAX_CLIP_BYTES) { skipped++; return; }
-      var clip = { name: f.name, url: URL.createObjectURL(f), dur: 0, file: f, student: "", status: "queued" };
-      state.clips.push(clip);
-      added++;
-      var probe = new Audio(clip.url);
-      probe.addEventListener("loadedmetadata", function () {
-        clip.dur = isFinite(probe.duration) ? probe.duration : 0;
-        if (clip.durationNode && clip.dur) clip.durationNode.textContent = formatClock(clip.dur);
-      }, { once: true });
+      if (isAudioFile(f) && enqueueClip(f, "")) added++;
+      else skipped++;
     });
     renderClipList();
     if (skipped) toast(t("toast.skippedFiles", { n: skipped }));
     else if (added) toast(t("toast.addedFiles", { n: added }));
+    if (archives.length) {
+      if (archives.length > 1) toast(t("zip.oneAtATime"));
+      await importAudioZip(archives[0]);
+    }
   }
 
   // 16 kHz mono PCM keeps even the base64 JSON version of a 45-second WAV below 2 MB.
   async function prepareClip(file) {
     var AudioContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!AudioContext) throw new Error("This browser cannot prepare audio clips. Try Chrome or Edge.");
+    if (!AudioContext) throw new Error(t("clip.browserAudio"));
     var audio;
     try {
       var context = new AudioContext(1, 1, CLIP_SAMPLE_RATE);
       audio = await context.decodeAudioData(await file.arrayBuffer());
     } catch (e) {
-      throw new Error("This file could not be decoded. Try an MP3 or PCM WAV file.");
+      throw new Error(t("clip.decode"));
     }
-    if (!audio.length) throw new Error("This clip has no audio samples.");
+    if (!audio.length) throw new Error(t("clip.noSamples"));
     var frames = Math.min(audio.length, CLIP_SECONDS * audio.sampleRate);
     var bytes = monoWav(audio, frames);
     var chars = [];
@@ -1163,7 +1331,7 @@
   }
 
   async function scoreBatch() {
-    if (state.batchRunning) return;
+    if (state.batchRunning || state.batchCapture || state.zipLoading) return;
     var clips = state.clips.filter(function (c) { return c.status === "queued" || c.status === "failed"; });
     if (!clips.length) return;
     var passage = state.passage;
@@ -2986,6 +3154,10 @@
   function wire() {
     $("#clip-privacy").textContent = t("setup.clipPrivacy");
     $("#btn-score-clips").addEventListener("click", scoreBatch);
+    var batchRecord = $("#btn-record-clip");
+    if (batchRecord) batchRecord.addEventListener("click", toggleBatchCapture);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stopBatchCapture(); });
+    window.addEventListener("pagehide", function () { if (state.batchCapture) cleanCapture(state.batchCapture); });
     $("#btn-undo-clear").addEventListener("click", undoClear);
     $("#btn-undo-import").addEventListener("click", undoImport);
     $("#sample-note-x").addEventListener("click", dismissSampleNote);

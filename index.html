@@ -97,12 +97,21 @@
         <p class="card-sub" data-i18n="setup.card2sub">Add one clip per check. Use the same passage for every clip in the batch.</p>
       </div>
 
-      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add audio files">
+      <div class="batch-inputs">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add audio, ZIP, PDF or TXT files" data-i18n-aria="setup.dropAria">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 16.5V5m0 0L7.5 9.5M12 5l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <p class="drop-title" data-i18n-html="setup.dropTitle">Drop audio files here, or <span class="linkish">browse files</span></p>
+        <p class="drop-title" data-i18n-html="setup.dropTitle">Drop files here, or <span class="linkish">browse files</span></p>
         <p class="drop-sub">MP3, WAV, M4A, OGG or WebM · up to 30 files · 25 MB each</p>
-        <input type="file" id="file-input" accept="audio/*" multiple hidden>
+        <input type="file" id="file-input" accept="audio/*,.zip,.pdf,.txt" multiple hidden>
       </div>
+      <div class="batch-recorder">
+        <button class="btn" id="btn-record-clip" type="button" aria-describedby="batch-record-limit" data-i18n="capture.start">Record audio</button>
+        <span class="muted batch-record-time" id="record-clip-time" aria-live="off" hidden></span>
+      </div>
+      </div>
+      <p class="card-sub" id="batch-record-limit" data-i18n="capture.limit">Recording stops at 45 seconds. Audio is sent only when you score it.</p>
+      <p class="card-sub" data-i18n="zip.hint">Name each recording in the ZIP after the student: ParthThukral.mp3 → Parth Thukral. Check the names before scoring.</p>
+      <p class="notice" id="batch-input-note" role="status" hidden></p>
 
       <p class="card-sub clip-privacy" id="clip-privacy" data-i18n="setup.clipPrivacy">Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.</p>
       <p class="card-sub" id="batch-note" data-i18n="setup.batchNote">Scoring a clip can take up to about a minute. Clips are scored one at a time.</p>
@@ -340,6 +349,7 @@
 <script src="build.js"></script>
 <script src="content.js"></script>
 <script src="motion.js"></script>
+<script src="audio-zip.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

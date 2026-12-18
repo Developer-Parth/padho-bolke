@@ -503,3 +503,12 @@ button,.btn,.mode-tab,select{white-space:nowrap}
   .col-title{min-width:0;white-space:normal;overflow:visible}
   .col-count,.print-share{white-space:nowrap;flex:0 0 auto}
 }
+
+/* Uploaded and directly recorded clips share the same review list. */
+.batch-inputs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.batch-inputs .drop{min-width:0}
+.batch-recorder{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.batch-recorder .btn{white-space:nowrap}
+.batch-record-time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#batch-record-limit{margin-top:8px}
+@media(max-width:420px){.batch-inputs{gap:8px}.batch-recorder .btn{font-size:12px;padding-inline:8px}}

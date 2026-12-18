@@ -10,7 +10,7 @@
 // This route spends a metered provider quota, so it is closed by default:
 //   - only POST, only same-origin, only application/json
 //   - a hard cap on the request body and on the decoded clip
-//   - the clip must actually be a WAV, not just any base64 string
+//   - the clip must have a recognized audio signature, not just any base64 string
 //   - a per-client request throttle, which fails closed with 429
 //   - the client's mime type and filename are ignored, never forwarded
 
@@ -109,9 +109,60 @@ async function readJsonBody(req) {
   return JSON.parse(raw);
 }
 
-function isWav(buffer) {
-  if (buffer.length < 44) return false;
-  return buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WAVE";
+// The WAV path used by the browser stays unchanged. For direct uploads infer
+// the canonical extension and MIME from audio signatures, never request labels.
+function detectAudio(buffer) {
+  const n = buffer.length;
+  const has = (offset, text) => offset >= 0 && offset + text.length <= n &&
+    buffer.toString('latin1', offset, offset + text.length) === text;
+  if (n >= 44 && has(0, 'RIFF') && has(8, 'WAVE')) return { extension: 'wav', type: 'audio/wav' };
+
+  if (n >= 29 && has(0, 'OggS') && buffer[4] === 0 && (buffer[5] & 2)) {
+    const packet = 27 + buffer[26];
+    if (has(packet, 'OpusHead') || has(packet, '\x01vorbis') || has(packet, 'Speex   ') || has(packet, '\x7fFLAC')) {
+      return { extension: 'ogg', type: 'audio/ogg' };
+    }
+  }
+
+  // Verify a real ISO media header and an audio handler; generic MP4 video
+  // with a ftyp box alone is not evidence of audio.
+  if (n >= 16 && has(4, 'ftyp')) {
+    const boxSize = buffer.readUInt32BE(0);
+    if (boxSize >= 16 && boxSize <= n) {
+      const audioHandler = Buffer.from('hdlr\x00\x00\x00\x00\x00\x00\x00\x00soun', 'latin1');
+      if (buffer.indexOf(audioHandler, boxSize) >= 0) return { extension: 'm4a', type: 'audio/mp4' };
+    }
+  }
+
+  if (n >= 20 && buffer.readUInt32BE(0) === 0x1a45dfa3) {
+    const header = buffer.subarray(0, 128);
+    // EBML DocType ID 0x4282, four-byte value 'webm'. Audio codec IDs live
+    // in Tracks near the beginning of a MediaRecorder WebM.
+    if (header.includes(Buffer.from([0x42, 0x82, 0x84, 0x77, 0x65, 0x62, 0x6d])) &&
+        /A_(OPUS|VORBIS)/.test(buffer.toString('latin1', 0, Math.min(n, 65536)))) {
+      return { extension: 'webm', type: 'audio/webm' };
+    }
+  }
+
+  let frame = 0;
+  if (n >= 10 && has(0, 'ID3') && [2, 3, 4].includes(buffer[3]) && buffer.subarray(6, 10).every(byte => byte < 128)) {
+    frame = 10 + (buffer[6] << 21) + (buffer[7] << 14) + (buffer[8] << 7) + buffer[9];
+    if (buffer[3] === 4 && buffer[5] & 0x10) frame += 10;
+  }
+  if (frame + 4 <= n && buffer[frame] === 0xff && (buffer[frame + 1] & 0xe0) === 0xe0) {
+    const version = (buffer[frame + 1] >> 3) & 3;
+    const layer = (buffer[frame + 1] >> 1) & 3;
+    const bitrate = buffer[frame + 2] >> 4;
+    const sample = (buffer[frame + 2] >> 2) & 3;
+    if (version !== 1 && layer === 1 && bitrate > 0 && bitrate < 15 && sample < 3) {
+      const kbps = (version === 3 ? [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320] :
+        [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160])[bitrate];
+      const hz = [44100,48000,32000][sample] / (version === 3 ? 1 : version === 2 ? 2 : 4);
+      const bytes = Math.floor((version === 3 ? 144000 : 72000) * kbps / hz) + ((buffer[frame + 2] >> 1) & 1);
+      if (frame + bytes <= n) return { extension: 'mp3', type: 'audio/mpeg' };
+    }
+  }
+  return null;
 }
 
 module.exports = async function handler(req, res) {
@@ -177,9 +228,8 @@ module.exports = async function handler(req, res) {
   if (buffer.length > MAX_AUDIO_BYTES) {
     return fail(res, 413, "too_large", "That clip is larger than this route accepts. Send 45 seconds or less.");
   }
-  if (!isWav(buffer)) {
-    return fail(res, 400, "bad_audio", "The clip was not a WAV file.");
-  }
+  const audio = detectAudio(buffer);
+  if (!audio) return fail(res, 400, "bad_audio", "That clip did not match WAV, MP3, M4A, OGG or WebM audio.");
 
   const seconds = Number(body.seconds);
   if (body.seconds != null && (!isFinite(seconds) || seconds < 0 || seconds > MAX_SECONDS + 0.5)) {
@@ -189,7 +239,7 @@ module.exports = async function handler(req, res) {
 
   const language = body.language === "en" ? "en" : "hi";
   const form = new FormData();
-  form.append(AUDIO_FIELD, new Blob([buffer], { type: "audio/wav" }), "clip.wav");
+  form.append(AUDIO_FIELD, new Blob([buffer], { type: audio.type }), "clip." + audio.extension);
   form.append("language", language);
 
   const controller = new AbortController();
@@ -219,6 +269,7 @@ module.exports = async function handler(req, res) {
 
   if (!upstream.ok) {
     const providerCode = payload && payload.error && payload.error.code;
+    if (upstream.status === 415) return fail(res, 415, "unsupported_audio", "The speech service could not decode this audio. Try WAV or MP3.");
     if (upstream.status === 422 && providerCode === "unsupported_language") {
       return fail(res, 422, "unsupported_language", "The speech service did not accept this assessment language.");
     }
