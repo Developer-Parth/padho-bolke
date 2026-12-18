@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,7 +56,7 @@
 
 <main id="main">
 
-  <section class="view" id="view-setup">
+  <section class="view is-on" id="view-setup">
     <div class="crumbs"><span>Assessments</span><span class="crumb-sep">/</span><span class="crumb-now">Setup &amp; Batch Upload</span></div>
     <h1 class="page-title">Setup &amp; Batch Upload</h1>
     <p class="page-sub">Prepare a reading passage and start an oral reading assessment.</p>
@@ -66,7 +66,7 @@
         <h2 class="card-title">1. Paste or pick a Hindi textbook passage</h2>
         <p class="card-sub">The passage the student reads aloud, or a ready chapter.</p>
       </div>
-      <textarea id="passage-text" class="passage-input" rows="4" placeholder="Paste or type a Hindi passage…"></textarea>
+      <textarea id="passage-text" class="passage-input" rows="4" lang="hi" aria-label="Hindi passage to read aloud" placeholder="Paste or type a Hindi passage…"></textarea>
       <div class="passage-meta">
         <span class="count-chip" id="passage-count">0 words</span>
         <span class="count-chip" id="passage-time">Reading time ~0:00</span>
@@ -88,7 +88,7 @@
         <input type="file" id="file-input" accept="audio/*" multiple hidden>
       </div>
 
-      <p class="card-sub clip-privacy" id="clip-privacy"></p>
+      <p class="card-sub clip-privacy" id="clip-privacy">Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.</p>
       <p class="card-sub" id="batch-note">Scoring a clip can take up to about a minute. Clips are scored one at a time.</p>
       <ul class="clip-list" id="clip-list"></ul>
       <div class="batch-actions" id="batch-actions" hidden>
@@ -128,9 +128,9 @@
 
     <section class="card">
       <div class="mode-tabs" role="tablist" aria-label="Scoring mode">
-        <button class="mode-tab is-on" type="button" data-mode="voice" role="tab">Live Mic</button>
-        <button class="mode-tab" type="button" data-mode="typed" role="tab">Type heard</button>
-        <button class="mode-tab" type="button" data-mode="tap" role="tab">Tap words</button>
+        <button class="mode-tab is-on" id="tab-voice" type="button" data-mode="voice" role="tab" aria-selected="true" aria-controls="block-voice" tabindex="0">Live Mic</button>
+        <button class="mode-tab" id="tab-typed" type="button" data-mode="typed" role="tab" aria-selected="false" aria-controls="block-typed" tabindex="-1">Type heard</button>
+        <button class="mode-tab" id="tab-tap" type="button" data-mode="tap" role="tab" aria-selected="false" aria-controls="block-tap" tabindex="-1">Tap words</button>
       </div>
       <div class="passage-head">
         <span class="label" id="passage-title">Passage</span>
@@ -138,15 +138,15 @@
       </div>
       <div class="passage" id="passage" lang="hi"></div>
 
-      <div class="mode-block" id="block-voice">
+      <div class="mode-block" id="block-voice" role="tabpanel" aria-labelledby="tab-voice">
         <div class="mic-row"><span class="mic-dot" id="mic-state">Mic off</span><span class="muted" id="mic-note"></span></div>
         <p class="notice" id="mic-error" role="alert" hidden><strong>Live Mic couldn't pick up a reading. No score was saved.</strong> Check microphone permission first, then your internet connection, then whether your microphone is connected and selected. To continue offline, choose Type heard or Tap words above.</p>
       </div>
-      <div class="mode-block" id="block-typed" hidden>
-        <textarea id="typed-input" class="passage-input" rows="3" placeholder="Type the Hindi words you heard…"></textarea>
+      <div class="mode-block" id="block-typed" role="tabpanel" aria-labelledby="tab-typed" hidden>
+        <textarea id="typed-input" class="passage-input" rows="3" lang="hi" aria-label="Hindi words the child read" placeholder="Type the Hindi words you heard…"></textarea>
         <p class="count-chip" id="typed-count">0 words typed</p>
       </div>
-      <div class="mode-block" id="block-tap" hidden>
+      <div class="mode-block" id="block-tap" role="tabpanel" aria-labelledby="tab-tap" hidden>
         <p class="card-sub">Tap each word the child read correctly. Tap again to undo.</p>
         <p class="count-chip" id="tap-count">0 words tapped</p>
       </div>
@@ -215,6 +215,7 @@
       <div>
         <h1 class="page-title">Class Groups &amp; Anonymized Roster</h1>
         <p class="page-sub" id="roster-sub">Class 5A · Hindi</p>
+        <p class="print-meta" id="print-date"></p>
       </div>
       <div class="stack stack-wide" id="roster-stack"></div>
       <div class="roster-actions">
@@ -243,6 +244,11 @@
       <button class="btn" id="btn-undo-import" type="button" hidden>Undo import</button>
       <button class="btn" id="btn-restore-samples" type="button" hidden>Restore 27 sample students</button>
     </div>
+    <div class="sample-note" id="sample-note" hidden>
+      <p class="sample-note-text" id="sample-note-text"></p>
+      <button class="sample-note-x" id="sample-note-x" type="button" aria-label="Dismiss this note">×</button>
+    </div>
+
     <div class="kanban" id="kanban"></div>
 
     <section class="card roster-pending" id="roster-pending" hidden>
@@ -257,14 +263,14 @@
 
   <section class="view" id="view-remediation">
     <div class="crumbs"><span>Remediation &amp; Action Plan</span><span class="crumb-sep">·</span><span class="crumb-now" id="rem-class">Class 5A · Hindi</span></div>
-    <h1 class="page-title">Tomorrow's 15-Min Remediation Plan</h1>
+    <h1 class="page-title">Tomorrow's 15-minute remediation plan</h1>
     <p class="page-sub" id="rem-sub">Targeted classroom interventions from the latest assessment.</p>
 
     <h2 class="section-title">Top 5 stumbled words across the class</h2>
     <p class="card-sub">Class-wide frequency and letter breakdown</p>
     <div class="word-cards" id="rem-words"></div>
 
-    <h2 class="section-title">Tomorrow's 15-min classroom plan</h2>
+    <h2 class="section-title">Tomorrow's 15-minute classroom plan</h2>
     <p class="card-sub">One drill per group, 15 minutes total.</p>
     <div class="plan-cards" id="rem-plans"></div>
 
@@ -281,7 +287,7 @@
 </main>
 
 <footer class="site-foot" id="site-foot">
-  <span>Padho Bolke · Type heard and Tap words work offline</span>
+  <span>Padho Bolke · Type heard and Tap words work without the server</span>
   <span id="foot-meta"></span>
 </footer>
 

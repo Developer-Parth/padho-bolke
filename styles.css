@@ -101,6 +101,8 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
 .passage-meta{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
 .count-chip{display:inline-block;font-size:11.5px;color:var(--ink-3);background:#F3F4F6;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* reserve the space the chapter chips fill, so the page does not jump on load */
+#chapter-chips{min-height:30px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
 .chip:hover{background:#F9FAFB}
 .chip.is-on{border-color:#BFDBFE;background:#EFF6FF;color:#1D4ED8;font-weight:600}
@@ -207,7 +209,10 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
 .player-note{font-size:12px;color:var(--ink-3);margin-top:10px}
 
 /* roster */
-.roster-head{display:grid;grid-template-columns:minmax(0,1fr) 260px auto;gap:20px;align-items:center;margin-bottom:16px}
+.roster-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "stack actions";gap:10px 20px;align-items:start;margin-bottom:16px}
+.roster-head>div:first-child{grid-area:title}
+.roster-head .stack-wide{grid-area:stack}
+.roster-actions{grid-area:actions;justify-self:end}
 .roster-actions{display:flex;gap:8px;align-items:center}
 .roster-recovery{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:12px;background:#fff}
 .roster-recovery p{flex:1 0 100%}
@@ -315,7 +320,8 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
 
 @media (max-width:1080px){
   .result-grid{grid-template-columns:minmax(0,1fr)}
-  .roster-head{grid-template-columns:minmax(0,1fr);gap:12px}
+  .roster-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "stack" "actions";gap:12px}
+  .roster-actions{justify-self:start}
   .roster-head .page-title{font-size:20px}
   .word-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plan-cards{grid-template-columns:minmax(0,1fr)}
@@ -348,6 +354,7 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
   .roster-controls{flex-direction:column;align-items:stretch;gap:10px}
   .search{min-width:0;width:100%}
   .word-cards{grid-template-columns:minmax(0,1fr)}
+  #chapter-chips{min-height:106px}
   .card-actions{flex-direction:column;align-items:stretch}
   .actions-right{margin-left:0;justify-content:flex-end}
   .site-foot{flex-direction:column;padding:16px 14px 30px}
@@ -365,7 +372,10 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
   .topbar,.site-foot,.toast,.skip,.roster-controls,.roster-actions,.roster-recovery,.student-delete,.student-history,.roster-pending,.sheet,.view:not(#view-roster){display:none!important}
   main{max-width:none;padding:0;margin:0}
   #view-roster{display:block!important}
-  .roster-head{display:block;margin:0 0 4mm;border-bottom:1.5px solid #111;padding-bottom:2mm}
+  .roster-head{display:block;margin:0 0 3mm;border-bottom:1.5px solid #111;padding-bottom:1.5mm}
+  .print-meta{display:block!important;font-size:8.5pt;margin:0 0 1mm}
+  .col-sub{display:none!important}
+  .sample-note{display:none!important}
   .roster-head .page-title{font-size:14pt;margin:0}
   .roster-head .page-sub{font-size:9pt;margin:1mm 0 2mm}
   .stack-wide{max-width:120mm;margin:0 0 2mm}
@@ -395,3 +405,27 @@ main{max-width:1440px;margin:0 auto;padding:22px 28px 48px}
   .figure:nth-child(2) strong{animation-delay:.05s}
   .figure:nth-child(3) strong{animation-delay:.1s}
 }
+
+/* print-only line in the group sheet header */
+.print-meta{display:none;font-size:12px;color:var(--ink-3)}
+
+/* first run: the class on screen is a sample */
+.sample-note{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-left:3px solid #BFDBFE;background:#F8FBFF;border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:12px}
+.sample-note-text{font-size:12.5px;color:var(--ink-2);line-height:1.5;flex:1}
+.sample-note-x{background:none;border:0;color:var(--ink-4);font-size:16px;line-height:1;padding:2px 6px;border-radius:6px;cursor:pointer;flex:0 0 auto}
+.sample-note-x:hover{color:var(--ink);background:#EFF2F6}
+
+/* per-student history reads as a list of checks */
+.hist-list{list-style:none;margin:0;padding:0}
+
+/* contrast: these four chips sat at 4.39:1 on their grey background */
+.count-chip,.student-level,.tag-chip,.meta-chip{color:#4B5563}
+
+/* keyboard focus: visible on every control, not the browser's hairline */
+:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+.btn:focus-visible,.chip:focus-visible,.navlink:focus-visible,.icon-btn:focus-visible,.teacher-chip:focus-visible,
+.mode-tab:focus-visible,.student-history:focus-visible,.student-delete:focus-visible,.pending-name:focus-visible,
+.pending-x:focus-visible,.sample-note-x:focus-visible,.sheet-x:focus-visible,.clip-x:focus-visible,
+.group-card:focus-visible,.brand:focus-visible,.play-btn:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+.text-input:focus-visible,.passage-input:focus-visible,select:focus-visible{outline:2px solid #1D4ED8;outline-offset:1px}
+.drop:focus-visible{outline:2px solid #1D4ED8;outline-offset:3px}

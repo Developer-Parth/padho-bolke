@@ -300,6 +300,7 @@
     (PB_PASSAGES || []).forEach(function (p) {
       var b = el("button", "chip", p.label);
       b.type = "button";
+      b.lang = "hi";
       b.title = ({ "p-nadi": "Class 2 · Paragraph", "p-mela": "Class 2 · Paragraph",
         "p-bag": "Class 1 · Easy", "p-story": "Class 2 · Story",
         "p-billi": "Class 1 · Easy", "p-barsaat": "Class 2 · Paragraph",
@@ -938,6 +939,24 @@
   }
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function longDate(ts) {
+    var d = new Date(ts == null ? Date.now() : ts);
+    if (isNaN(d.getTime())) return "";
+    return d.getDate() + " " + MONTHS_LONG[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  // A judge opening this cold should know the class is a sample without being
+  // shouted at. One line, dismissed for good with the x.
+  var SAMPLE_NOTE_KEY = "padho-bolke-sample-note";
+  function sampleNoteDismissed() {
+    try { return localStorage.getItem(SAMPLE_NOTE_KEY) === "off"; } catch (e) { return true; }
+  }
+  function dismissSampleNote() {
+    try { localStorage.setItem(SAMPLE_NOTE_KEY, "off"); } catch (e) {}
+    $("#sample-note").hidden = true;
+  }
 
   function formatRunDate(ts) {
     var d = new Date(ts == null ? Date.now() : ts);

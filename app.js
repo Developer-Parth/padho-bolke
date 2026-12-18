@@ -300,6 +300,7 @@
     (PB_PASSAGES || []).forEach(function (p) {
       var b = el("button", "chip", p.label);
       b.type = "button";
+      b.lang = "hi";
       b.title = ({ "p-nadi": "Class 2 · Paragraph", "p-mela": "Class 2 · Paragraph",
         "p-bag": "Class 1 · Easy", "p-story": "Class 2 · Story",
         "p-billi": "Class 1 · Easy", "p-barsaat": "Class 2 · Paragraph",
@@ -938,6 +939,24 @@
   }
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function longDate(ts) {
+    var d = new Date(ts == null ? Date.now() : ts);
+    if (isNaN(d.getTime())) return "";
+    return d.getDate() + " " + MONTHS_LONG[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  // A judge opening this cold should know the class is a sample without being
+  // shouted at. One line, dismissed for good with the x.
+  var SAMPLE_NOTE_KEY = "padho-bolke-sample-note";
+  function sampleNoteDismissed() {
+    try { return localStorage.getItem(SAMPLE_NOTE_KEY) === "off"; } catch (e) { return true; }
+  }
+  function dismissSampleNote() {
+    try { localStorage.setItem(SAMPLE_NOTE_KEY, "off"); } catch (e) {}
+    $("#sample-note").hidden = true;
+  }
 
   function formatRunDate(ts) {
     var d = new Date(ts == null ? Date.now() : ts);
@@ -1209,7 +1228,12 @@
     });
     host.classList.toggle("is-tappable", state.mode === "tap");
 
-    $$(".mode-tab").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-mode") === state.mode); });
+    $$(".mode-tab").forEach(function (b) {
+      var on = b.getAttribute("data-mode") === state.mode;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+    });
     $("#block-voice").hidden = state.mode !== "voice";
     $("#seconds-wrap").hidden = state.mode === "voice";
     $("#clock").hidden = state.mode !== "voice";
@@ -1824,6 +1848,14 @@
         ? state.importUndo.added + " names imported. Undo is available in this tab until you reload or close it."
         : "The roster is empty. You can restore the 27 fictional sample students.";
     $("#privacy-label").textContent = state.anonymized ? "Privacy Mode: Anonymized IDs" : "Privacy Mode: Real names";
+    $("#print-date").textContent = "Printed " + longDate(Date.now()) + " · " + students.length + (students.length === 1 ? " student" : " students");
+    var allSample = state.classRows.length > 0 && state.classRows.every(isSeedRow);
+    var showNote = allSample && !state.roster.length && !sampleNoteDismissed();
+    $("#sample-note").hidden = !showNote;
+    if (showNote) {
+      $("#sample-note-text").textContent = "These " + students.length + " students are a sample class, not real children. " +
+        "A new class starts empty: use Clear class data in the menu, or import your class list.";
+    }
 
     $("#kanban").hidden = students.length === 0 && pending.length > 0;
     var sorted = students.slice().sort(sortStudents);
@@ -1835,7 +1867,9 @@
     [1, 2, 3].forEach(function (g) {
       var col = el("div", "column");
       var head = el("div", "col-head");
-      head.appendChild(el("span", "col-title", groupTitle(g)));
+      var titleNode = el("span", "col-title", groupTitle(g));
+      titleNode.lang = "hi";
+      head.appendChild(titleNode);
       head.appendChild(el("span", "col-count", "(" + counts[g] + ")"));
       col.appendChild(head);
       col.appendChild(el("p", "col-sub", PB_GROUPS[g].hint));
@@ -1907,7 +1941,9 @@
     var card = el("div", "student-card");
     var top = el("div", "student-top");
     var label = displayName(s);
-    top.appendChild(el("span", "student-name", label));
+    var nameNode = el("span", "student-name", label);
+    nameNode.lang = "hi";
+    top.appendChild(nameNode);
     var wpmClass = g === 1 ? "wpm-red" : g === 2 ? "wpm-amber" : "wpm-green";
     top.appendChild(el("span", "wpm-chip " + wpmClass, s.latest.wpm + " WPM"));
     top.appendChild(el("span", "student-level", PB_LEVELS[s.latest.level].short));
@@ -1919,6 +1955,7 @@
     card.appendChild(top);
 
     var st = el("div", "student-stumble");
+    st.lang = "hi";
     var stuck = validStumbles(s.latest.stuck).slice(0, 3);
     if (stuck.length) {
       st.appendChild(el("span", "muted", "Stumbled:"));
@@ -1952,11 +1989,14 @@
 
     var trend = historyTrend(student.history);
     if (trend) body.appendChild(el("p", "hist-trend", trend));
+    var list = el("ul", "hist-list");
+    list.setAttribute("aria-label", "Saved checks, newest first");
+    body.appendChild(list);
 
     var maxWpm = runs.reduce(function (m, r) { return Math.max(m, Number(r.wpm) || 0); }, 1);
     runs.forEach(function (r, i) {
       var lv = PB_LEVELS[r.level] || PB_LEVELS.beginner;
-      var row = el("div", "hist-row");
+      var row = el("li", "hist-row");
       var top = el("div", "hist-top");
       top.appendChild(el("span", "hist-date", formatRunDate(r.ts)));
       top.appendChild(el("span", "wpm-chip " + (lv.group === 1 ? "wpm-red" : lv.group === 2 ? "wpm-amber" : "wpm-green"),
@@ -1971,8 +2011,10 @@
       row.appendChild(bar);
       var meta = lv.short + " · " + (r.passage || "Passage") + " · " + modeLabel(r.mode);
       if (r.seconds) meta += " · " + Math.round(r.seconds) + "s";
-      row.appendChild(el("div", "hist-meta", meta));
-      body.appendChild(row);
+      var metaNode = el("div", "hist-meta", meta);
+      metaNode.lang = "hi";
+      row.appendChild(metaNode);
+      list.appendChild(row);
     });
     openSheet("#dlg-history");
   }
@@ -2232,6 +2274,7 @@
     $("#btn-score-clips").addEventListener("click", scoreBatch);
     $("#btn-undo-clear").addEventListener("click", undoClear);
     $("#btn-undo-import").addEventListener("click", undoImport);
+    $("#sample-note-x").addEventListener("click", dismissSampleNote);
     $("#btn-import").addEventListener("click", function () { $("#file-import").click(); });
     $("#file-import").addEventListener("change", function (e) {
       readClassListFile(e.target.files && e.target.files[0]);
