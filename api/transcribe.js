@@ -1,7 +1,7 @@
 // Server route for speech-to-text. The provider key stays here, on the server.
 // POST /api/transcribe
 //   body: { audioBase64: string, seconds: number }   (Content-Type: application/json)
-//   200:  { text: string, provider: "kalpna", model: "kalpna-shruti-1" }
+//   200:  { text: string, provider: "kalpna" }
 //   4xx/5xx: { error: string, code: string }
 //
 // The browser never talks to the provider. It posts a short WAV clip here, this
@@ -15,15 +15,22 @@
 //   - the client's mime type and filename are ignored, never forwarded
 
 const PROVIDER_URL = "https://api.kalpna.ai/v1/speech/transcribe";
-const MODEL = "kalpna-shruti-1";
+// The provider takes the clip in a field called "audio" and selects the model
+// itself, so no model field is sent. Language is explicit: this app scores a
+// Hindi textbook passage read aloud, and the model does not detect language.
+const AUDIO_FIELD = "audio";
+const LANGUAGE = "hi";
 const MAX_SECONDS = 45;
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 const UPSTREAM_TIMEOUT_MS = 45000;
 const WINDOW_MS = 10 * 60 * 1000;
-const WINDOW_LIMIT = 20;
+// A whole class of 27 scored serially at 5-7 seconds a clip is about three
+// minutes, so the window has to hold a full class plus margin. This is a guard
+// against abuse, not a ration on a teacher doing the obvious thing.
+const WINDOW_LIMIT = 60;
 const HOUR_MS = 60 * 60 * 1000;
-const HOUR_LIMIT = 60;
+const HOUR_LIMIT = 200;
 const BASE64 = /^[A-Za-z0-9+/]+={0,2}$/;
 
 // Per-instance memory only. It stops a script that hammers one warm instance;
@@ -32,6 +39,11 @@ const hits = new Map();
 
 function fail(res, status, code, message) {
   res.status(status).json({ error: message, code: code });
+}
+
+// A provider message often ends in a full stop of its own; do not add a second.
+function withStop(message) {
+  return /[.!?]$/.test(message) ? message : message + ".";
 }
 
 function hostOf(value) {
@@ -177,8 +189,8 @@ module.exports = async function handler(req, res) {
   }
 
   const form = new FormData();
-  form.append("file", new Blob([buffer], { type: "audio/wav" }), "clip.wav");
-  form.append("model", MODEL);
+  form.append(AUDIO_FIELD, new Blob([buffer], { type: "audio/wav" }), "clip.wav");
+  form.append("language", LANGUAGE);
 
   const controller = new AbortController();
   const timer = setTimeout(function () { controller.abort(); }, UPSTREAM_TIMEOUT_MS);
@@ -208,7 +220,7 @@ module.exports = async function handler(req, res) {
   if (!upstream.ok) {
     const detail = (payload && (payload.error && (payload.error.message || payload.error) || payload.message)) || "";
     return fail(res, 502, "upstream_error",
-      "The speech service refused the request" + (detail ? ": " + String(detail).replace(/[\u0000-\u001f]+/g, " ").slice(0, 240) : " (HTTP " + upstream.status + ")") + ".");
+      withStop("The speech service refused the request" + (detail ? ": " + String(detail).replace(/[\u0000-\u001f]+/g, " ").slice(0, 240) : " (HTTP " + upstream.status + ")")));
   }
 
   const text = (payload && (payload.text || payload.transcript)) ||
@@ -219,5 +231,5 @@ module.exports = async function handler(req, res) {
       "The speech service answered but returned no transcript for this clip.");
   }
 
-  res.status(200).json({ text: String(text), provider: "kalpna", model: MODEL });
+  res.status(200).json({ text: String(text), provider: "kalpna" });
 };
