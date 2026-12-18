@@ -125,3 +125,10 @@ Batch scoring needs the existing `/api/transcribe` route and a server-side `KALP
 - Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.
 - Padho Bolke saves names and scores in this browser. Exports and prints can include class data. A CSV export escapes any cell that Excel would otherwise run as a formula.
 - The ASER level is an estimate. Tests using written transcripts do not establish accuracy for real children's voices, regional accents or noisy classrooms.
+
+## Run it locally
+
+    cd D:\PadhoBolke
+    node dev-server.mjs
+
+Then open http://127.0.0.1:8000/ for the landing page and http://127.0.0.1:8000/app/ for the app. Scoring needs KALPNA_API_KEY; the server reads .env.local first, then .env, so `npx vercel env pull .env.local` puts the key there without pasting it anywhere.
