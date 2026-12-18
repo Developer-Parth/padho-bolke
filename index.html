@@ -266,6 +266,8 @@ html.pl{overflow:hidden}
 
 .brand svg{width:22px;height:22px;flex:none;display:block;border-radius:6px}
 @media(max-width:900px){.brand svg{width:18px;height:18px}.bar .brand{gap:8px}}
+
+html.switching .word-slot{opacity:1!important}
 </style></head><body><div id="pre" aria-hidden="true"><div class="pl-word"><span style="--i:0;--sx:-44px;--sy:30px;--sr:-15deg">P</span><span style="--i:1;--sx:34px;--sy:-40px;--sr:11deg">A</span><span style="--i:2;--sx:-20px;--sy:22px;--sr:-8deg">D</span><span style="--i:3;--sx:48px;--sy:-16px;--sr:16deg">H</span><span style="--i:4;--sx:-12px;--sy:40px;--sr:-12deg">O</span><span class="sp"></span><span style="--i:6;--sx:30px;--sy:-34px;--sr:13deg">B</span><span style="--i:7;--sx:-38px;--sy:20px;--sr:-10deg">O</span><span style="--i:8;--sx:16px;--sy:-42px;--sr:8deg">L</span><span style="--i:9;--sx:-28px;--sy:26px;--sr:-14deg">K</span><span style="--i:10;--sx:42px;--sy:-20px;--sr:17deg">E</span></div></div><script>try{document.documentElement.classList.add("pl")}catch(e){}</script><header class="top"><div class="bar">
 <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.6" fill="#55db9c"/><rect x="4.6" y="5" width="14.8" height="3.2" rx="1.6" fill="#0c2018"/><rect x="4.6" y="10.4" width="7.6" height="3.2" rx="1.6" fill="#0c2018"/><circle cx="16" cy="12" r="2.2" fill="#fb4903"/><rect x="4.6" y="15.8" width="14.8" height="3.2" rx="1.6" fill="#0c2018"/></svg><span>Padho Bolke</span></a>
 <nav class="links" aria-label="Sections"><a href="#problem"><span lang="en">The problem</span><span lang="hi">समस्या</span></a><a href="#how"><span lang="en">How it works</span><span lang="hi">ऐसे चलता है</span></a><a href="#measures"><span lang="en">What it measures</span><span lang="hi">क्या मापता है</span></a><a href="#class"><span lang="en">For a class</span><span lang="hi">पूरी कक्षा</span></a></nav>
@@ -397,7 +399,16 @@ html.pl{overflow:hidden}
 let slot=null;
 const pickSlot=()=>{const all=[...document.querySelectorAll('.word-slot')];slot=all.find(el=>el.offsetParent!==null)||all[0];};
 const savedLang=(()=>{try{return localStorage.getItem('pb-lang')}catch(e){return null}})();const startLang=(savedLang==='hi'||savedLang==='en')?savedLang:'en';lang.value=startLang;document.documentElement.lang=startLang;
-lang.addEventListener('change',()=>{document.documentElement.lang=lang.value;try{localStorage.setItem('pb-lang',lang.value)}catch(e){};if(typeof rebuild==='function'){rebuild();render(2.8,reduced.matches?.66:undefined);}});
+lang.addEventListener('change',()=>{const v=lang.value;document.documentElement.lang=v;try{localStorage.setItem('pb-lang',v)}catch(e){}
+ const cv=document.querySelector('#cloud'),root=document.documentElement;let ok=false,done=false;
+ root.classList.add('switching');
+ const plain=()=>{document.querySelectorAll('.word-slot').forEach(el=>el.classList.remove('dropped'));};
+ const fail=()=>{if(cv)cv.hidden=true;plain();};
+ const go=()=>{if(done)return;done=true;try{ok=!!(window.pbLangRefresh&&window.pbLangRefresh());}catch(e){ok=false;}
+  if(ok&&cv){cv.hidden=false;cv.style.opacity='1';}else fail();root.classList.remove('switching');};
+ if(cv&&!cv.hidden){cv.style.transition='opacity .16s linear';cv.style.opacity='0';}
+ go();
+ if(!ok){requestAnimationFrame(()=>{try{go()}catch(e){}});setTimeout(()=>{if(!ok)fail();},300);}});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const gl=canvas.getContext('webgl',{alpha:true,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:true});
 function init(gl){
@@ -498,6 +509,7 @@ const state=()=>{const p=new Uint8Array(canvas.width*canvas.height*4);gl.readPix
  return {width:canvas.width,height:canvas.height,total:canvas.width*canvas.height,drawn,visible,fraction:+(visible/(canvas.width*canvas.height)).toFixed(4),
  box,boxFraction:box?+(visible/(box.w*box.h)).toFixed(4):0,points:total,rasterInk:rink,error:gl.getError(),renderer:gl.getParameter((gl.getExtension('WEBGL_debug_renderer_info')||{}).UNMASKED_RENDERER_WEBGL||gl.RENDERER)};};
 const update=()=>{rebuild();render(2.8,reduced.matches?.66:undefined);};
+window.pbLangRefresh=()=>{try{then=0;rebuild();render(0,0);return true}catch(e){return false}};
 new ResizeObserver(update).observe(field);
 reduced.addEventListener('change',()=>{if(reduced.matches)render(2.8,.66);else if(!isFixed)requestAnimationFrame(loop);});
 update();if(!reduced.matches)requestAnimationFrame(loop);
@@ -514,7 +526,7 @@ window.particleProof=(phase=.66)=>{isFixed=true;render(2.8,phase);return state()
 window.tuneGrain=(v,phase=.58)=>{grain=v;isFixed=true;render(2.8,phase);return state();};
 window.tuneDil=(d,phase=.58)=>{dilDesktop=d;dilMobile=d;rebuild();isFixed=true;render(2.8,phase);return state();};
 }
-(async()=>{try{if(!gl)throw Error('webgl unavailable');await document.fonts.load('800 104px Display','गाँव के पास नदी बहती है।');await document.fonts.load('800 104px Display','बहती');init(gl);}
+(async()=>{try{if(!gl)throw Error('webgl unavailable');await document.fonts.load('800 104px Display','गाँव के पास नदी बहती है।');await document.fonts.load('800 104px Figtree','flows past the village.');await document.fonts.load('800 104px Display','बहती');init(gl);}
 catch(e){document.documentElement.dataset.err=String(e&&e.stack||e);core.style.display='none';document.querySelectorAll('.word-slot').forEach(el=>el.classList.remove('dropped'));canvas.hidden=true;document.documentElement.dataset.webgl='unavailable';console.error(e);}})();
 
 /* motion (gsap) */
