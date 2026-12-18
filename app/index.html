@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padho Bolke — oral reading assessment</title>
+<meta name="theme-color" content="#ECF6F2">
+<meta name="description" content="Assess oral reading in Hindi or English: words per minute, an estimated reading level and the words a child stumbled on.">
+<link rel="canonical" href="https://padho-bolke.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padho Bolke">
+<meta property="og:url" content="https://padho-bolke.vercel.app/">
+<meta property="og:title" content="Padho Bolke | Hindi and English oral reading assessment">
+<meta property="og:description" content="Assess oral reading in Hindi or English: words per minute, an estimated reading level and the words a child stumbled on.">
+<meta property="og:image" content="https://padho-bolke.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padho Bolke, Hindi oral reading assessment">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Padho Bolke | Hindi and English oral reading assessment">
+<meta name="twitter:description" content="Assess oral reading in Hindi or English: words per minute, an estimated reading level and the words a child stumbled on.">
+<meta name="twitter:image" content="https://padho-bolke.vercel.app/og.png">
+<meta name="twitter:image:alt" content="Padho Bolke, Hindi oral reading assessment">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" id="brand" type="button"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="15" width="3" height="7" rx="1.5" fill="#1C5341"/><rect x="8" y="10" width="3" height="12" rx="1.5" fill="#1C5341"/><rect x="14" y="4" width="3" height="18" rx="1.5" fill="#1C5341"/><rect x="20" y="12" width="3" height="10" rx="1.5" fill="#3F7F64"/></svg><span>Padho Bolke</span></button>
+    <span class="topbar-sep" aria-hidden="true"></span>
+    <span class="class-chip" id="class-chip">Class 5A · English</span>
+    <span class="demo-badge" id="demo-badge" hidden><span class="demo-dot" aria-hidden="true"></span>Demo: synthetic audio</span>
+
+    <nav class="topnav" aria-label="Main">
+      <button class="navlink" id="nav-assessments" type="button" data-go="setup">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.assessments">Assessments</span>
+      </button>
+      <button class="navlink" id="nav-roster" type="button" data-go="roster">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.5 6.5a3 3 0 0 1 0 5.6M18 20c-.2-1.6-.7-2.9-1.5-3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.roster">Class Roster</span>
+      </button>
+      <button class="navlink" id="nav-insights" type="button" data-go="remediation">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M4 19.5V13M9.5 19.5V8M15 19.5v-9M20.5 19.5V5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.insights">Insights</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="btn-search" type="button" aria-label="Search students" data-i18n-aria="nav.search">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 15.6 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <button class="teacher-chip" id="btn-teacher" type="button" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar" aria-hidden="true">SS</span>
+        <span class="teacher-text"><strong>S. Sharma</strong><span data-i18n="teacher.role">Teacher</span></span>
+      </button>
+      <div class="menu" id="teacher-menu" role="menu" hidden>
+        <button class="menu-item" type="button" id="menu-import" role="menuitem" data-i18n="menu.import">Import class list</button>
+        <button class="menu-item" type="button" id="menu-csv" role="menuitem" data-i18n="menu.csv">Download class CSV</button>
+        <button class="menu-item" type="button" id="menu-print" role="menuitem" data-i18n="menu.print">Print class sheet</button>
+        <button class="menu-item" type="button" id="menu-demo" role="menuitem" data-i18n="menu.demo">Load demo class</button>
+        <button class="menu-item is-danger" type="button" id="menu-clear" role="menuitem" data-i18n="menu.clear">Clear class data</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="view is-on" id="view-setup">
+    <div class="crumbs"><span data-i18n="setup.crumb">Assessments</span><span class="crumb-sep">/</span><span class="crumb-now" data-i18n="setup.crumbNow">Setup &amp; Batch Upload</span></div>
+    <h1 class="page-title" data-i18n="setup.title">Setup &amp; Batch Upload</h1>
+    <p class="page-sub" data-i18n="setup.sub">Prepare a reading passage and start an oral reading assessment.</p>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="setup.card1">1. Paste or pick a reading passage</h2>
+        <p class="card-sub" data-i18n="setup.card1sub">The passage the student reads aloud, or a ready chapter.</p>
+      </div>
+      <textarea id="passage-text" class="passage-input" rows="4" lang="en" aria-label="Passage to read aloud" placeholder="Paste or type a passage…"></textarea>
+      <div class="passage-meta">
+        <span class="count-chip" id="passage-count">0 words</span>
+        <span class="count-chip" id="passage-time">Reading time ~0:00</span>
+      </div>
+      <p class="label" data-i18n="setup.quick">Quick chapter picks</p>
+      <div class="chips" id="chapter-chips"></div>
+      <p class="card-sub" data-i18n="assessment.sampleNote">These original practice passages are not official ASER materials.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="setup.card2">2. Add student audio clips</h2>
+        <p class="card-sub" data-i18n="setup.card2sub">Add one clip per check. Use the same passage for every clip in the batch.</p>
+      </div>
+
+      <div class="batch-inputs">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add audio, ZIP, PDF or TXT files" data-i18n-aria="setup.dropAria">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 16.5V5m0 0L7.5 9.5M12 5l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <p class="drop-title" data-i18n-html="setup.dropTitle">Drop files here, or <span class="linkish">browse files</span></p>
+        <p class="drop-sub">MP3, WAV, M4A, OGG or WebM · up to 30 files · 25 MB each</p>
+        <input type="file" id="file-input" accept="audio/*,.zip,.pdf,.txt" multiple hidden>
+      </div>
+      <div class="batch-recorder">
+        <button class="btn" id="btn-record-clip" type="button" aria-describedby="batch-record-limit" data-i18n="capture.start">Record audio</button>
+        <span class="muted batch-record-time" id="record-clip-time" aria-live="off" hidden></span>
+      </div>
+      </div>
+      <p class="card-sub" id="batch-record-limit" data-i18n="capture.limit">Recording stops at 45 seconds. Audio is sent only when you score it.</p>
+      <p class="card-sub" data-i18n="zip.hint">Name each recording in the ZIP after the student: ParthThukral.mp3 → Parth Thukral. Check the names before scoring.</p>
+      <p class="notice" id="batch-input-note" role="status" hidden></p>
+
+      <p class="card-sub clip-privacy" id="clip-privacy" data-i18n="setup.clipPrivacy">Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.</p>
+      <p class="card-sub" id="batch-note" data-i18n="setup.batchNote">Scoring a clip can take up to about a minute. Clips are scored one at a time.</p>
+      <ul class="clip-list" id="clip-list"></ul>
+      <section class="notice" id="batch-name-review" aria-labelledby="batch-name-review-title" hidden>
+        <strong id="batch-name-review-title" data-i18n="clip.nameReviewTitle">Review matching student names</strong>
+        <p data-i18n="clip.nameReviewHint">Keep a shared name only if the recordings are for the same student. If they are different students, edit their names in the list.</p>
+        <ul id="batch-name-review-list" aria-live="polite"></ul>
+        <div class="actions-right">
+          <button class="btn" id="batch-name-edit" type="button" data-i18n="clip.nameReviewEdit">Edit names</button>
+          <button class="btn btn-primary" id="batch-name-confirm" type="button" data-i18n="clip.nameReviewConfirm">Confirm names and score</button>
+        </div>
+      </section>
+      <div class="batch-actions" id="batch-actions" hidden>
+        <span class="muted" id="batch-progress" aria-live="polite"></span>
+        <button class="btn btn-primary" id="btn-score-clips" type="button" data-i18n="setup.scoreClips">Score clips</button>
+      </div>
+
+      <div class="card-actions">
+        <label class="field">
+          <span class="label" data-i18n="setup.studentLabel">Student reading now (without an upload)</span>
+          <input id="student-name" class="text-input" placeholder="Name or ID" data-i18n-placeholder="setup.studentPlaceholder" maxlength="80" autocomplete="off" spellcheck="false" list="student-names">
+          <datalist id="student-names"></datalist>
+        </label>
+        <div class="actions-right">
+          <button class="btn" id="btn-live-mic" type="button" data-i18n="setup.liveMic">Use Live Mic</button>
+          <button class="btn btn-primary" id="btn-start" type="button"><span data-i18n="setup.start">Start assessment</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="view" id="view-read">
+    <div class="crumbs"><span data-i18n="setup.crumb">Assessments</span><span class="crumb-sep">/</span><span class="crumb-now" id="read-crumb" data-i18n="read.crumbNow">Live reading</span></div>
+    <div class="read-top">
+      <div>
+        <h1 class="page-title" id="read-name" data-i18n="read.title">Reading</h1>
+        <p class="page-sub" id="read-sub" data-i18n="read.tabVoice">Live Mic</p>
+      </div>
+      <div class="read-side-top">
+        <label class="seconds-field" id="seconds-wrap" hidden>
+          <span class="label" data-i18n="read.seconds">Seconds the child read</span>
+          <input id="read-seconds" class="text-input" type="number" min="5" max="60" step="1" value="60">
+        </label>
+        <div class="read-clock" id="clock">1:00</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="mode-tabs" role="tablist" aria-label="Scoring mode">
+        <button class="mode-tab is-on" id="tab-voice" type="button" data-mode="voice" role="tab" aria-selected="true" aria-controls="block-voice" tabindex="0" data-i18n="read.tabVoice">Live Mic</button>
+        <button class="mode-tab" id="tab-typed" type="button" data-mode="typed" role="tab" aria-selected="false" aria-controls="block-typed" tabindex="-1" data-i18n="read.tabTyped">Type heard</button>
+        <button class="mode-tab" id="tab-tap" type="button" data-mode="tap" role="tab" aria-selected="false" aria-controls="block-tap" tabindex="-1" data-i18n="read.tabTap">Tap words</button>
+      </div>
+      <div class="passage-head">
+        <span class="label" id="passage-title" data-i18n="read.passage">Passage</span>
+        <span class="passage-hint" id="mode-hint" data-i18n="hint.voice">Have the student read aloud for up to one minute.</span>
+      </div>
+      <div class="passage" id="passage" lang="en"></div>
+
+      <div class="mode-block" id="block-voice" role="tabpanel" aria-labelledby="tab-voice">
+        <div class="mic-row"><span class="mic-dot" id="mic-state" data-i18n="read.micOff">Mic off</span><span class="muted" id="mic-note"></span></div>
+        <p class="notice" id="mic-error" role="alert" hidden><strong data-i18n="mic.errorTitle">Live Mic couldn’t pick up a reading. No score was saved.</strong> <span data-i18n="mic.errorBody">Check microphone permission first, then your internet connection, then whether your microphone is connected and selected. To continue offline, choose Type heard or Tap words above.</span></p>
+      </div>
+      <div class="mode-block" id="block-typed" role="tabpanel" aria-labelledby="tab-typed" hidden>
+        <textarea id="typed-input" class="passage-input" rows="3" lang="en" aria-label="Words the child read" placeholder="Type the words you heard…" data-i18n-placeholder="read.typedPlaceholder"></textarea>
+        <p class="count-chip" id="typed-count" data-i18n="count.zeroTyped">0 words typed</p>
+      </div>
+      <div class="mode-block" id="block-tap" role="tabpanel" aria-labelledby="tab-tap" hidden>
+        <p class="card-sub" data-i18n="read.tapHint">Tap each word the child read correctly. Tap again to undo.</p>
+        <p class="count-chip" id="tap-count" data-i18n="count.zeroTapped">0 words tapped</p>
+      </div>
+
+      <div class="card-actions">
+        <div class="actions-left"><span class="live-stat is-hidden" id="live-stat">0 wpm</span><span class="live-taps is-hidden" id="live-taps" data-i18n="count.zeroTappedShort">0 tapped</span></div>
+        <div class="actions-right">
+          <button class="btn" id="btn-abandon" type="button" data-i18n="read.cancel">Cancel</button>
+          <button class="btn btn-primary" id="btn-run" type="button" data-i18n="read.start">Start reading</button>
+          <button class="btn btn-primary" id="btn-stop" type="button" hidden data-i18n="read.stop">Stop and score</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="view" id="view-result">
+    <div class="crumbs"><span id="result-crumb" data-i18n="read.crumb">Reading assignment</span><span class="crumb-sep">·</span><span class="crumb-now" id="result-passage" data-i18n="read.passage">Passage</span></div>
+    <div class="result-grid">
+      <div class="result-main">
+        <section class="card">
+          <div class="card-head row">
+            <h2 class="card-title" id="result-title" data-i18n="read.passage">Passage</h2>
+            <span class="meta-chip" id="result-meta"></span>
+          </div>
+          <div class="passage passage-read" id="result-passage-body" lang="en"></div>
+          <div id="audio-host"></div>
+        </section>
+
+        <div class="figures">
+          <div class="figure"><span class="label" data-i18n="result.wordsPerMinute">Words per minute</span><strong id="fig-wpm">0</strong><span class="figure-sub" id="fig-target" data-i18n="rail.targetPlain">Target: 45</span><span class="figure-flag" id="fig-flag" hidden></span></div>
+          <div class="figure"><span class="label" data-i18n="result.aserLevel">ASER level</span><strong id="fig-level">—</strong><span class="figure-sub" id="fig-level-sub" data-i18n="result.estimated">Estimated</span></div>
+          <div class="figure"><span class="label" data-i18n="result.stumbled">Stumbled words</span><strong id="fig-stumble">0</strong><span class="figure-sub" data-i18n="result.hesitations">Hesitations &amp; errors</span></div>
+        </div>
+
+        <div class="card-actions">
+          <div class="actions-left"><span class="muted" id="result-note"></span></div>
+          <div class="actions-right">
+            <button class="btn" id="btn-back-setup" type="button" data-i18n="result.newAssessment">New assessment</button>
+            <button class="btn btn-primary" id="btn-save-next" type="button"><span data-i18n="result.saveNext">Save &amp; next student</span> <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result-rail">
+        <section class="card">
+          <div class="card-head row"><h2 class="card-title" data-i18n="result.classGroups">Class groups</h2><span class="muted" id="rail-count" data-i18n="rail.studentsZero">0 students</span></div>
+          <div class="stack" id="rail-stack"></div>
+          <div class="group-cards" id="rail-groups"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2 class="card-title" data-i18n="result.topWords">Top 5 stumbled words</h2><p class="card-sub" data-i18n="result.classFrequency">Class-wide frequency</p></div>
+          <div class="chips" id="rail-words"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><span class="tag-chip" id="rail-tag" data-i18n="roster.railTag">Recommended intervention</span></div>
+          <h3 class="mini-title" id="rail-advice-title">—</h3>
+          <p class="card-sub" id="rail-advice-body"></p>
+          <button class="btn" id="rail-guide" type="button"><span data-i18n="result.viewGuide">View activity guide</span> <span aria-hidden="true">→</span></button>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-roster">
+    <div class="roster-head">
+      <div>
+        <h1 class="page-title" data-i18n="roster.title">Class Groups &amp; Anonymized Roster</h1>
+        <p class="page-sub" id="roster-sub">Class 5A</p>
+        <p class="print-meta" id="print-date"></p>
+      </div>
+      <div class="stack stack-wide" id="roster-stack"></div>
+      <div class="roster-actions">
+        <button class="btn" id="btn-privacy" type="button"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9"/></svg></span><span id="privacy-label">Privacy Mode: Anonymized IDs</span></button>
+        <button class="btn" id="btn-import" type="button" data-i18n="roster.import">Import class list</button>
+        <button class="btn" id="btn-print" type="button" data-i18n="roster.print">Print / Export group sheet</button>
+      </div>
+    </div>
+
+    <div class="roster-controls">
+      <p class="label" id="roster-view-label">View: Group kanban</p>
+      <div class="roster-controls-right">
+        <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 15.6 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="roster-search" placeholder="Search students…" data-i18n-placeholder="roster.searchPlaceholder" autocomplete="off"></label>
+        <label class="select"><span class="label" data-i18n="roster.sort">Sort</span><select id="roster-sort">
+          <option value="wpm-desc" data-i18n="sort.wpmDesc">WPM (high to low)</option>
+          <option value="wpm-asc" data-i18n="sort.wpmAsc">WPM (low to high)</option>
+          <option value="name" data-i18n="sort.name">Name</option>
+          <option value="last" data-i18n="sort.last">Last read</option>
+        </select></label>
+      </div>
+    </div>
+
+    <div class="roster-recovery" id="roster-recovery" hidden>
+      <p class="card-sub" id="roster-recovery-note" role="status"></p>
+      <button class="btn" id="btn-undo-clear" type="button" hidden data-i18n="roster.undoClear">Undo clear</button>
+      <button class="btn" id="btn-undo-import" type="button" hidden data-i18n="roster.undoImport">Undo import</button>
+      <button class="btn" id="btn-restore-samples" type="button" hidden data-i18n="roster.restoreSamples">Restore 27 sample students</button>
+    </div>
+    <div class="sample-note" id="sample-note" hidden>
+      <p class="sample-note-text" id="sample-note-text"></p>
+      <button class="sample-note-x" id="sample-note-x" type="button" aria-label="Dismiss this note">×</button>
+    </div>
+
+    <div class="kanban" id="kanban"></div>
+
+    <section class="card roster-pending" id="roster-pending" hidden>
+      <div class="card-head row">
+        <h2 class="card-title" data-i18n="roster.notYet">Not yet assessed</h2>
+        <span class="muted" id="roster-pending-count"></span>
+      </div>
+      <p class="card-sub" data-i18n="roster.notYetSub">On the class list, with no check saved yet. Tap a name to start one.</p>
+      <div class="chips" id="roster-pending-list"></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-remediation">
+    <div class="crumbs"><span data-i18n="rem.crumb">Remediation &amp; Action Plan</span><span class="crumb-sep">·</span><span class="crumb-now" id="rem-class">Class 5A · English</span></div>
+    <h1 class="page-title" data-i18n="rem.title">Tomorrow's 15-minute remediation plan</h1>
+    <p class="page-sub" id="rem-sub" data-i18n="rem.sub">Targeted classroom interventions from the latest assessment.</p>
+
+    <h2 class="section-title" data-i18n="rem.topWords">Top 5 stumbled words across the class</h2>
+    <p class="card-sub" data-i18n="rem.topWordsSub">Class-wide frequency and letter breakdown</p>
+    <div class="word-cards" id="rem-words"></div>
+
+    <h2 class="section-title" data-i18n="rem.plan">Tomorrow's 15-minute classroom plan</h2>
+    <p class="card-sub" data-i18n="rem.planSub">One drill per group, 15 minutes total.</p>
+    <div class="plan-cards" id="rem-plans"></div>
+
+    <section class="card ai-card">
+      <div class="card-head row">
+        <h2 class="card-title" data-i18n="rem.ai">Responsible AI &amp; privacy disclosure</h2>
+        <span class="muted" data-i18n="rem.local">Local-first · no accounts</span>
+      </div>
+      <div class="chips" id="rem-ai-chips"></div>
+      <p class="card-sub" id="rem-ai-note"></p>
+    </section>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="site-foot">
+  <span>Padho Bolke · <span id="build-marker">Build</span> · <span data-i18n="footer.offline">Type heard and Tap words work offline</span></span>
+  <span id="foot-meta"></span>
+</footer>
+
+<input type="file" id="file-import" accept=".csv,.txt,text/csv,text/plain" hidden>
+
+<dialog class="sheet" id="dlg-import" aria-labelledby="imp-title">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="imp-title" data-i18n="dlg.importTitle">Import class list</h2>
+      <p class="sheet-sub">One name per line. A header row and extra columns are fine.</p>
+    </div>
+    <button class="sheet-x" id="imp-close" type="button" aria-label="Close" data-i18n-aria="dlg.close">×</button>
+  </div>
+  <div class="sheet-body" id="imp-body"></div>
+  <div class="sheet-foot">
+    <button class="btn" id="imp-cancel" type="button" data-i18n="dlg.cancel">Cancel</button>
+    <button class="btn btn-primary" id="imp-confirm" type="button" data-i18n="dlg.import">Import</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="dlg-history" aria-labelledby="hist-title">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title" id="hist-title">History</h2>
+      <p class="sheet-sub" id="hist-sub"></p>
+    </div>
+    <button class="sheet-x" id="hist-close" type="button" aria-label="Close" data-i18n-aria="dlg.close">×</button>
+  </div>
+  <div class="sheet-body" id="hist-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="build.js"></script>
+<script src="content.js"></script>
+<script src="motion.js"></script>
+<script src="audio-zip.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
