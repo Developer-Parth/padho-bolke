@@ -7,7 +7,7 @@
   var SEED_VERSION = 4;
   var META_KEY = "padho-bolke-class-meta";
   var ROSTER_KEY = "padho-bolke-roster-v1";
-  var LANG_KEY = "padho-bolke-lang";
+  var LANG_KEY = "padho-bolke-lang-v2";
   var DEFAULT_LANG = "en";
   /* ---------- interface language ---------- */
   // English is the first-open default. A saved choice wins; the original text
