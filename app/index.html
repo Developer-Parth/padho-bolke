@@ -138,7 +138,7 @@
         </label>
         <div class="actions-right">
           <button class="btn" id="btn-live-mic" type="button" data-i18n="setup.liveMic">Use Live Mic</button>
-          <button class="btn btn-primary" id="btn-start" type="button"><span data-i18n="setup.start">Start assessment</span> <span aria-hidden="true">→</span></button>
+          <button class="btn btn-primary" id="btn-start" type="button"><span data-i18n="setup.start">Start assessment</span> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-5-5 5 5-5 5"/></svg></button>
         </div>
       </div>
     </section>
@@ -205,7 +205,36 @@
             <h2 class="card-title" id="result-title" data-i18n="read.passage">Passage</h2>
             <span class="meta-chip" id="result-meta"></span>
           </div>
+          <p class="card-sub word-review-hint" data-i18n="word.hint">Tap a word to review it, hear it, or add it to the practice list.</p>
+          <ul class="word-legend">
+            <li><span class="word-verdict word-correct" data-i18n="word.state.correct">Matched</span></li>
+            <li><span class="word-verdict word-different" data-i18n="word.state.different">Different word</span></li>
+            <li><span class="word-verdict word-skip" data-i18n="word.state.skip">Skipped</span></li>
+            <li><span class="word-verdict word-repeat" data-i18n="word.state.repeat">Repeated</span></li>
+            <li><span class="word-verdict word-unscored" data-i18n="word.state.unscored">Not scored</span></li>
+          </ul>
           <div class="passage passage-read" id="result-passage-body" lang="en"></div>
+          <section class="word-review-panel" id="word-review" aria-labelledby="word-review-title" hidden>
+            <div class="word-review-head">
+              <h3 class="word-review-title" id="word-review-title"></h3>
+              <span class="word-verdict" id="word-review-verdict" aria-live="polite"></span>
+              <button class="word-review-close" id="word-review-close" type="button" aria-label="Close word review" data-i18n-aria="word.close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+            </div>
+            <p id="word-review-explanation"></p>
+            <p class="card-sub" id="word-review-evidence"></p>
+            <div class="word-review-actions">
+              <button class="btn" id="word-review-speak" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5.5 6 9H3.5v6H6l5 3.5z"/><path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="word.speak">Hear pronunciation</span></button>
+              <button class="btn" id="word-review-toggle" type="button" aria-pressed="false"></button>
+            </div>
+            <p class="card-sub" id="word-review-audio-note" role="status"></p>
+          </section>
+          <section class="word-practice-panel" id="word-practice" aria-labelledby="word-practice-summary" hidden>
+            <div class="word-review-head">
+              <h3 class="mini-title" id="word-practice-summary"></h3>
+              <button class="btn" id="word-practice-copy" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span data-i18n="word.copy">Copy list</span></button>
+            </div>
+            <textarea class="passage-input" id="word-practice-list" readonly rows="3" aria-label="Selected practice words" data-i18n-aria="word.practiceArea"></textarea>
+          </section>
           <div id="audio-host"></div>
         </section>
 
@@ -219,7 +248,7 @@
           <div class="actions-left"><span class="muted" id="result-note"></span></div>
           <div class="actions-right">
             <button class="btn" id="btn-back-setup" type="button" data-i18n="result.newAssessment">New assessment</button>
-            <button class="btn btn-primary" id="btn-save-next" type="button"><span data-i18n="result.saveNext">Save &amp; next student</span> <span aria-hidden="true">→</span></button>
+            <button class="btn btn-primary" id="btn-save-next" type="button"><span data-i18n="result.saveNext">Save &amp; next student</span> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-5-5 5 5-5 5"/></svg></button>
           </div>
         </div>
       </div>
@@ -238,7 +267,7 @@
           <div class="card-head"><span class="tag-chip" id="rail-tag" data-i18n="roster.railTag">Recommended intervention</span></div>
           <h3 class="mini-title" id="rail-advice-title">—</h3>
           <p class="card-sub" id="rail-advice-body"></p>
-          <button class="btn" id="rail-guide" type="button"><span data-i18n="result.viewGuide">View activity guide</span> <span aria-hidden="true">→</span></button>
+          <button class="btn" id="rail-guide" type="button"><span data-i18n="result.viewGuide">View activity guide</span> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-5-5 5 5-5 5"/></svg></button>
         </section>
       </aside>
     </div>
@@ -280,7 +309,7 @@
     </div>
     <div class="sample-note" id="sample-note" hidden>
       <p class="sample-note-text" id="sample-note-text"></p>
-      <button class="sample-note-x" id="sample-note-x" type="button" aria-label="Dismiss this note">×</button>
+      <button class="sample-note-x" id="sample-note-x" type="button" aria-label="Dismiss this note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
 
     <div class="kanban" id="kanban"></div>
@@ -333,7 +362,7 @@
       <h2 class="sheet-title" id="imp-title" data-i18n="dlg.importTitle">Import class list</h2>
       <p class="sheet-sub">One name per line. A header row and extra columns are fine.</p>
     </div>
-    <button class="sheet-x" id="imp-close" type="button" aria-label="Close" data-i18n-aria="dlg.close">×</button>
+    <button class="sheet-x" id="imp-close" type="button" aria-label="Close" data-i18n-aria="dlg.close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body" id="imp-body"></div>
   <div class="sheet-foot">
@@ -348,7 +377,7 @@
       <h2 class="sheet-title" id="hist-title">History</h2>
       <p class="sheet-sub" id="hist-sub"></p>
     </div>
-    <button class="sheet-x" id="hist-close" type="button" aria-label="Close" data-i18n-aria="dlg.close">×</button>
+    <button class="sheet-x" id="hist-close" type="button" aria-label="Close" data-i18n-aria="dlg.close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body" id="hist-body"></div>
 </dialog>

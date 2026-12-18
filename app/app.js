@@ -13,6 +13,38 @@
   // English is the first-open default. A saved choice wins; the original text
   // of recorded passages, student names and stumble words is never translated.
   var STRINGS = {
+    "clip.pauseFile": { hi: "इस क्लिप को रोकें: {name}", en: "Pause {name}" },
+    "player.play": { hi: "रिकॉर्डिंग चलाएँ", en: "Play recording" },
+    "player.pause": { hi: "रिकॉर्डिंग रोकें", en: "Pause recording" },
+    "word.hint": { hi: "किसी शब्द को दबाकर उसकी जाँच, उच्चारण और अभ्यास सूची देखें।", en: "Tap a word to review it, hear it, or add it to the practice list." },
+    "word.state.correct": { hi: "सही मेल", en: "Matched" },
+    "word.state.different": { hi: "अलग शब्द", en: "Different word" },
+    "word.state.skip": { hi: "शब्द छूटा", en: "Skipped" },
+    "word.state.repeat": { hi: "शब्द दोहराया गया", en: "Repeated" },
+    "word.state.unscored": { hi: "जाँच नहीं हुई", en: "Not scored" },
+    "word.note.correct": { hi: "दर्ज शब्द पाठ से मेल खाता है।", en: "The recorded word matches the passage." },
+    "word.note.different": { hi: "पाठ में यह शब्द था, लेकिन दर्ज हुआ: {heard}।", en: "The passage has this word, but the recorded text has “{heard}”." },
+    "word.note.skip": { hi: "इसके बाद के शब्द दर्ज हुए, लेकिन यह शब्द दर्ज नहीं हुआ।", en: "Later words were recorded, but there was no aligned word here." },
+    "word.note.repeat": { hi: "दर्ज पाठ में यह शब्द एक के बाद एक आया। इससे स्कोर नहीं बदला।", en: "The same word appears twice in a row in the recorded text. This does not change the score." },
+    "word.note.unscored": { hi: "इस शब्द पर निर्णय देने के लिए पर्याप्त जानकारी नहीं है।", en: "There is not enough evidence to judge this word." },
+    "word.noteTapMatch": { hi: "शिक्षक ने इस शब्द को सही चिह्नित किया।", en: "The teacher marked this word as correct." },
+    "word.noteTapUnmarked": { hi: "शिक्षक ने इस शब्द को सही चिह्नित नहीं किया। यह नहीं बताता कि बच्चा यहाँ अटका या शब्द छोड़ गया।", en: "The teacher did not mark this word. A tap check cannot tell if it was missed or skipped." },
+    "word.tapEvidence": { hi: "यह समीक्षा शिक्षक के दबाए शब्दों पर आधारित है।", en: "This review uses the teacher’s word marks." },
+    "word.typedEvidence": { hi: "यह समीक्षा शिक्षक के लिखे शब्दों पर आधारित है।", en: "This review uses the words the teacher entered." },
+    "word.transcriptEvidence": { hi: "यह समीक्षा ट्रांसक्रिप्ट पर आधारित है। स्पीच सेवा खुद शब्द गलत सुन सकती है।", en: "This review uses the speech transcript. Speech recognition can mishear words." },
+    "word.button": { hi: "{word}। {status}। समीक्षा खोलें।", en: "{word}. {status}. Review word." },
+    "word.buttonSelected": { hi: "{word}। {status}। अभ्यास के लिए चुना गया।", en: "{word}. {status}. Selected for practice." },
+    "word.speak": { hi: "उच्चारण सुनें", en: "Hear pronunciation" },
+    "word.close": { hi: "शब्द की समीक्षा बंद करें", en: "Close word review" },
+    "word.voiceMissing": { hi: "इस डिवाइस पर {language} की ऑफ़लाइन आवाज़ नहीं मिली। सुनने के लिए डिवाइस सेटिंग में वह आवाज़ जोड़ें।", en: "No offline {language} voice is installed on this device. Add one in your device’s speech settings to hear the word." },
+    "word.voiceFailed": { hi: "ऑफ़लाइन आवाज़ यह शब्द नहीं चला सकी।", en: "The offline voice could not play this word." },
+    "word.add": { hi: "अभ्यास में जोड़ें", en: "Add to practice" },
+    "word.remove": { hi: "अभ्यास से हटाएँ", en: "Remove from practice" },
+    "word.practiceCount": { hi: "अभ्यास सूची ({n})", en: "Practice list ({n})" },
+    "word.practiceArea": { hi: "चुने हुए अभ्यास के शब्द", en: "Selected practice words" },
+    "word.copy": { hi: "सूची कॉपी करें", en: "Copy list" },
+    "word.copied": { hi: "अभ्यास सूची कॉपी हो गई।", en: "Practice list copied." },
+    "word.copyManually": { hi: "सूची चुन ली गई है। अपने डिवाइस के कॉपी विकल्प का इस्तेमाल करें।", en: "The list is selected. Use your device’s copy command." },
     "clip.nameReviewTitle": { hi: "मिलते-जुलते नामों की जाँच करें", en: "Review matching student names" },
     "clip.nameReviewHint": { hi: "एक नाम तभी रखें जब रिकॉर्डिंग उसी बच्चे की हों। अलग बच्चे हों तो सूची में उनके नाम बदलें।", en: "Keep a shared name only if the recordings are for the same student. If they are different students, edit their names in the list." },
     "clip.nameReviewFile": { hi: "क्लिप {number}: {file}", en: "Clip {number}: {file}" },
@@ -731,6 +763,10 @@
       stopRecording();
     }
     if (state.view === "setup" && view !== "setup") stopBatchCapture();
+    if (state.view === "result" && view !== "result" && state.reviewSpeech && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      state.reviewSpeech = null;
+    }
     state.view = view;
     if (view === "remediation") state.insightLanguage = insightLanguage || null;
     if (view === "setup" && !state.batchRunning) switchSamplePassage();
@@ -882,14 +918,12 @@
         c.studentInput = input;
         controls.appendChild(input);
       }
-      var play = el("button", "clip-x", "▶");
-      play.type = "button";
-      play.setAttribute("aria-label", t("clip.playFile", { name: c.name }));
+      var isPlaying = c.previewAudio && !c.previewAudio.paused && !c.previewAudio.ended;
+      var play = iconButton(el("button", "clip-x"), isPlaying ? "pause" : "play", t(isPlaying ? "clip.pauseFile" : "clip.playFile", { name: c.name }));
+      c.previewButton = play;
       play.addEventListener("click", function () { playClip(c); });
       controls.appendChild(play);
-      var remove = el("button", "clip-x", "×");
-      remove.type = "button";
-      remove.setAttribute("aria-label", t("clip.removeFile", { name: c.name }));
+      var remove = iconButton(el("button", "clip-x"), "close", t("clip.removeFile", { name: c.name }));
       remove.disabled = state.batchRunning;
       remove.addEventListener("click", function () {
         if (state.audioEl && state.audioEl.src === c.url) {
@@ -994,11 +1028,19 @@
 
   function playClip(c) {
     try {
-      if (state.audioEl) { state.audioEl.pause(); }
-      var a = new Audio(c.url);
-      state.audioEl = a;
-      a.play().catch(function () { toast(t("toast.audioFailed")); });
-    } catch (e) { toast(t("toast.audioFailed")); }
+      if (c.previewAudio && !c.previewAudio.paused) { c.previewAudio.pause(); return; }
+      if (state.audioEl && state.audioEl !== c.previewAudio) state.audioEl.pause();
+      if (!c.previewAudio) {
+        c.previewAudio = new Audio(c.url);
+        ["play", "pause", "ended"].forEach(function (event) {
+          c.previewAudio.addEventListener(event, function () {
+            if (c.previewButton) iconButton(c.previewButton, event === "play" ? "pause" : "play", t(event === "play" ? "clip.pauseFile" : "clip.playFile", { name: c.name }));
+          });
+        });
+      }
+      state.audioEl = c.previewAudio;
+      c.previewAudio.play().catch(function () { toast(t("toast.audioFailed")); });
+    } catch (_) { toast(t("toast.audioFailed")); }
   }
 
   /* ---------- passage from a file (PDF or text) ---------- */
@@ -1981,6 +2023,7 @@
     }
     var status = new Array(n).fill("skip");
     var sims = new Array(n).fill(0);
+    var heardAt = new Array(n).fill(-1);
     i = n; j = m;
     while (i > 0) {
       var step = back[i][j] || "skip";
@@ -1989,6 +2032,7 @@
         var latinSub = /^[A-Za-z]+$/.test(expected[i - 1]) && /^[A-Za-z]+$/.test(heard[j - 1]);
         status[i - 1] = sc >= MATCH_THRESHOLD ? "match" : (sc >= STUMBLE_MIN || latinSub ? "sub" : "skip");
         sims[i - 1] = sc;
+        heardAt[i - 1] = j - 1;
         i--; j--;
       } else if (step === "skip") {
         status[i - 1] = "skip"; i--;
@@ -1997,7 +2041,16 @@
         if (j <= 0) { status[i - 1] = "skip"; i--; j = 0; }
       }
     }
-    return { status: status, sims: sims };
+    var used = new Set(heardAt.filter(function (offset) { return offset >= 0; }));
+    var repeatAt = heardAt.map(function (offset, index) {
+      if (offset < 0 || status[index] !== "match") return false;
+      return [offset - 1, offset + 1].some(function (near) {
+        return heard[near] && !used.has(near) && heard[near].toLowerCase() === heard[offset].toLowerCase();
+      });
+    });
+    var lastHeardIndex = -1;
+    heardAt.forEach(function (offset, index) { if (offset >= 0) lastHeardIndex = index; });
+    return { status: status, sims: sims, heardAt: heardAt, repeatAt: repeatAt, lastHeardIndex: lastHeardIndex };
   }
 
   function inferLevel(acc, wpm, matched) {
@@ -2045,6 +2098,7 @@
       tokens: tokens,
       status: res.status,
       sims: res.sims,
+      heardAt: res.heardAt, repeatAt: res.repeatAt, lastHeardIndex: res.lastHeardIndex, spokenTokens: spoken,
       matched: matched,
       attempted: attempted,
       skipped: skipped,
@@ -2485,6 +2539,7 @@
     }
 
     state.result = assessmentResult(state.studentName || "Student", state.mode, state.passage, heard, elapsed);
+    if (state.mode === "tap") state.result.tapMarks = Object.assign({}, s.tapped);
     s.result = state.result;
     stopRecording();
     saveAssessment(state.result);
@@ -2517,6 +2572,8 @@
     var r = state.result;
     if (!r) {
       $("#result-passage-body").textContent = t("empty.noResult");
+      $("#word-review").hidden = true;
+      $("#word-practice").hidden = true;
       return;
     }
     $("#result-crumb").textContent = t("roster.resultCrumb", { name: r.name });
@@ -2524,19 +2581,11 @@
     $("#result-title").textContent = r.passage ? r.passage.label : "Passage";
     $("#result-meta").textContent = t("result.meta", { name: displayClassName() + " · " + assessmentLanguageLabel(r.language), seconds: Math.round(r.seconds) });
 
-    var tokens = displayPassageTokens(r.passage ? r.passage.text : "");
     var lastMatch = -1;
     r.score.status.forEach(function (st, i) { if (st === "match") lastMatch = i; });
     var host = $("#result-passage-body");
     host.lang = r.language;
-    host.innerHTML = "";
-    tokens.forEach(function (t, i) {
-      var st = r.score.status[t.index];
-      var cls = st === "match" ? "w ok" : ((st === "sub" || (st === "skip" && t.index < lastMatch)) ? "w miss" : "w");
-      var span = el("span", cls, t.word);
-      if (t.space) span.appendChild(document.createTextNode(" "));
-      host.appendChild(span);
-    });
+    renderReviewedPassage(r, host);
 
     var m = motion();
     if (m) m.countUp($("#fig-wpm"), r.score.wpm);
@@ -2576,6 +2625,206 @@
     renderResultRail();
   }
 
+  function iconButton(node, icon, label) {
+    node.type = "button";
+    node.setAttribute("aria-label", label);
+    node.replaceChildren(uiIcon(icon));
+    return node;
+  }
+
+  function uiIcon(icon) {
+    var shapes = {
+      play: ["M9 5.5 19 12 9 18.5Z"],
+      pause: ["M9 5.5v13m6-13v13"],
+      close: ["m6 6 12 12M18 6 6 18"],
+      next: ["M4.5 12h14m-5-5 5 5-5 5"],
+      speaker: ["M11 5.5 6 9H3.5v6H6l5 3.5z", "M15 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"],
+      add: ["M12 5v14M5 12h14"],
+      check: ["m5 12 4.5 4.5L19 7"],
+      copy: ["M8 8h12v12H8z", "M16 8V4H4v12h4"]
+    };
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    shapes[icon].forEach(function (d) {
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function reviewWordLanguage(word, fallback) {
+    if (/[\u0900-\u097f]/.test(word) && !/[A-Za-z]/.test(word)) return "hi";
+    if (/[A-Za-z]/.test(word) && !/[\u0900-\u097f]/.test(word)) return "en";
+    return fallback === "hi" ? "hi" : "en";
+  }
+
+  function reviewVerdict(result, index) {
+    var score = result.score;
+    if (index < 0 || !score || !score.status) return { kind: "unscored" };
+    if (result.mode === "tap") {
+      if (!result.tapMarks) return { kind: "unscored" };
+      if (result.tapMarks[index]) return { kind: "correct", note: "word.noteTapMatch" };
+      return { kind: "unscored", note: "word.noteTapUnmarked" };
+    }
+    var input = score.spokenTokens || [];
+    var at = (score.heardAt || [])[index];
+    if (at >= 0 && score.status[index] !== "match") return { kind: "different", heard: input[at] };
+    if (score.status[index] === "match") {
+      if ((score.repeatAt || [])[index]) return { kind: "repeat", heard: input[at] };
+      return { kind: "correct", heard: input[at] };
+    }
+    if (input.length && score.lastHeardIndex > index) return { kind: "skip" };
+    return { kind: "unscored" };
+  }
+
+  function pronounceReviewWord(word, lang) {
+    var note = $("#word-review-audio-note");
+    var synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") {
+      note.textContent = t("word.voiceMissing", { language: assessmentLanguageLabel(lang) });
+      return;
+    }
+    var voices = synth.getVoices().filter(function (voice) {
+      return voice.localService === true && String(voice.lang || "").toLowerCase().split(/[-_]/)[0] === lang;
+    });
+    var preferred = lang + "-in";
+    var voice = voices.find(function (candidate) {
+      return String(candidate.lang || "").toLowerCase().replace(/_/g, "-") === preferred;
+    }) || voices[0];
+    if (!voice) {
+      note.textContent = t("word.voiceMissing", { language: assessmentLanguageLabel(lang) });
+      return;
+    }
+    try {
+      if (state.audioEl) state.audioEl.pause();
+      synth.cancel();
+      var utterance = new SpeechSynthesisUtterance(word);
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.rate = .78;
+      state.reviewSpeech = utterance;
+      utterance.onend = function () { if (state.reviewSpeech === utterance) state.reviewSpeech = null; };
+      utterance.onerror = function (error) {
+        if (state.reviewSpeech === utterance) state.reviewSpeech = null;
+        if (error.error !== "canceled" && error.error !== "interrupted") note.textContent = t("word.voiceFailed");
+      };
+      note.textContent = "";
+      synth.speak(utterance);
+    } catch (_) { note.textContent = t("word.voiceFailed"); }
+  }
+
+  function practiceEntries(result, tokens) {
+    var seen = new Set();
+    return tokens.filter(function (token) {
+      if (token.index < 0 || !result.practiceWords.has(token.index)) return false;
+      var key = normalizeToken(token.word).toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).map(function (token) { return String(token.word).replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ""); });
+  }
+
+  function renderWordReview(result, tokens, shouldScroll) {
+    var target = tokens.find(function (token) { return token.index === result.reviewIndex; });
+    var panel = $("#word-review");
+    panel.hidden = !target;
+    var list = practiceEntries(result, tokens);
+    var listBox = $("#word-practice-list");
+    $("#word-practice").hidden = !list.length;
+    $("#word-practice-summary").textContent = t("word.practiceCount", { n: list.length });
+    listBox.value = list.join("\n");
+    listBox.lang = result.language;
+    $("#word-practice-copy").onclick = async function () {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error();
+        await navigator.clipboard.writeText(listBox.value);
+        toast(t("word.copied"));
+      } catch (_) {
+        listBox.focus();
+        listBox.select();
+        toast(t("word.copyManually"));
+      }
+    };
+    $$("#result-passage-body .result-word").forEach(function (button) {
+      var index = +button.dataset.wordIndex;
+      var selected = result.practiceWords.has(index);
+      var open = !!target && index === target.index;
+      button.setAttribute("aria-expanded", String(open));
+      button.classList.toggle("word-open", open);
+      button.classList.toggle("word-selected", selected);
+      button.setAttribute("aria-label", t(selected ? "word.buttonSelected" : "word.button", {
+        word: button.textContent, status: t("word.state." + reviewVerdict(result, index).kind)
+      }));
+    });
+    if (!target) return;
+    var word = String(target.word).replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
+    var lang = reviewWordLanguage(word, result.language);
+    var verdict = reviewVerdict(result, target.index);
+    var selected = result.practiceWords.has(target.index);
+    var heading = $("#word-review-title");
+    heading.textContent = target.word;
+    heading.lang = lang;
+    var badge = $("#word-review-verdict");
+    badge.className = "word-verdict word-" + verdict.kind;
+    badge.textContent = t("word.state." + verdict.kind);
+    var noteKey = verdict.note || "word.note." + verdict.kind;
+    $("#word-review-explanation").textContent = t(noteKey, { heard: verdict.heard || "" });
+    $("#word-review-evidence").textContent = result.mode === "tap" ? t("word.tapEvidence") : t(result.mode === "typed" ? "word.typedEvidence" : "word.transcriptEvidence");
+    $("#word-review-audio-note").textContent = "";
+    var speaker = $("#word-review-speak");
+    speaker.onclick = function () { pronounceReviewWord(word, lang); };
+    var toggle = $("#word-review-toggle");
+    toggle.setAttribute("aria-pressed", String(selected));
+    toggle.replaceChildren(uiIcon(selected ? "check" : "add"), document.createTextNode(t(selected ? "word.remove" : "word.add")));
+    toggle.onclick = function () {
+      if (result.practiceWords.has(target.index)) result.practiceWords.delete(target.index);
+      else result.practiceWords.add(target.index);
+      renderWordReview(result, tokens, false);
+    };
+    $("#word-review-close").onclick = function () {
+      result.reviewIndex = null;
+      renderWordReview(result, tokens, false);
+      var button = $("#result-passage-body [data-word-index='" + target.index + "']");
+      if (button) button.focus({ preventScroll: true });
+    };
+    if (shouldScroll) panel.scrollIntoView({ block: "nearest" });
+  }
+
+  function renderReviewedPassage(result, host) {
+    var tokens = displayPassageTokens(result.passage ? result.passage.text : "");
+    if (!result.practiceWords) result.practiceWords = new Set();
+    host.replaceChildren();
+    tokens.forEach(function (token) {
+      if (token.index < 0) host.appendChild(document.createTextNode(token.word));
+      else {
+        var verdict = reviewVerdict(result, token.index);
+        var btn = el("button", "w result-word word-" + verdict.kind, token.word);
+        btn.lang = reviewWordLanguage(token.word, result.language);
+        btn.type = "button";
+        btn.dataset.wordIndex = token.index;
+        btn.setAttribute("aria-controls", "word-review");
+        btn.addEventListener("click", function () {
+          result.reviewIndex = result.reviewIndex === token.index ? null : token.index;
+          renderWordReview(result, tokens, true);
+        });
+        host.appendChild(btn);
+      }
+      if (token.space) host.appendChild(document.createTextNode(" "));
+    });
+    renderWordReview(result, tokens, false);
+  }
+
   function renderPlayer(r) {
     var host = $("#audio-host");
     host.innerHTML = "";
@@ -2589,9 +2838,7 @@
       return;
     }
     var wrap = el("div", "player");
-    var btn = el("button", "play-btn", "▶");
-    btn.type = "button";
-    btn.setAttribute("aria-label", "Play recording");
+    var btn = iconButton(el("button", "play-btn"), "play", t("player.play"));
     var canvas = document.createElement("canvas");
     canvas.className = "wave";
     canvas.width = 640; canvas.height = 34;
@@ -2606,16 +2853,17 @@
       if (audio.paused) {
         if (state.audioEl && state.audioEl !== audio) state.audioEl.pause();
         state.audioEl = audio;
-        audio.play().then(function () { btn.textContent = "❚❚"; }).catch(function () { toast(t("toast.noPlayback")); });
+        audio.play().catch(function () { toast(t("toast.noPlayback")); });
       }
-      else { audio.pause(); btn.textContent = "▶"; }
+      else audio.pause();
     });
     audio.addEventListener("timeupdate", function () {
       time.textContent = formatClock(audio.currentTime) + " / " + formatClock(audio.duration || r.seconds);
       drawWave(canvas, state.recordPeaks, audio.duration ? audio.currentTime / audio.duration : 0);
     });
-    audio.addEventListener("pause", function () { btn.textContent = "▶"; });
-    audio.addEventListener("ended", function () { btn.textContent = "▶"; });
+    audio.addEventListener("play", function () { iconButton(btn, "pause", t("player.pause")); });
+    audio.addEventListener("pause", function () { iconButton(btn, "play", t("player.play")); });
+    audio.addEventListener("ended", function () { iconButton(btn, "play", t("player.play")); });
   }
 
   function drawWave(canvas, peaks, progress) {
@@ -2656,7 +2904,9 @@
       top.appendChild(el("span", "g-count", t("count.students", { n: counts[g] })));
       card.appendChild(top);
       card.appendChild(el("div", "g-sub", groupBlurb(g)));
-      card.appendChild(el("span", "g-view", t("roster.view") + " →"));
+      var viewCaption = el("span", "g-view", t("roster.view") + " ");
+      viewCaption.appendChild(uiIcon("next"));
+      card.appendChild(viewCaption);
       card.addEventListener("click", function () { go("roster"); });
       groups.appendChild(card);
     });
@@ -2870,9 +3120,7 @@
         toast(t("toast.readyFor", { name: name }));
       });
       wrap.appendChild(b);
-      var x = el("button", "pending-x", "×");
-      x.type = "button";
-      x.setAttribute("aria-label", "Remove " + name + " from the class list");
+      var x = iconButton(el("button", "pending-x"), "close", "Remove " + name + " from the class list");
       x.title = "Remove from the class list";
       x.addEventListener("click", function () { removeFromRoster(name); });
       wrap.appendChild(x);
@@ -3162,7 +3410,8 @@
       var ul = el("ul", "plan-list");
       planBullets(g, groupWords, lang).forEach(function (b) { ul.appendChild(el("li", null, b)); });
       card.appendChild(ul);
-      var btn = el("button", "btn", t("result.viewGuide") + " →");
+      var btn = el("button", "btn", t("result.viewGuide"));
+      btn.appendChild(uiIcon("next"));
       btn.type = "button";
       btn.addEventListener("click", function () {
         go("roster");

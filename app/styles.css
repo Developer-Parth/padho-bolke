@@ -620,3 +620,56 @@ button,.btn,.mode-tab,select{white-space:nowrap}
   .search:focus-within{outline:3px solid var(--ink);outline-offset:2px}
   .search input:focus-visible{outline:none} /* the whole search control is outlined above */
 }
+
+/* Word-by-word review on the result page. The passage words become buttons;
+   every status is spelled out in the review panel, so colour never carries the
+   meaning alone. The A4 sheet keeps its plain text and hides the panels. */
+.passage-read .result-word{font:inherit;color:inherit;background:none;border:0;border-radius:5px;padding:1px 2px;margin:0;text-align:start;letter-spacing:inherit;line-height:inherit;cursor:pointer}
+.passage-read .result-word:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{
+  .passage-read .result-word{cursor:auto}
+  .passage-read .result-word.word-correct{background:var(--green-soft);color:var(--green)}
+  .passage-read .result-word.word-different,.passage-read .result-word.word-skip{color:var(--red);border-bottom:2px solid #AFCDC0;padding-bottom:0}
+  .word-review-panel,.word-practice-panel,.word-review-hint,.word-legend{display:none!important}
+}
+@media screen{
+  .passage-read .result-word{transition:background .15s ease,box-shadow .15s ease}
+  .passage-read .result-word.word-correct{background:#e4f8ec;color:var(--ink-2)}
+  .passage-read .result-word.word-different{background:var(--red-soft);color:var(--red)}
+  .passage-read .result-word.word-skip{background:var(--sun);color:var(--ink)}
+  .passage-read .result-word.word-repeat{background:var(--blue);color:var(--ink)}
+  .passage-read .result-word.word-unscored{color:var(--ink-3);box-shadow:inset 0 -2px 0 var(--edge)}
+  .passage-read .result-word:hover{background:var(--edge);color:var(--ink)}
+  .passage-read .result-word.word-selected{box-shadow:inset 0 0 0 2px var(--ink)}
+  .passage-read .result-word.word-open{outline:2px solid var(--ember);outline-offset:1px}
+  .word-review-hint{margin:2px 0 8px;color:var(--ink-3)}
+  .word-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+  .word-legend li{display:flex}
+  .word-legend .word-verdict{font-size:11.5px;padding:2px 8px}
+  .word-review-panel,.word-practice-panel{margin-top:14px;padding:14px 16px;background:var(--card);border:2px solid var(--ink);border-radius:var(--radius-sm);box-shadow:0 3px 0 var(--edge)}
+  .word-review-panel p,.word-practice-panel p{margin:0 0 6px}
+  .word-review-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:6px}
+  .word-review-title{font-family:var(--display);font-size:22px;font-weight:850;line-height:1.2;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+  .word-verdict{font-size:12px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
+  .word-verdict.word-correct{background:var(--wash);color:var(--ink-2)}
+  .word-verdict.word-different{background:var(--red-soft);color:var(--red)}
+  .word-verdict.word-skip{background:var(--sun);color:var(--ink)}
+  .word-verdict.word-repeat{background:var(--blue);color:var(--ink)}
+  .word-verdict.word-unscored{background:var(--card);color:var(--ink-3)}
+  .word-review-close{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;cursor:pointer}
+  .word-review-close:hover{background:var(--wash)}
+  .word-review-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  #word-review-explanation{font-size:14.5px;line-height:1.5;color:var(--ink)}
+  #word-review-evidence{margin-bottom:10px}
+  #word-review-audio-note:empty{display:none}
+  .word-practice-panel #word-practice-list{width:100%;min-height:74px;font-size:14.5px}
+  .word-practice-panel .word-review-head{margin-bottom:8px}
+  #word-review-speak,#word-practice-copy{display:inline-flex;align-items:center;gap:6px}
+  #word-review-toggle{display:inline-flex;align-items:center;gap:6px}
+  #word-review-toggle[aria-pressed="true"]{background:var(--wash)}
+  @media(max-width:420px){
+    .word-review-panel,.word-practice-panel{padding:12px 13px}
+    .word-review-title{font-size:20px}
+    .word-review-actions .btn{flex:1 1 auto;justify-content:center}
+  }
+}
