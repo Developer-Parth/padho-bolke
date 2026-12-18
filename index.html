@@ -198,6 +198,15 @@ body{padding:0}
 .top{padding:0 16px;border-bottom:2px solid var(--ink);margin:0}
 .bar{border-bottom:0;height:54px}
 @media(max-width:900px){.top{padding:0 12px}.bar{height:52px}.stage{margin:8px}}
+@media(max-width:900px){
+ /* hero order at 390: sentence, word, headline, CTA, then the stat cards */
+ html[lang=en] .passage.p-tall,html[lang=hi] .passage.p-tall{top:18px}
+ .bezel{top:296px;right:6px}
+ .headline{top:380px;bottom:auto}
+ .cta{top:538px;bottom:auto}
+ .aser{top:auto;bottom:14px;left:14px}
+ .data{top:auto;bottom:14px;right:14px}
+}
 </style></head><body><header class="top"><div class="bar">
 <a class="brand" href="#top"><svg viewBox="0 0 26 26" fill="#123b28" aria-hidden="true"><rect x="2" y="15" width="3.4" height="7" rx="1.7"/><rect x="8" y="10" width="3.4" height="12" rx="1.7"/><rect x="14" y="4" width="3.4" height="18" rx="1.7"/><rect x="20" y="12" width="3.4" height="10" rx="1.7"/></svg><span>Padho Bolke</span></a>
 <nav class="links" aria-label="Sections"><a href="#problem"><span lang="en">The problem</span><span lang="hi">समस्या</span></a><a href="#how"><span lang="en">How it works</span><span lang="hi">ऐसे चलता है</span></a><a href="#measures"><span lang="en">What it measures</span><span lang="hi">क्या मापता है</span></a><a href="#class"><span lang="en">For a class</span><span lang="hi">पूरी कक्षा</span></a></nav>
