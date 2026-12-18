@@ -268,6 +268,9 @@ html.pl{overflow:hidden}
 @media(max-width:900px){.brand svg{width:18px;height:18px}.bar .brand{gap:8px}}
 
 html.switching .word-slot{opacity:1!important}
+
+html[lang=hi] .headline{font-size:min(9vw,14.2vh)}
+@media(max-width:900px){html[lang=hi] .headline{font-size:clamp(50px,16.6vw,64px)}}
 </style></head><body><div id="pre" aria-hidden="true"><div class="pl-word"><span style="--i:0;--sx:-44px;--sy:30px;--sr:-15deg">P</span><span style="--i:1;--sx:34px;--sy:-40px;--sr:11deg">A</span><span style="--i:2;--sx:-20px;--sy:22px;--sr:-8deg">D</span><span style="--i:3;--sx:48px;--sy:-16px;--sr:16deg">H</span><span style="--i:4;--sx:-12px;--sy:40px;--sr:-12deg">O</span><span class="sp"></span><span style="--i:6;--sx:30px;--sy:-34px;--sr:13deg">B</span><span style="--i:7;--sx:-38px;--sy:20px;--sr:-10deg">O</span><span style="--i:8;--sx:16px;--sy:-42px;--sr:8deg">L</span><span style="--i:9;--sx:-28px;--sy:26px;--sr:-14deg">K</span><span style="--i:10;--sx:42px;--sy:-20px;--sr:17deg">E</span></div></div><script>try{document.documentElement.classList.add("pl")}catch(e){}</script><header class="top"><div class="bar">
 <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.6" fill="#55db9c"/><rect x="4.6" y="5" width="14.8" height="3.2" rx="1.6" fill="#0c2018"/><rect x="4.6" y="10.4" width="7.6" height="3.2" rx="1.6" fill="#0c2018"/><circle cx="16" cy="12" r="2.2" fill="#fb4903"/><rect x="4.6" y="15.8" width="14.8" height="3.2" rx="1.6" fill="#0c2018"/></svg><span>Padho Bolke</span></a>
 <nav class="links" aria-label="Sections"><a href="#problem"><span lang="en">The problem</span><span lang="hi">समस्या</span></a><a href="#how"><span lang="en">How it works</span><span lang="hi">ऐसे चलता है</span></a><a href="#measures"><span lang="en">What it measures</span><span lang="hi">क्या मापता है</span></a><a href="#class"><span lang="en">For a class</span><span lang="hi">पूरी कक्षा</span></a></nav>
@@ -457,8 +460,15 @@ const raster=document.createElement('canvas'),cx=raster.getContext('2d',{willRea
 function rebuild(){
  pickSlot();
  const r=slot.getBoundingClientRect(),f=field.getBoundingClientRect(),mobile=f.width<760,cs=getComputedStyle(slot);
- const disp=mobile?Math.max(54,Math.min(78,field.clientHeight*.26)):Math.max(120,Math.min(212,field.clientHeight*.41)),over=5,padX=mobile?18:30,padY=mobile?14:18,txt=slot.textContent.trim();
+ let disp=mobile?Math.max(54,Math.min(78,field.clientHeight*.26)):Math.max(120,Math.min(212,field.clientHeight*.41)),over=5,padX=mobile?18:30,padY=mobile?14:18,txt=slot.textContent.trim();
  fall=mobile?40:54;
+ if(!mobile&&document.documentElement.lang==='hi')disp=Math.min(disp,172,field.clientHeight*.34);
+ const pr0=(slot.closest('.passage')||slot).getBoundingClientRect();
+ const topEst=Math.max(0,(mobile?pr0.bottom:r.bottom)-f.top+(mobile?10:Math.max(6,Math.min(14,innerHeight*.016))));
+ const hdEl=document.querySelector('.headline');
+ if(hdEl){const lim=hdEl.getBoundingClientRect().top-f.top-(fall+48)-topEst,room=lim-padY*2;
+  cx.font=cs.fontWeight+' '+(disp*over)+'px '+cs.fontFamily;const mm=cx.measureText(txt),gh=(mm.actualBoundingBoxAscent+mm.actualBoundingBoxDescent)/over;
+  if(gh>0&&room>0&&gh>room)disp=Math.max(disp*.62,disp*(room/gh));}
  cx.font=cs.fontWeight+' '+(disp*over)+'px '+cs.fontFamily;
  const tw=cx.measureText(txt).width;
  raster.width=Math.ceil(tw+padX*2*over);raster.height=Math.ceil(disp*1.6*over);
@@ -478,7 +488,9 @@ function rebuild(){
  w=ww+padX*2;h=wh+padY*2+fall;dx=padX;dy=padY;
  const centre=mobile?f.width/2:(r.left-f.left+r.width/2);
  const pr=(slot.closest('.passage')||slot).getBoundingClientRect();
- const left=Math.max(0,Math.min(f.width-w,centre-w/2+(mobile?-6:0))),top=Math.max(0,(mobile?pr.bottom:r.bottom)-f.top+(mobile?10:Math.max(6,Math.min(14,innerHeight*.016))));
+ let left=Math.max(0,Math.min(f.width-w,centre-w/2+(mobile?-6:0)));
+ if(mobile&&document.documentElement.lang==='hi'){const bz=document.querySelector('.bezel');if(bz){const maxR=bz.getBoundingClientRect().left-f.left-10;if(left+w>maxR)left=Math.max(8,maxR-w);}}
+ const top=Math.max(0,(mobile?pr.bottom:r.bottom)-f.top+(mobile?10:Math.max(6,Math.min(14,innerHeight*.016))));
  canvas.style.left=left+'px';canvas.style.top=top+'px';canvas.style.width=w+'px';canvas.style.height=h+'px';
  dpr=Math.min(1.75,devicePixelRatio||1);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));gl.viewport(0,0,canvas.width,canvas.height);
  const pts=[];
