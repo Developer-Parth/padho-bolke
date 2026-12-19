@@ -1,6 +1,6 @@
 # पढ़ो बोलके (Padho Bolke)
 
-A Hindi reading check for a teacher's single phone. A child reads a paragraph out loud for one minute; the app scores words per minute, marks the words they stumbled on, estimates an ASER reading level, sorts the whole class into three teaching groups, and turns each group's own missed words into the next lesson.
+A Hindi and English reading check for a teacher's single phone. A child reads a paragraph out loud for one minute; the app scores words per minute, marks the words they stumbled on, estimates an ASER reading level, sorts the whole class into three teaching groups, and turns each group's own missed words into the next lesson.
 
 **Offline:** open `index.html` in Chrome for Type heard or Tap words. No server, build step or network is needed for those modes. Batch scoring requires the online server.
 
@@ -19,7 +19,7 @@ The app assumes **up to ~30 students on one shared teacher device**. No student 
 
 ## What it does
 
-1. **Pick the passage.** Paste a Hindi passage or choose one of the seven samples: three Class 2 paragraphs, two Class 1 easy passages, and two Class 2 stories.
+1. **Pick the passage.** Paste a Hindi or English passage or choose one of the seven samples in that language: three Class 2 paragraphs, two Class 1 easy passages, and two Class 2 stories.
 2. **Check a reading.** Use Live Mic, type what you heard, tap correctly read words, or add a batch of recorded clips that all use that passage. Enter the actual reading time in the manual modes. For batch scoring, enter a local name or ID per clip and choose Score clips. Clips are trimmed to the first 45 seconds; the score uses the duration transcribed. Clips are scored one at a time, each taking up to about a minute, and the row shows how long it has been running. A clip that fails with a gateway error (502, 503 or 504) is retried once; any other failure is reported with its own message and not repeated. Open each finished row to see its result.
 3. **See the result.** The result shows words per minute, reading marks, stumbled words and an estimated ASER level.
 4. **Plan the next lesson.** The roster shows three groups based on each student's latest check. Review the remediation guide, export a CSV or print the group sheet.
@@ -85,7 +85,7 @@ What the accuracy set does **not** cover: it is one passage, transcripts written
 
 ## Accessibility
 
-Hindi `lang`, a skip link to main, one `main`, one `nav`, one `footer`, a single `h1` per page with clean heading order, an accessible name on every input and button, one `aria-live` status region, visible `:focus` styling, body text at 17px, and a print stylesheet for the class sheet. Not yet verified with a screen reader.
+Hindi and English `lang`, a skip link to main, one `main`, one `nav`, one `footer`, a single `h1` per page with clean heading order, an accessible name on every input and button, one `aria-live` status region, visible `:focus` styling, body text at 17px, and a print stylesheet for the class sheet. Not yet verified with a screen reader.
 
 ## Run it
 
@@ -93,7 +93,7 @@ Hindi `lang`, a skip link to main, one `main`, one `nav`, one `footer`, a single
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
-Or open `index.html` directly. There is no build step and no dependencies; the three Devanagari faces are self-hosted as base64 inside `fonts-a.css`, `fonts-b.css` and `fonts-c.css`, so the page looks identical offline.
+Or open `index.html` directly. There is no build step and no dependencies; the Devanagari and Latin faces are self-hosted as base64 inside the page, so it looks identical offline.
 
 ### What the transcribe route refuses
 
@@ -112,7 +112,7 @@ Batch scoring needs the existing `/api/transcribe` route and a server-side `KALP
 | `sw.js` | Offline shell: caches the build, network-first with a timeout, never caches the API |
 | `validation/` | Agreement harness: scores recordings with the real app.js and compares them to a teacher's hand scores |
 | `build.js` | The build version and the shell file list, shared by the page and the worker |
-| `content.js` | Hindi passages, ladder items, sample roster |
+| `content.js` | Hindi and English passages, ladder items, sample roster |
 | `fonts-a/b/c.css` | Self-hosted Mukta, Yatra One and Tiro Devanagari Hindi |
 | `api/transcribe.js` | Server-side connection to Kalpna |
 | `tests/` | Scoring, WAV and rounding test scripts |
@@ -120,7 +120,7 @@ Batch scoring needs the existing `/api/transcribe` route and a server-side `KALP
 
 ## Honest limits
 
-- The app scores Hindi readings. Live readings are capped at one minute; batch scoring transcribes and scores at most the first 45 seconds per clip. Uploads depend on the network, browser audio decoding and the speech provider.
+- The app scores Hindi and English readings. Live readings are capped at one minute; batch scoring transcribes and scores at most the first 45 seconds per clip. Uploads depend on the network, browser audio decoding and the speech provider.
 - Live Mic sends audio to your browser's speech service. A playback copy may stay in this tab until you start another check or close the tab.
 - Scoring clips sends up to the first 45 seconds of each clip through the Padho Bolke server to Kalpna for transcription. Padho Bolke does not save clips on its server. Only upload audio you have permission to share.
 - Padho Bolke saves names and scores in this browser. Exports and prints can include class data. A CSV export escapes any cell that Excel would otherwise run as a formula.
