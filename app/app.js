@@ -2695,33 +2695,51 @@
       note.textContent = t("word.voiceMissing", { language: assessmentLanguageLabel(lang) });
       return;
     }
-    var voices = synth.getVoices().filter(function (voice) {
-      return voice.localService === true && String(voice.lang || "").toLowerCase().split(/[-_]/)[0] === lang;
-    });
-    var preferred = lang + "-in";
-    var voice = voices.find(function (candidate) {
-      return String(candidate.lang || "").toLowerCase().replace(/_/g, "-") === preferred;
-    }) || voices[0];
-    if (!voice) {
-      note.textContent = t("word.voiceMissing", { language: assessmentLanguageLabel(lang) });
-      return;
-    }
-    try {
-      if (state.audioEl) state.audioEl.pause();
-      synth.cancel();
-      var utterance = new SpeechSynthesisUtterance(word);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      utterance.rate = .78;
-      state.reviewSpeech = utterance;
-      utterance.onend = function () { if (state.reviewSpeech === utterance) state.reviewSpeech = null; };
-      utterance.onerror = function (error) {
-        if (state.reviewSpeech === utterance) state.reviewSpeech = null;
-        if (error.error !== "canceled" && error.error !== "interrupted") note.textContent = t("word.voiceFailed");
+    var pickVoice = function () {
+      var all = synth.getVoices() || [];
+      var same = all.filter(function (voice) {
+        return String(voice.lang || "").toLowerCase().split(/[-_]/)[0] === lang;
+      });
+      var preferred = lang + "-in";
+      var exact = function (voice) {
+        return String(voice.lang || "").toLowerCase().replace(/_/g, "-") === preferred;
       };
-      note.textContent = "";
-      synth.speak(utterance);
-    } catch (_) { note.textContent = t("word.voiceFailed"); }
+      return same.find(function (v) { return exact(v) && v.localService === true; })
+        || same.find(function (v) { return v.localService === true; })
+        || same.find(exact)
+        || same[0]
+        || null;
+    };
+    var speak = function () {
+      var voice = pickVoice();
+      try {
+        if (state.audioEl) state.audioEl.pause();
+        synth.cancel();
+        var utterance = new SpeechSynthesisUtterance(word);
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        } else {
+          utterance.lang = lang === "en" ? "en-IN" : "hi-IN";
+        }
+        utterance.rate = .78;
+        state.reviewSpeech = utterance;
+        utterance.onend = function () { if (state.reviewSpeech === utterance) state.reviewSpeech = null; };
+        utterance.onerror = function (error) {
+          if (state.reviewSpeech === utterance) state.reviewSpeech = null;
+          if (error.error !== "canceled" && error.error !== "interrupted") note.textContent = t("word.voiceFailed");
+        };
+        note.textContent = voice ? "" : t("word.voiceMissing", { language: assessmentLanguageLabel(lang) });
+        // Chrome drops an utterance queued in the same tick as cancel().
+        setTimeout(function () { synth.speak(utterance); }, 60);
+      } catch (_) { note.textContent = t("word.voiceFailed"); }
+    };
+    if ((synth.getVoices() || []).length) { speak(); return; }
+    // Some browsers list voices only after the voiceschanged event.
+    var waited = false;
+    var once = function () { if (waited) return; waited = true; speak(); };
+    if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", once);
+    setTimeout(once, 400);
   }
 
   function practiceEntries(result, tokens) {
