@@ -1,5 +1,7 @@
 # पढ़ो बोलके (Padho Bolke)
 
+Padhega India, Tabhi to badhega India
+
 A Hindi and English reading check for a teacher's single phone. A child reads a paragraph out loud for one minute; the app scores words per minute, marks the words they stumbled on, estimates an ASER reading level, sorts the whole class into three teaching groups, and turns each group's own missed words into the next lesson.
 
 **Offline:** open `index.html` in Chrome for Type heard or Tap words. No server, build step or network is needed for those modes. Batch scoring requires the online server.
@@ -20,9 +22,17 @@ The app assumes **up to ~30 students on one shared teacher device**. No student 
 ## What it does
 
 1. **Pick the passage.** Paste a Hindi or English passage or choose one of the seven samples in that language: three Class 2 paragraphs, two Class 1 easy passages, and two Class 2 stories.
+
+![Setup: paste or pick a reading passage, or add student audio clips](screenshots/setup.png)
 2. **Check a reading.** Use Live Mic, type what you heard, tap correctly read words, or add a batch of recorded clips that all use that passage. Enter the actual reading time in the manual modes. For batch scoring, enter a local name or ID per clip and choose Score clips. Clips are trimmed to the first 45 seconds; the score uses the duration transcribed. Clips are scored one at a time, each taking up to about a minute, and the row shows how long it has been running. A clip that fails with a gateway error (502, 503 or 504) is retried once; any other failure is reported with its own message and not repeated. Open each finished row to see its result.
 3. **See the result.** The result shows words per minute, reading marks, stumbled words and an estimated ASER level.
+
+![A result with word review open: the word, its verdict and the Hear pronunciation button](screenshots/result-word-review.png)
 4. **Plan the next lesson.** The roster shows three groups based on each student's latest check. Review the remediation guide, export a CSV or print the group sheet.
+
+![The class view: three groups, with each student's words per minute and level](screenshots/class-groups.png)
+
+![The printed group sheet on one A4 page](screenshots/printed-sheet.png)
 
 ### Motion
 
