@@ -1074,7 +1074,7 @@
     if (window.PBDocs) return;
     try {
       var tag = document.createElement("script");
-      tag.src = "document-import.js";
+      tag.src = "/app/document-import.js";
       tag.async = true;
       document.head.appendChild(tag);
     } catch (e) {}
@@ -3676,7 +3676,7 @@
   // Offline shell. Registration is best effort: if it fails, or the page is
   // opened from a file, the app behaves exactly as it did without it.
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
+    try { navigator.serviceWorker.register("/app/sw.js").catch(function () {}); } catch (e) {}
   }
   injectStyle();
   buildLangPicker();
